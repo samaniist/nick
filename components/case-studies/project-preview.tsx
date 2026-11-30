@@ -36,6 +36,27 @@ const screenshots: Record<
     domain: "onelogy.com",
     width: 1440,
   },
+  samaniist: {
+    src: "/case-studies/samaniist-home.png",
+    alt: "Samaniist personal website: Saman Pouryaghma’s story, work, and public voice",
+    domain: "samaniist.com",
+    width: 1440,
+    height: 1100,
+  },
+  niksupports: {
+    src: "/case-studies/niksupports-home.png",
+    alt: "Nik Supports website: personal support in Melbourne and online",
+    domain: "niksupports.com",
+    width: 1440,
+    height: 1000,
+  },
+  mag: {
+    src: "/case-studies/mag-home.png",
+    alt: "MAG Rénovation concept landing page with cinematic renovation hero",
+    domain: "nexlytic.de/mag",
+    width: 1440,
+    height: 1000,
+  },
   sepehr: {
     src: "/case-studies/sepehr-scroll.png",
     alt: "The Sepehr website homepage",

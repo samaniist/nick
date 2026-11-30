@@ -16,3 +16,11 @@
 .project::after{content:"";position:absolute;top:calc(100% + 3px);left:0;right:0;height:90px;background:url("/mag/after.jpg") center bottom/100% auto no-repeat;transform:scaleY(-1);opacity:.1;filter:blur(3px);mask-image:linear-gradient(transparent,#000);pointer-events:none}
 @media(max-width:759px){.project::after{height:35px;opacity:.08}}
 @media(prefers-reduced-motion:reduce){.project::after{display:none}}
+
+/* Let the bottom of the pinned stage remain reachable in short viewports. */
+@media (prefers-reduced-motion: no-preference) and (max-height: 649px) and (min-width: 760px) {
+  .stage { top: calc(100svh - 650px); }
+}
+@media (prefers-reduced-motion: no-preference) and (max-height: 619px) and (max-width: 759px) {
+  .stage { top: calc(100svh - 620px); }
+}

@@ -141,18 +141,28 @@ export default function WhoTunnel() {
     const tgt = { x: 0, y: 0 };
     let raf = 0;
     let running = false;
+    let visible = false;
     const onMove = (e: PointerEvent) => {
       tgt.x = (e.clientX / window.innerWidth) * 2 - 1;
       tgt.y = (e.clientY / window.innerHeight) * 2 - 1;
+      if (visible && !running && !document.hidden) {
+        running = true;
+        raf = requestAnimationFrame(loop);
+      }
     };
     const loop = () => {
-      if (disposed) return;
+      if (disposed || !visible || document.hidden) { running = false; return; }
       cur.x += (tgt.x - cur.x) * 0.06;
       cur.y += (tgt.y - cur.y) * 0.06;
       stage.style.perspectiveOrigin = `${(50 + cur.x * 14).toFixed(2)}% ${(50 + cur.y * 12).toFixed(2)}%`;
+      if (Math.hypot(tgt.x - cur.x, tgt.y - cur.y) < 0.001) {
+        running = false;
+        return;
+      }
       raf = requestAnimationFrame(loop);
     };
     const io = new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
       if (e.isIntersecting && !running) {
         running = true;
         raf = requestAnimationFrame(loop);

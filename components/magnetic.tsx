@@ -32,8 +32,10 @@ export default function Magnetic({
       cur.x += (tgt.x - cur.x) * 0.18;
       cur.y += (tgt.y - cur.y) * 0.18;
       el.style.transform = `translate(${cur.x.toFixed(1)}px, ${cur.y.toFixed(1)}px)`;
-      if (tgt.x === 0 && tgt.y === 0 && Math.hypot(cur.x, cur.y) < 0.1) {
-        el.style.transform = "";
+      if (Math.hypot(tgt.x - cur.x, tgt.y - cur.y) < 0.1) {
+        cur.x = tgt.x;
+        cur.y = tgt.y;
+        el.style.transform = tgt.x === 0 && tgt.y === 0 ? "" : `translate(${cur.x}px, ${cur.y}px)`;
         running = false;
         return;
       }

@@ -3,6 +3,9 @@ export type ProjectPreview =
   | "veenendaal"
   | "haveneiland"
   | "onelogy"
+  | "samaniist"
+  | "niksupports"
+  | "mag"
   | "corridor"
   | "sepehr";
 
@@ -31,6 +34,46 @@ export const webProjects: WebProject[] = [
     services: ["Web Design", "Digital Experience"],
     preview: "atlantis",
     size: "wide",
+  },
+  {
+    name: "Onelogy",
+    domain: "onelogy.com",
+    href: "https://onelogy.com/",
+    description:
+      "A bold, product-first storefront that gives an unconventional skincare format a clear and memorable digital identity.",
+    services: ["Web Design", "Brand Presentation", "Digital Product"],
+    preview: "onelogy",
+    size: "compact",
+  },
+  {
+    name: "Samaniist",
+    domain: "samaniist.com",
+    href: "https://samaniist.com/",
+    description:
+      "A personal website bringing together Saman Pouryaghma’s story, creative work, and public voice through expressive typography and interactive storytelling.",
+    services: ["Web Design", "Personal Brand", "Interactive Storytelling"],
+    preview: "samaniist",
+    size: "compact",
+  },
+  {
+    name: "Nik Supports",
+    domain: "niksupports.com",
+    href: "https://niksupports.com/",
+    description:
+      "A welcoming support-services website combining gentle motion, clear service pathways, and a personal introduction to help people take their first step at their own pace.",
+    services: ["Web Design", "Interactive Experience", "Service Design"],
+    preview: "niksupports",
+    size: "wide",
+  },
+  {
+    name: "MAG Rénovation",
+    domain: "nexlytic.de/mag",
+    href: "/mag",
+    description:
+      "A concept landing page for a Bordeaux renovation business, featuring a cinematic transformation, scroll-driven choreography, and interactive material exploration.",
+    services: ["Concept Design", "Creative Development", "Motion & Interaction"],
+    preview: "mag",
+    size: "full",
   },
   {
     name: "Mondzorgpraktijk Veenendaal",

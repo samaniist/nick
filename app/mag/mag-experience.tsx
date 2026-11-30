@@ -39,10 +39,15 @@ export default function MagExperience() {
     let pointerFrame = 0;
     const render = () => {
       frame = 0;
+      const bounds = rail.getBoundingClientRect();
+      if (bounds.bottom < 0 || bounds.top > window.innerHeight || document.hidden) {
+        clip.pause();
+        return;
+      }
       const h = window.innerHeight;
       const w = host.clientWidth;
       const mobile = w < 760;
-      progress = clamp(-rail.getBoundingClientRect().top / Math.max(1, rail.offsetHeight - h));
+      progress = clamp(-bounds.top / Math.max(1, rail.offsetHeight - h));
       const morph = smooth((progress - 0.15) / 0.55);
       const reveal = smooth((progress - 0.32) / 0.4);
       host.style.setProperty("--progress", String(progress));
