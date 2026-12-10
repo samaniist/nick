@@ -2,6 +2,7 @@
 
 import type { GlassLens } from "@/lib/glass-lens";
 import { createScrollVideo } from "@/lib/scroll-video";
+import { createScrollVideoSource } from "@/lib/scroll-video-source";
 import { trackScrollSkew } from "@/lib/scroll-skew";
 import { ArrowDown } from "./icons";
 import Image from "next/image";
@@ -12,8 +13,9 @@ import SelectedWork from "./selected-work";
 import GrowthJourney from "./growth-journey";
 import "./mobile-story.css";
 
-const FILM = "/media/hero/digital-engine-2k.mp4";
-const CONNECTION = "/media/connected-growth/connected-growth-2k.mp4";
+const FILM = "/media/hero/digital-engine-scroll.mp4";
+const CONNECTION = "/media/connected-growth/connected-growth-scroll.mp4";
+const JOURNEY = "/media/growth-journey/v2/journey-scroll.mp4";
 const CHAPTERS = ["The possibility", "Connected growth", "Selected work", "Your next chapter", "Why Nexlytic"];
 const clamp = (n: number) => Math.max(0, Math.min(1, n));
 const smooth = (n: number) => { const t = clamp(n); return t * t * (3 - 2 * t); };
@@ -68,11 +70,21 @@ export default function HeroFilm({ children }: { children: ReactNode }) {
     let lens: GlassLens | null = null;
     let lensRequested = false;
 
+    const sources = [
+      createScrollVideoSource(film, () => { failedHero = true; root.dataset.failed = "true"; }),
+      createScrollVideoSource(nextFilm, () => { failedNext = true; root.dataset.connectionFailed = "true"; }),
+      createScrollVideoSource(journeyFilm, () => { root.dataset.journeyFailed = "true"; }),
+    ];
+    const loadJourney = () => {
+      if (journeyLoaded || disposed || reduced.matches) return;
+      journeyLoaded = true;
+      void sources[2].load(JOURNEY);
+    };
+
     const loadConnection = () => {
-      if (hasNext || reduced.matches || failedNext) return;
+      if (hasNext || disposed || reduced.matches || failedNext) return;
       hasNext = true;
-      nextFilm.src = CONNECTION;
-      nextFilm.load();
+      void sources[1].load(CONNECTION).then(loaded => { if (loaded) loadJourney(); });
     };
     const canSeek = () => !disposed && active && !document.hidden && !reduced.matches;
     const scrubs = [film, nextFilm, journeyFilm].map(element => createScrollVideo(element, canSeek));
@@ -203,20 +215,21 @@ export default function HeroFilm({ children }: { children: ReactNode }) {
       const distance = Math.max(1, root.offsetHeight - stageHeight);
       target = reduced.matches ? 0 : clamp(-rect.top / distance) * 3.35;
       if (target > 0.08) loadConnection();
-      if (target > 1.6 && !journeyLoaded && !reduced.matches) { journeyLoaded = true; journeyFilm.src = "/media/growth-journey/v2/journey-2k.mp4"; journeyFilm.load(); }
+      if (target > .9) loadJourney();
       schedule();
     };
     const configure = () => {
       root.dataset.reduced = String(reduced.matches);
       if (reduced.matches) {
-        for (const element of [film, nextFilm, journeyFilm]) { element.pause(); element.removeAttribute("src"); element.load(); }
+        sources.forEach(source => source.reset());
         hasNext = false;
         journeyLoaded = false;
         readyNext = false;
         root.dataset.connectionReady = "false";
+        root.dataset.ready = "false";
         pointerX = pointerY = currentX = currentY = displayed = 0;
       } else {
-        if (!film.getAttribute("src") && !failedHero) { film.src = FILM; film.load(); }
+        if (!failedHero) void sources[0].load(FILM).then(loaded => { if (loaded) loadConnection(); });
       }
       connectionVisible = !connectionVisible;
       updateContent(false);
@@ -301,6 +314,7 @@ export default function HeroFilm({ children }: { children: ReactNode }) {
       cancelAnimationFrame(frame);
       observer.disconnect(); resize.disconnect();
       scrubs.forEach(scrub => scrub.dispose());
+      sources.forEach(source => source.dispose());
       film.removeEventListener("loadeddata", ready); film.removeEventListener("error", fail);
       nextFilm.removeEventListener("loadeddata", nextReady); nextFilm.removeEventListener("error", nextFail);
       reduced.removeEventListener("change", configure); finePointer.removeEventListener("change", resetPointer);
