@@ -1,66 +1,50 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
+import ServicesHero from "./services-hero";
 
-import ContactCta from "@/components/contact-cta";
-import Footer from "@/components/footer";
-import GlobeBackground from "@/components/globe-background";
-import ServiceCatalog from "@/components/service-catalog";
+import ContactForm from "@/components/contact/contact-form";
+import { ArrowUp, ArrowUpRight } from "@/components/icons";
+import Link from "next/link";
+import s from "./footer.module.css";
+import ServiceCatalog from "./service-catalog";
 
 export const metadata: Metadata = {
-  title: "Services",
+  title: "Web Design, E-commerce & Digital Marketing in Munich",
   description:
-    "Every Nexlytic service in one place — web design & development, SEO, performance marketing, lead generation, branding and e-commerce (Shopify, Amazon, WooCommerce, Shopware).",
-  alternates: { canonical: "/services" },
+    "Munich-based studio for branding, web development, e-commerce, SEO and paid ads. Work directly with Nexlytic or bring us in as your white-label agency partner.",
+  alternates: { canonical: "https://www.nexlytic.de/services" },
   openGraph: {
     title: "Services | Nexlytic",
     description: "Web design, SEO, performance marketing, lead generation, branding and e-commerce.",
-    url: "https://nexlytic.de/services",
+    url: "https://www.nexlytic.de/services",
   },
 };
 
-const navLink =
-  "min-h-11 items-center whitespace-nowrap text-[15px] text-zinc-600 transition-colors hover:text-zinc-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-950";
-
-/* Full service catalog (moved off the homepage, which now shows the six
-   core services and links here). */
 export default function ServicesPage() {
   return (
-    <main className="bg-white font-sans">
-      <header className="relative z-40 flex items-center justify-between gap-4 bg-white px-6 py-5 sm:px-10 sm:py-6 lg:px-14">
-        <Link
-          href="/"
-          aria-label="Nexlytic home"
-          className="w-fit shrink-0 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-zinc-950"
-        >
-          <Image src="/logo.png" alt="Nexlytic" width={652} height={325} priority className="h-9 w-auto brightness-0" />
-        </Link>
-        <nav aria-label="Primary navigation" className="flex items-center gap-3 sm:gap-7">
-          <Link href="/" className={`${navLink} hidden sm:inline-flex`}>
-            Home
-          </Link>
-          <Link href="/case-studies" className={`${navLink} hidden sm:inline-flex`}>
-            Our Work
-          </Link>
-          <Link
-            href="/contact"
-            className="inline-flex min-h-11 items-center whitespace-nowrap rounded-[3px] bg-zinc-950 px-5 text-[15px] font-medium text-white transition-colors hover:bg-zinc-800 sm:min-h-0 sm:py-2.5"
-          >
-            Book Free Call
-          </Link>
-          <Link href="/contact" className={`${navLink} hidden sm:inline-flex`}>
-            Contact
-          </Link>
-        </nav>
-      </header>
+    <main id="top" className="bg-white font-sans">
+      <ServicesHero />
+      <ServiceCatalog />
 
-      <ServiceCatalog headingAs="h1" />
-
-      <div className="relative z-30 overflow-hidden bg-black">
-        <GlobeBackground />
-        <ContactCta />
-        <Footer />
-      </div>
+      <footer id="contact" className={s.footer}>
+        <div className={s.contact}>
+          <div className={s.intro}>
+            <p>05 / Contact</p>
+            <h2>Let’s <span>talk.</span></h2>
+            <a href="mailto:hello@nexlytic.de">hello@nexlytic.de <ArrowUpRight /></a>
+            <a href="tel:+4917670767725">+49 176 7076 7725</a>
+          </div>
+          <ContactForm idPrefix="services" />
+        </div>
+        <div className={s.rail}>
+          <Link href="/">© 2026 Nexlytic</Link>
+          <a href="https://maps.google.com/?q=M%C3%BCnchen%2C+Deutschland">Munich, Germany</a>
+          <nav aria-label="Legal">
+            <Link href="/impressum">Impressum</Link>
+            <Link href="/datenschutz">Datenschutz</Link>
+          </nav>
+          <a href="#top" aria-label="Back to top"><ArrowUp /></a>
+        </div>
+      </footer>
     </main>
   );
 }
