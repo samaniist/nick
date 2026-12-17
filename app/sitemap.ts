@@ -1,3 +1,4 @@
+import { categories } from "./services/categories";
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -21,11 +22,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
-      url: "https://nexlytic.de/services",
+      url: "https://www.nexlytic.de/services",
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.9,
     },
+    ...categories.map(({slug}) => ({
+      url: `https://www.nexlytic.de/services/${slug}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
     {
       url: "https://nexlytic.de/services/performance-marketing",
       lastModified: new Date(),

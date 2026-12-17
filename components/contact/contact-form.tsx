@@ -46,13 +46,19 @@ type Errors = Partial<Record<"name" | "email" | "message", string>>;
 
 type Status = "idle" | "sending" | "sent" | "fallback";
 
-export default function ContactForm({ idPrefix = "c" }: { idPrefix?: string }) {
+export default function ContactForm({ idPrefix = "c", topics: choices, initialTopic }: { idPrefix?: string; topics?: string[]; initialTopic?: string }) {
   const topicSelect = useRef<HTMLSelectElement>(null);
   useEffect(() => {
-    const topics: Record<string, string> = { brand: "Branding", sales: "E-Commerce", systems: "Automation & Workflows", leads: "Lead Generation & Appointments" };
+    const topics: Record<string, string> = choices ? {
+      brand: "Creative & design", sales: "E-commerce", systems: "AI & automation", leads: "Marketing & growth",
+    } : { brand: "Branding", sales: "E-Commerce", systems: "Automation & Workflows", leads: "Lead Generation & Appointments" };
     const goal = new URLSearchParams(window.location.search).get("goal");
-    if (goal && topics[goal] && topicSelect.current) topicSelect.current.value = topics[goal];
-  }, []);
+    if (!goal || !topicSelect.current || initialTopic) return;
+    const value = topics[goal];
+    if (Array.from(topicSelect.current.options).some(option => option.value === value)) {
+      topicSelect.current.value = value;
+    }
+  }, [initialTopic, choices]);
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<Status>("idle");
 
@@ -195,11 +201,11 @@ export default function ContactForm({ idPrefix = "c" }: { idPrefix?: string }) {
           <label htmlFor={`${p}-topic`} className="mb-2 block text-sm text-zinc-300">
             What do you need?
           </label>
-          <select ref={topicSelect} id={`${p}-topic`} name="topic" defaultValue="" className={`${inputCls} appearance-none`}>
+          <select ref={topicSelect} id={`${p}-topic`} name="topic" defaultValue={initialTopic ?? ""} className={`${inputCls} appearance-none`}>
             <option value="" className="bg-zinc-900">
               Choose a service (optional)
             </option>
-            {[
+            {(choices ?? [
               "Web Design & Development",
               "SEO",
               "Performance Marketing",
@@ -208,7 +214,7 @@ export default function ContactForm({ idPrefix = "c" }: { idPrefix?: string }) {
               "Automation & Workflows",
               "Lead Generation & Appointments",
               "Something else",
-            ].map((o) => (
+            ]).map((o) => (
               <option key={o} value={o} className="bg-zinc-900">
                 {o}
               </option>

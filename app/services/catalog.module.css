@@ -21,7 +21,7 @@
 .catalog a svg{width:18px;height:18px}
 .partner{background:#050607;color:white;align-items:center}
 .partner .tag,.partner h2{color:#b9f2ff}
-.body{color:#c1c7ce}
+.partner .body{color:#c1c7ce}
 .partner ol{list-style:decimal-leading-zero inside;font-size:clamp(14px,1.1vw,20px)}
 .partner li{padding:14px 0;border-top:1px solid #fff3}
 .partner li::marker{font:12px monospace;color:#b9f2ff}
@@ -60,3 +60,29 @@
 .grid{margin-top:32px}
 }
 @media(prefers-reduced-motion:reduce){.catalog *{transition:none!important}}
+.chapter + .chapter:nth-child(odd){background:#f2f1ed}
+.chapter h2{font-size:clamp(38px,5.25vw,110px);overflow-wrap:anywhere}
+.chapter .orbit{width:min(65%,36vh);margin-top:2vw}
+.chapter .explore{border-bottom:1px solid;padding-bottom:5px}
+.custom{display:block;font:12px monospace;text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+.partner .direct{display:flex;width:fit-content;margin-top:22px}
+.catalog nav{gap:14px;flex-wrap:wrap}
+.catalog nav a{padding:6px 0}
+.grid a strong{display:flex}
+.detail{padding:5vw 6vw 8vw;background:#030405;color:white}
+.detail header{display:flex;justify-content:space-between;margin-bottom:8vw}
+.detail h1{font-size:clamp(40px,9vw,160px);letter-spacing:-.075em;line-height:.96;color:#b9f2ff;max-width:13ch;overflow-wrap:anywhere}
+.detail .tag{color:#d5ff3f}
+.feature{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6vw;padding:7vw 6vw;background:#b9f2ff}
+.feature h2{font-size:clamp(36px,4vw,82px);overflow-wrap:anywhere}
+.feature img{width:100%;height:auto}
+.feature .cta{background:#030405;color:white}
+@media(max-width:760px){
+.catalog nav{display:grid;grid-template-columns:repeat(3,1fr);font-size:clamp(11px,3vw,16px);gap:8px}
+.chapter h2{font-size:10vw}
+.feature{grid-template-columns:1fr;padding-block:56px}
+.detail{padding-block:36px 64px}
+.detail header{margin-bottom:70px}
+.detail h1{font-size:12vw}
+}
+.feature .badge{color:white;background-color:#030405}.catalog nav[aria-label="Next service"]{display:flex;border-top:1px solid #1113}

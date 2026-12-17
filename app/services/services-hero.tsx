@@ -7,9 +7,9 @@ import { ArrowDown, ArrowUpRight } from "@/components/icons";
 import s from "./services-hero.module.css";
 
 const modes = [
-  ["Design", "We shape your brand and design websites that make it clear why customers should choose you."],
-  ["Build", "We turn designs into fast websites and online stores, from the first product page to checkout."],
-  ["Grow", "We connect search, paid ads and landing pages to turn more visits into enquiries and sales."],
+  ["Design", "We turn brand identities into interactive stories with art direction, motion and cinematic web design."],
+  ["Build", "We build custom Next.js websites, online shops and automated workflows that connect your tools."],
+  ["Grow", "We connect SEO, paid campaigns and AI-assisted follow-ups to turn visits into booked calls and sales."],
 ];
 
 export default function ServicesHero() {
