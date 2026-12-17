@@ -42,7 +42,7 @@ export default function ServicesHero() {
       e.currentTarget.style.setProperty("--y", String((e.clientY-r.top)/r.height-.5));
     }}>
     <header className={s.nav}>
-      <Link href="/" aria-label="Nexlytic home"><Image src="/logo.png" width={80} height={40} alt="Nexlytic" priority /></Link>
+      <Link href="/" aria-label="Nexlytic home"><Image src="/nexlytic.svg" width={144} height={32} alt="Nexlytic" priority /></Link>
       <nav aria-label="Primary navigation">
         <Link href="/">Home</Link><Link href="/case-studies">Our Work</Link>
         <a className={s.agency} href="#white-label">For agencies</a>

@@ -33,10 +33,10 @@ export const metadata: Metadata = {
       "Web design, SEO and performance marketing built for measurable, long-term success.",
     images: [
       {
-        url: "/og.png",
+        url: "/nexlytic-studio.jpg",
         width: 1200,
         height: 630,
-        alt: "Nexlytic — Web Design, SEO & Performance Marketing, Munich",
+        alt: "Nexlytic — We design. We engineer. We grow. Munich to worldwide.",
       },
     ],
   },
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     title: "Nexlytic — Digital Growth Agency in Munich",
     description:
       "Web design, SEO and performance marketing built for measurable, long-term success.",
-    images: ["/og.png"],
+    images: ["/nexlytic-studio.jpg"],
   },
 };
 
@@ -57,8 +57,8 @@ const JSON_LD = {
   description:
     "Digital growth agency — web design, SEO and performance marketing.",
   url: "https://nexlytic.de",
-  logo: "https://nexlytic.de/logo.png",
-  image: "https://nexlytic.de/og.png",
+  logo: "https://nexlytic.de/nexlytic.svg",
+  image: "https://nexlytic.de/nexlytic-studio.jpg",
   email: "hello@nexlytic.de",
   telephone: "+49 176 70767725",
   founder: {

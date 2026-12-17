@@ -63,7 +63,7 @@ export default function ContactExperience() {
       {/* top bar */}
       <header className="relative z-10 mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-6 sm:px-10">
         <Link href="/" aria-label="Nexlytic home">
-          <Image src="/logo.png" alt="Nexlytic" width={652} height={325} priority className="logo-neon h-8 w-auto" />
+          <Image src="/nexlytic.svg" alt="Nexlytic" width={144} height={32} priority className="h-8 w-auto" />
         </Link>
         <Link
           href="/"

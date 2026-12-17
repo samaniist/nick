@@ -46,7 +46,7 @@ type Errors = Partial<Record<"name" | "email" | "message", string>>;
 
 type Status = "idle" | "sending" | "sent" | "fallback";
 
-export default function ContactForm({ idPrefix = "c", topics: choices, initialTopic }: { idPrefix?: string; topics?: string[]; initialTopic?: string }) {
+export default function ContactForm({ idPrefix = "c", topics: choices, initialTopic, letter = false }: { letter?: boolean; idPrefix?: string; topics?: string[]; initialTopic?: string }) {
   const topicSelect = useRef<HTMLSelectElement>(null);
   useEffect(() => {
     const topics: Record<string, string> = choices ? {
@@ -86,15 +86,23 @@ export default function ContactForm({ idPrefix = "c", topics: choices, initialTo
     const email = String(fd.get("email") ?? "");
     const topic = String(fd.get("topic") ?? "");
     const phone = String(fd.get("phone") ?? "");
-    const message = String(fd.get("message") ?? "");
+    const details = String(fd.get("message") ?? "");
+    const budget = fd.get("budget");
+    const message = budget ? [details, "Budget: " + budget].filter(Boolean).join("\n") : details;
 
     const next: Errors = {
       name: validateField("name", name),
       email: validateField("email", email),
-      message: validateField("message", message),
+      message: validateField("message", details),
     };
     setErrors(next);
-    if (Object.values(next).some(Boolean)) return;
+    if (Object.values(next).some(Boolean)) {
+      if (letter) {
+        const first = Object.keys(next).find(key=>next[key as keyof Errors]);
+        if (first) form.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
+      }
+      return;
+    }
 
     setStatus("sending");
     try {
@@ -124,7 +132,7 @@ export default function ContactForm({ idPrefix = "c", topics: choices, initialTo
   if (status === "sent") {
     return (
       <div className="mt-7 flex flex-col items-center rounded-xl border border-white/10 bg-white/[0.04] px-6 py-12 text-center">
-        <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white text-black">
+        {letter ? <div className="letter-sent" aria-hidden="true"><i/><b/><span/></div> : <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white text-black">
           <svg
             viewBox="0 0 24 24"
             fill="none"
@@ -137,7 +145,7 @@ export default function ContactForm({ idPrefix = "c", topics: choices, initialTo
           >
             <path d="m5 13 4 4L19 7" />
           </svg>
-        </span>
+        </span>}
         <p className="mt-5 text-xl font-medium text-white sm:text-2xl" role="status">
           Message sent!
         </p>
@@ -156,11 +164,11 @@ export default function ContactForm({ idPrefix = "c", topics: choices, initialTo
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className="mt-7 space-y-5">
+    <form onSubmit={onSubmit} noValidate className={letter ? "studio-letter" : "mt-7 space-y-5"}>
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor={`${p}-name`} className="mb-2 block text-sm text-zinc-300">
-            Name <span aria-hidden="true">*</span>
+            {letter ? "My name is" : "Name"} <span aria-hidden="true">*</span>
           </label>
           <input
             id={`${p}-name`}
@@ -178,7 +186,7 @@ export default function ContactForm({ idPrefix = "c", topics: choices, initialTo
         </div>
         <div>
           <label htmlFor={`${p}-email`} className="mb-2 block text-sm text-zinc-300">
-            Email <span aria-hidden="true">*</span>
+            {letter ? "Reach me at" : "Email"} <span aria-hidden="true">*</span>
           </label>
           <input
             id={`${p}-email`}
@@ -199,11 +207,11 @@ export default function ContactForm({ idPrefix = "c", topics: choices, initialTo
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor={`${p}-topic`} className="mb-2 block text-sm text-zinc-300">
-            What do you need?
+            {letter ? "I’m looking for" : "What do you need?"}
           </label>
           <select ref={topicSelect} id={`${p}-topic`} name="topic" defaultValue={initialTopic ?? ""} className={`${inputCls} appearance-none`}>
             <option value="" className="bg-zinc-900">
-              Choose a service (optional)
+              {letter ? "Select a service" : "Choose a service (optional)"}
             </option>
             {(choices ?? [
               "Web Design & Development",
@@ -213,6 +221,7 @@ export default function ContactForm({ idPrefix = "c", topics: choices, initialTo
               "Branding",
               "Automation & Workflows",
               "Lead Generation & Appointments",
+              ...(letter ? ["White-label partnership"] : []),
               "Something else",
             ]).map((o) => (
               <option key={o} value={o} className="bg-zinc-900">
@@ -221,6 +230,13 @@ export default function ContactForm({ idPrefix = "c", topics: choices, initialTo
             ))}
           </select>
         </div>
+        {letter && <div>
+          <label htmlFor={`${p}-budget`}>My budget is</label>
+          <select id={`${p}-budget`} name="budget" defaultValue="" className={inputCls}>
+            <option value="">Open for discussion</option>
+            {["Under €5k","€5k–€15k","Over €15k"].map(range=><option key={range}>{range}</option>)}
+          </select>
+        </div>}
         <div>
           <label htmlFor={`${p}-phone`} className="mb-2 block text-sm text-zinc-300">
             Phone <span className="text-zinc-500">(optional)</span>
@@ -238,12 +254,13 @@ export default function ContactForm({ idPrefix = "c", topics: choices, initialTo
 
       <div>
         <label htmlFor={`${p}-message`} className="mb-2 block text-sm text-zinc-300">
-          Your project <span className="text-zinc-500">(optional)</span>
+          {letter ? "Here’s what I have in mind" : "Your project"} <span className="text-zinc-500">(optional)</span>
         </label>
         <textarea
           id={`${p}-message`}
           name="message"
-          rows={4}
+          rows={letter ? 3 : 4}
+          maxLength={letter ? 4900 : undefined}
           onBlur={onBlur}
           aria-invalid={!!errors.message}
           aria-describedby={errors.message ? `${p}-message-err` : undefined}
@@ -289,7 +306,7 @@ export default function ContactForm({ idPrefix = "c", topics: choices, initialTo
             "Sending…"
           ) : (
             <>
-              Send message <ArrowUpRight className="ml-1 h-4 w-4" />
+              {letter ? "Send to Saman" : "Send message"} <ArrowUpRight className="ml-1 h-4 w-4" />
             </>
           )}
         </SubmitButton>

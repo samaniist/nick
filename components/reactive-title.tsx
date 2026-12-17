@@ -52,14 +52,15 @@ export default function ReactiveTitle({ lines, className }: { lines: Line[]; cla
     const leave = () => { px = py = -1e4; schedule(); };
     const invalidate = () => { centers = null; };
 
-    window.addEventListener("pointermove", move, { passive: true });
-    document.addEventListener("pointerleave", leave);
+    const host = title.current!;
+    host.addEventListener("pointermove", move, { passive: true });
+    host.addEventListener("pointerleave", leave);
     window.addEventListener("scroll", invalidate, { passive: true });
     window.addEventListener("resize", invalidate);
     return () => {
       cancelAnimationFrame(frame);
-      window.removeEventListener("pointermove", move);
-      document.removeEventListener("pointerleave", leave);
+      host.removeEventListener("pointermove", move);
+      host.removeEventListener("pointerleave", leave);
       window.removeEventListener("scroll", invalidate);
       window.removeEventListener("resize", invalidate);
     };

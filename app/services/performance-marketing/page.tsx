@@ -159,7 +159,7 @@ export default function PerformanceMarketingPage() {
 
         <header className="relative z-20 mx-auto flex max-w-7xl items-center justify-between px-6 py-6 sm:px-10 lg:px-14">
           <Link href="/" aria-label="Nexlytic home" className="rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b9ff2b]">
-            <Image src="/logo.png" alt="Nexlytic" width={652} height={325} priority className="logo-neon h-8 w-auto sm:h-9" />
+            <Image src="/nexlytic.svg" alt="Nexlytic" width={144} height={32} priority className="h-8 w-auto sm:h-9" />
           </Link>
           <nav className="flex items-center gap-3 sm:gap-7" aria-label="Page navigation">
             <a href="#approach" className="hidden min-h-11 items-center text-sm text-zinc-400 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b9ff2b] sm:flex">Our approach</a>
@@ -296,7 +296,7 @@ export default function PerformanceMarketingPage() {
       </section>
 
       <footer className="mx-auto flex max-w-7xl flex-col gap-5 px-6 py-10 text-sm text-zinc-500 sm:flex-row sm:items-center sm:justify-between sm:px-10 lg:px-14">
-        <Link href="/" aria-label="Nexlytic home"><Image src="/logo.png" alt="Nexlytic" width={652} height={325} className="logo-neon h-7 w-auto" /></Link>
+        <Link href="/" aria-label="Nexlytic home"><Image src="/nexlytic.svg" alt="Nexlytic" width={144} height={32} className="h-7 w-auto" /></Link>
         <div className="flex flex-wrap gap-x-6 gap-y-3">
           <a href="mailto:hello@nexlytic.de" className="transition-colors hover:text-white">hello@nexlytic.de</a>
           <Link href="/contact" className="transition-colors hover:text-white">Contact</Link>

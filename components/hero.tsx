@@ -1,10 +1,10 @@
-import { ArrowUpRight } from "./icons";
+import StudioIntro from "./home/studio-intro";
 import Image from "next/image";
 import Link from "next/link";
 
 import HeroFilm from "@/components/hero-film";
-import Magnetic from "@/components/magnetic";
-import ReactiveTitle from "@/components/reactive-title";
+
+
 
 /* Client logos, all rendered as flat light-gray marks on transparent
    backgrounds via brightness-0 invert. */
@@ -25,12 +25,12 @@ export default function Hero({ showClients = true }: { showClients?: boolean }) 
       <header className="relative z-10 flex flex-col items-stretch gap-4 px-6 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-10 sm:py-6 lg:px-14">
         <Link href="/" aria-label="Nexlytic home" className="w-fit rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
           <Image
-            src="/logo.png"
+            src="/nexlytic.svg"
             alt="Nexlytic"
-            width={652}
-            height={325}
+            width={144}
+            height={32}
             priority
-            className="logo-neon h-9 w-auto"
+            className="h-9 w-auto"
           />
         </Link>
         <nav
@@ -64,17 +64,7 @@ export default function Hero({ showClients = true }: { showClients?: boolean }) 
         </nav>
       </header>
 
-      <div className="hero-film-copy relative z-10 flex flex-1 flex-col justify-center px-6 sm:px-10 lg:pl-20">
-        <p className="hero-film-eyebrow">Munich · Digital growth studio</p>
-        <ReactiveTitle className="hero-film-title" lines={[{ text: "Built for" }, { text: "what’s" }, { text: "next.", accent: true }]} />
-        <p className="hero-film-tags">Brand. Web. Performance.</p>
-        <div className="hero-film-cta mt-7">
-          <Magnetic>
-            <Link href="/contact" className="inline-flex items-center gap-8 rounded-[3px] bg-white px-6 py-3.5 text-[14px] font-medium text-black transition-colors hover:bg-zinc-200">Build your next chapter <span aria-hidden="true"><ArrowUpRight/></span></Link>
-          </Magnetic>
-        </div>
-      </div>
-
+      <StudioIntro />
     </HeroFilm>
       {showClients && <div id="hero-clients" className="hero-film-clients relative z-10 flex flex-col gap-y-4 px-6 pb-12 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-12 sm:gap-y-5 sm:px-10 lg:px-14">
         <span className="text-[17px] font-semibold">Trusted By:</span>

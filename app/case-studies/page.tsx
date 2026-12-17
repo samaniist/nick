@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     url: "https://nexlytic.de/case-studies",
     images: [
       {
-        url: "/og.png",
+        url: "/nexlytic-studio.jpg",
         width: 1200,
         height: 630,
         alt: "Nexlytic selected work and case studies",
@@ -124,12 +124,12 @@ export default function CaseStudiesPage() {
             className="rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b9ff2b]"
           >
             <Image
-              src="/logo.png"
+              src="/nexlytic.svg"
               alt="Nexlytic"
-              width={652}
-              height={325}
+              width={144}
+              height={32}
               priority
-              className="logo-neon h-8 w-auto sm:h-9"
+              className="h-8 w-auto sm:h-9"
             />
           </Link>
           <nav className="flex items-center gap-3 sm:gap-7" aria-label="Page navigation">

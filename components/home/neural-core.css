@@ -1,0 +1,91 @@
+.nc {background:#020405;color:#edfaff;overflow:hidden;position:relative;z-index:9;order:1;isolation:isolate;--diameter:min(65vw,96svh);--from:47%;--to:50%;--side:72%}
+.live-build[data-enhanced=true] .nc {position:absolute;inset:0;opacity:clamp(0,calc(var(--birth)*5),1);display:var(--core-display,none)}
+.nc[inert] {pointer-events:none}
+.nc-orb {position:absolute;width:var(--diameter);aspect-ratio:1;left:var(--side);top:var(--to);translate:-50% -50%;touch-action:pan-y pinch-zoom}
+.live-build[data-enhanced=true] .nc-orb {
+ left:calc(50% + (var(--side) - 50%)*var(--shift));
+ top:calc(var(--from) + (var(--to) - var(--from))*var(--shift));
+ scale:calc(.025 + .975*var(--birth) - .17*var(--exit) - .78*var(--transfer));
+ transform:rotate(calc(var(--transfer)*75deg));
+ opacity:calc(1 - var(--transfer));
+}
+.nc-glass,.nc-orb canvas,.nc-links {position:absolute;inset:0;width:100%;height:100%}
+.nc-glass {background:url('/media/neural-core.webp') center/cover;mask-image:radial-gradient(circle,#000 54%,transparent 71%)}
+.live-build[data-enhanced=true] .nc-glass {opacity:calc(1 - var(--exit)*1.8)}
+.nc-orb:before {content:"";position:absolute;inset:12%;border-radius:50%;box-shadow:0 0 80px 15px #8cdfff77;opacity:clamp(0,calc(1 - var(--birth,1)),1)}
+.nc-glass:before {content:"";position:absolute;inset:0;background:radial-gradient(circle,#e2faff 0%,#90dfff99 2%,#6acbff30 12%,transparent 47%);animation:nc-beat 3s ease-in-out infinite alternate}
+.nc-links {pointer-events:none}
+.nc-links span,.nc-label,.nc-bottom,.nc-run li span {font:11px/1.4 var(--font-geist-mono),monospace;text-transform:uppercase;letter-spacing:.1em;color:#aed8e5}
+.nc-links span {position:absolute;background:#031019ed;border:1px solid #b2dce755;padding:7px 13px;border-radius:20px;box-shadow:0 0 25px #7fcbff22}
+.nc-links span:before {content:"";position:absolute;top:50%;height:1px;width:calc(var(--diameter)*.19);background:linear-gradient(90deg,transparent,#9bdcff,#fff,#73c5ee44,transparent);background-size:200%;animation:nc-signal 2.4s linear infinite;transform-origin:left}
+.nc-links span:first-child {left:15%;top:12%}
+.nc-links span:first-child:before {left:100%;rotate:54deg}
+.nc-links span:nth-child(2) {right:10%;top:42%}
+.nc-links span:nth-child(2):before {left:0;rotate:165deg;animation-delay:.6s}
+.nc-links span:last-child {left:16%;bottom:12%}
+.nc-links span:last-child:before {left:95%;rotate:-55deg;animation-delay:1.2s}
+.nc-copy {position:relative;z-index:1;width:42%;margin-left:6%;padding:8svh 0;pointer-events:none}
+.live-build[data-enhanced=true] .nc-copy {position:absolute;top:50%;translate:calc((var(--shift) - 1)*14vw) -50%;padding:0;opacity:var(--shift)}
+.nc-label {margin-bottom:3svh}
+.nc h2 {font-size:min(7vw,10svh);letter-spacing:-.08em;font-weight:510;line-height:.96}
+.nc h2 em {font-style:normal;color:#b2dce7}
+.nc-demo {margin-top:5svh;max-width:530px}
+.live-build[data-enhanced=true] :is(.nc-demo,.nc-links) {opacity:var(--demo);transform:translateY(calc((1 - var(--demo))*24px))}
+.nc button {pointer-events:auto;cursor:pointer;min-height:44px}
+.nc button:focus-visible {outline:2px solid #c1efff;outline-offset:3px}
+.nc-options {display:flex;gap:6px}
+.nc-options button {font-size:clamp(12px,1vw,17px);border:1px solid #abcbd64a;padding:0 1.3vw;border-radius:30px;transition:background .3s}
+.nc-options button:hover {border-color:#b2dce7}
+.nc-options button[aria-pressed=true] {background:#c9e8f1;color:#071619}
+.nc-run p {font-size:clamp(17px,1.55vw,26px);line-height:1.24;letter-spacing:-.03em;margin:3svh 0 1.6svh;min-height:2.5em}
+.nc-run li {display:flex;gap:10px;align-items:center;font-size:clamp(13px,1.05vw,18px);padding:1.4svh 0;border-top:1px solid #abdef526}
+.nc-run li span {width:27%;flex:none}
+.nc-bottom {display:flex;justify-content:space-between;align-items:center;color:#8da2aa;font-size:10px;margin-top:1svh}
+.nc-bottom button {display:flex;gap:8px;align-items:center;color:#d4f4ff}
+.nc:not([inert]) .nc-run>*:first-child,.nc:not([inert]) .nc-run li,.nc:not([inert]) .nc-links span {animation:nc-arrive .55s backwards}
+.nc:not([inert]) :is(.nc-run li,.nc-links span):first-child {animation-delay:.32s}
+.nc:not([inert]) :is(.nc-run li,.nc-links span):nth-child(2) {animation-delay:.88s}
+.nc:not([inert]) :is(.nc-run li,.nc-links span):nth-child(3) {animation-delay:1.44s}
+@keyframes nc-arrive {from{opacity:0;transform:translateY(10px)}}
+@keyframes nc-signal {to{background-position:-200% 0}}
+@keyframes nc-beat {from{opacity:.2}to{opacity:.95}}
+.live-build:not([data-enhanced=true]) .nc {order:-1}
+@media(max-aspect-ratio:1/1),(max-width:700px) and (orientation:portrait){
+ .nc {--diameter:min(82vw,41svh);--side:50%;--to:31%;padding:4svh 0}
+ .nc-copy,.live-build[data-enhanced=true] .nc-copy {position:relative;width:88%;padding:0;top:auto;translate:none}
+ .live-build[data-enhanced=true] .nc-copy {padding-top:2svh}
+ .nc-label {font-size:10px;margin-bottom:1svh}
+ .nc h2 {font-size:min(8vw,5.4svh);white-space:nowrap;letter-spacing:-.07em}
+ .nc h2 br {display:none}
+ .nc h2 em {margin-left:.22em}
+ .nc-demo {margin:37svh auto 0;max-width:560px}
+ .nc-options button {flex:auto;font-size:clamp(12px,3vw,16px)}
+ .nc-run p {margin:2svh 0 1.4svh;font-size:clamp(16px,2.2svh,23px)}
+ .nc-run li {font-size:clamp(12px,1.65svh,18px);padding:1.3svh 0;line-height:1.3}
+ .nc-run li span,.nc-bottom {font-size:clamp(9px,1.16svh,12px)}
+ .nc-links span {font-size:9px;padding:4px 9px}
+ .nc-links span:first-child,.nc-links span:last-child {left:1%}
+ .nc-links span:nth-child(2){right:0}
+}
+@media(max-height:700px){
+ .nc-label,.nc-run p {margin-bottom:1svh}
+ .nc-demo {margin-top:2svh}
+ .nc-run li {padding:.9svh 0}
+ .nc-bottom {margin-top:0}
+}
+@media(max-height:700px) and (orientation:portrait){
+ .nc {--diameter:36svh;--to:31%}
+ .nc-demo {margin-top:35svh}
+}
+@media(max-height:540px) and (orientation:landscape){
+ .nc {--diameter:51vw;--side:76%}
+ .nc-copy {width:48%;margin-left:4%}
+ .nc h2 {font-size:4.2vw}
+ .nc h2 br {display:none}
+ .nc h2 em {margin-left:.22em}
+ .nc-run p {font-size:14px;margin-top:1svh}
+ .nc-run li {font-size:12px}
+ .nc button {min-height:35px}
+ .nc-links span {font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){.nc *,.nc *:before {animation:none!important}}

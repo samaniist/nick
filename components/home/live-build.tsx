@@ -1,30 +1,30 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import "./live-build.css";
-import BuildFrame, { type Phases } from "./live-build-frame";
+import NeuralCore from "./neural-core";
+import ProjectCanvas from "./project-canvas";
 
 const STEPS = [
-  { no: "01", title: "Strategy", text: "We learn your business, goals and audience, then map a plan built for measurable results." },
-  { no: "02", title: "Design", text: "Structure becomes layout, type and colour that guide every visitor toward the goal." },
-  { no: "03", title: "Build", text: "Implemented with precision, creativity and modern technologies: fast, accessible, ready to scale." },
-  { no: "04", title: "Grow", text: "Live is the start. We continuously measure, optimize and scale for sustainable growth." },
+  ["Strategy", "We map the shortest route from a visitor’s first question to the action that matters to your business."],
+  ["Design", "We shape the type, colour and interactions around that journey, then test a working prototype with you."],
+  ["Build", "We turn the prototype into responsive components, connect your tools and test on real devices."],
+  ["Grow", "We follow the journey after launch, find where people drop off and test one improvement at a time."],
 ];
+const SPAN = 13.8;
 
-/* Final visual state of each step, used for the static (reduced-motion / no-JS) layout. */
-const FINAL: Phases[] = [
-  { s: 1, d: 0, b: 0, g: 0 },
-  { s: 1, d: 1, b: 0, g: 0 },
-  { s: 1, d: 1, b: 1, g: 0 },
-  { s: 1, d: 1, b: 1, g: 1 },
-];
-
-const SPAN = 4; // scroll progress runs 0 → 4, one unit per step
-const START = [0, 0.9, 1.9, 2.9]; // where each step's animation begins
 const clamp = (n: number) => Math.max(0, Math.min(1, n));
 const smooth = (n: number) => { const t = clamp(n); return t * t * (3 - 2 * t); };
 
+function inspect(e: PointerEvent<HTMLDivElement>) {
+  const box = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty("--mx", (e.clientX-box.left)+"px");
+  e.currentTarget.style.setProperty("--my", (e.clientY-box.top)+"px");
+}
+
 export default function LiveBuild() {
+  const [stop,setStop] = useState(0);
+  const dissolve = useRef(0);
   const scene = useRef<HTMLElement>(null);
   const items = useRef<(HTMLLIElement | null)[]>([]);
   const goTo = useRef<(i: number) => void>(() => {});
@@ -35,15 +35,49 @@ export default function LiveBuild() {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     let target = 0, displayed = 0, frame = 0, lastTime = 0, active = false, step = -1, disposed = false;
 
+    let lastStop = 0;
+    const core = root.querySelector<HTMLElement>("#automation")!;
+    const canvas = root.querySelector<HTMLElement>(".canvas-stage")!;
+    const copy = root.querySelector<HTMLElement>(".lb-copy")!;
     const distance = () => Math.max(1, root.offsetHeight - (root.firstElementChild as HTMLElement).offsetHeight);
     const paint = () => {
       const p = displayed;
-      root.style.setProperty("--s", smooth((p + 0.35) / 0.95).toFixed(4));
-      root.style.setProperty("--d", smooth((p - START[1]) / 0.8).toFixed(4));
-      root.style.setProperty("--b", smooth((p - START[2]) / 0.75).toFixed(4));
-      root.style.setProperty("--g", smooth((p - START[3]) / 0.75).toFixed(4));
-      const next = p < START[1] - 0.05 ? 0 : p < START[2] - 0.05 ? 1 : p < START[3] - 0.05 ? 2 : 3;
-      items.current.forEach((li, i) => li?.style.setProperty("--f", clamp(p - i).toFixed(3)));
+      const open = smooth(p/.6) * (1-smooth((p-3.55)/.76));
+      const zoom = smooth((p-4.1)/.85);
+      const reveal = smooth((p-4.44)/.55);
+      const next = Math.min(3, Math.floor(p));
+      const set = (key:string,value:number) => root.style.setProperty("--"+key,value.toFixed(4));
+      set("open",open);
+      set("orbit",open * (smooth((p-.45)/3.2) - .5));
+      set("zoom",zoom);
+      set("reveal",reveal);
+      set("scan",smooth((p-.2)/.4)*(1-smooth((p-3.55)/.35)));
+      set("scan-x",.5-.22*Math.cos(p*Math.PI));
+      set("scan-y",.68-.12*p);
+      set("progress", Math.min(1,p/4));
+      const stop = p < 4.65 ? -1 : p < 5.65 ? 0 : p < 6.42 ? 1 : p < 7.19 ? 2 : 3;
+      if (stop !== lastStop) {
+        lastStop = stop;
+        setStop(stop);
+      }
+      set("collapse",smooth((p-7.82)/.78));
+      const birth = smooth((p-8.55)/.76);
+      const shift = smooth((p-9.24)/.78);
+      const exit = smooth((p-11.78)/1.07);
+      dissolve.current = exit;
+      set("birth",birth);
+      core.style.setProperty("--core-display",birth > 0 ? "block" : "none");
+      set("shift",shift*(1-smooth((p-11.78)/.62)));
+      set("exit",exit);
+      set("transfer",smooth((p-12.86)/.77));
+      set("demo",smooth((p-10.05)/.55)*(1-smooth((p-11.7)/.35)));
+      core.inert = p < 10.25 || p > 11.95;
+      const gallery = p >= 4.77 && p < 8.15;
+      copy.inert = p >= 4.77;
+      if (canvas.inert === gallery) {
+        canvas.inert = !gallery;
+        root.dataset.gallery = String(gallery);
+      }
       if (next !== step) {
         step = next;
         root.dataset.step = String(step);
@@ -68,7 +102,7 @@ export default function LiveBuild() {
     };
     const schedule = () => { if (!frame && active && !disposed) frame = requestAnimationFrame(tick); };
     const measure = () => {
-      if (reduced.matches) return;
+      if (reduced.matches || !active) return;
       target = clamp(-root.getBoundingClientRect().top / distance()) * SPAN;
       schedule();
     };
@@ -76,7 +110,13 @@ export default function LiveBuild() {
       cancelAnimationFrame(frame); frame = 0;
       root.dataset.enhanced = String(!reduced.matches);
       if (reduced.matches) {
-        for (const k of ["--s", "--d", "--b", "--g"]) root.style.removeProperty(k);
+        core.inert = canvas.inert = copy.inert = false;
+        dissolve.current = 0;
+        delete root.dataset.gallery;
+        root.style.removeProperty("--collapse");
+        root.style.removeProperty("--reveal");
+        lastStop = 0;
+        setStop(0);
         items.current.forEach((li) => { li?.removeAttribute("data-on"); li?.removeAttribute("aria-current"); li?.style.removeProperty("--f"); });
         step = -1;
         return;
@@ -88,7 +128,7 @@ export default function LiveBuild() {
     goTo.current = (i: number) => {
       if (reduced.matches) { items.current[i]?.scrollIntoView({ block: "start" }); return; }
       // Land where that step's visual has fully formed.
-      const top = window.scrollY + root.getBoundingClientRect().top + distance() * (START[i] + 0.8) / SPAN;
+      const top = window.scrollY + root.getBoundingClientRect().top + distance() * (i + 0.65) / SPAN;
       window.scrollTo({ top, behavior: "smooth" });
     };
     const observer = new IntersectionObserver(([entry]) => {
@@ -104,7 +144,15 @@ export default function LiveBuild() {
     window.addEventListener("resize", measure);
     document.addEventListener("visibilitychange", visibility);
     configure();
+    // The browser may have followed the fragment before the scroll scenes expanded.
+    const fragment = window.location.hash;
+    const anchorFrame = fragment && requestAnimationFrame(() => {
+      if (window.location.hash === fragment) {
+        document.getElementById(fragment.slice(1))?.scrollIntoView({ behavior: "instant" });
+      }
+    });
     return () => {
+      if (anchorFrame) cancelAnimationFrame(anchorFrame);
       disposed = true;
       cancelAnimationFrame(frame);
       observer.disconnect();
@@ -117,37 +165,65 @@ export default function LiveBuild() {
   }, []);
 
   return (
-    <section ref={scene} id="process" className="live-build" data-scroll-scene aria-labelledby="live-build-title">
+    <section ref={scene} id="process" className="live-build" aria-labelledby="live-build-title">
       <div className="lb-stage">
+        <ProjectCanvas stop={stop} layers={<div aria-hidden="true" className="lb-stack">
+          <div className="lb-sheet lb-map"><RouteMap/></div>
+          <div className="lb-sheet lb-grid"><Blueprint/></div>
+          <div className="lb-sheet lb-code"><Code/></div>
+        </div>}/>
         <div className="lb-copy">
-          <p className="lb-eyebrow"><span>06</span> / How we build</p>
-          <h2 id="live-build-title" className="lb-title">
-            Watch it get built.<span>Blueprint to live.</span>
-          </h2>
-          <ol className="lb-steps">
-            {STEPS.map((s, i) => (
-              <li
-                key={s.no}
-                ref={(el) => { items.current[i] = el; }}
-                className="lb-step"
-              >
-                <button type="button" className="lb-step-btn" onClick={() => goTo.current(i)}>
-                  <span className="lb-step-no">{s.no}</span>
-                  <span className="lb-step-title">{s.title}</span>
-                  <span className="lb-step-bar" aria-hidden="true"><i /></span>
-                </button>
-                <p className="lb-step-text">{s.text}</p>
-                <div className="lb-step-visual">
-                  <BuildFrame phases={FINAL[i]} withShot={i >= 2} />
-                </div>
-              </li>
-            ))}
+          <h2 id="live-build-title">How we build<span>.</span></h2>
+          <p className="lb-kicker">04 / Process</p>
+          <ol>
+            {STEPS.map(([title,text],i)=><li key={title} ref={el=>{ items.current[i]=el; }}>
+              <button onClick={()=>goTo.current(i)}><small>0{i+1}</small>{title}</button>
+              <p>{text}</p>
+            </li>)}
           </ol>
+          <div className="lb-track"/>
         </div>
-        <div className="lb-visual">
-          <BuildFrame live />
+        <div aria-hidden="true" className="lb-inspect"
+          onPointerDown={inspect} onPointerMove={inspect}
+          onPointerLeave={e=>{
+            e.currentTarget.style.removeProperty("--mx");
+            e.currentTarget.style.removeProperty("--my");
+          }}>
+          <div className="lb-cut"><RouteMap/><Blueprint/><Code/><div className="lb-heat"/></div>
+          <div className="lb-ring"/>
+          <span>Move to inspect</span>
         </div>
+        <NeuralCore dissolve={dissolve}/>
       </div>
     </section>
   );
+}
+
+function RouteMap(){
+  return <svg viewBox="0 0 540 330" fill="none" stroke="currentColor">
+    <path d="M0 164H110C180 164 160 68 230 68H290C375 68 320 158 410 158H540M110 164C180 164 160 260 230 260H290C375 260 320 158 410 158" strokeWidth="2" strokeDasharray="7 5"/>
+    {[[110,164,"Visit"],[260,68,"Discover"],[260,260,"Compare"],[410,158,"Act"]].map(([x,y,label])=><g key={label} transform={`translate(${x} ${y})`}><circle r="9" fill="#bcefff"/><text y="32" fill="white" stroke="none" textAnchor="middle" fontSize="16">{label}</text></g>)}
+  </svg>
+}
+
+function Blueprint(){
+  return <svg viewBox="0 0 540 330" fill="none" stroke="currentColor">
+    <path d="M18 18H522V312H18ZM18 50H522M260 50V312M260 50L522 312M522 50L260 312"/>
+    <path strokeWidth="9" d="M34 34H110M375 34H498M36 97H233M36 118H185"/>
+    <path strokeWidth="3" d="M36 153H210M36 165H172M36 177H190"/>
+    <rect x="36" y="214" width="100" height="32" rx="16"/>
+    <circle cx="390" cy="181" r="81"/>
+  </svg>
+}
+
+function Code(){
+  return <pre>{`<main>
+  <ProductHero
+    image={product.cover}
+    title={product.name}
+  />
+  <Button onClick={addToCart}>
+    Add to cart
+  </Button>
+</main>`}</pre>
 }

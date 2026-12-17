@@ -34,7 +34,7 @@
 @keyframes enter{from{opacity:0;transform:translateY(30px)}}
 @keyframes appear{from{opacity:0;transform:scale(.8) rotate(-25deg)}}
 @media(max-width:760px){
-.nav nav a:first-child{display:none}.nav nav{gap:16px;font-size:12px}.nav img{width:62px}.nav nav a:last-child{gap:7px;padding:10px 12px}
+.nav nav a:first-child{display:none}.nav nav{gap:16px;font-size:12px}.nav img{width:104px;height:auto}.nav nav a:last-child{gap:7px;padding:10px 12px}
 .stage{display:block;min-height:0}.copy{padding:24px 0 0}.label{font-size:9px;gap:9px}
 .copy h1{font-size:min(21vw,11svh);margin:24px 0 0}
 .object{width:min(79vw,40svh);right:-10vw;top:clamp(164px,27svh,280px);transform:none}
@@ -42,7 +42,7 @@
 .rail{flex-wrap:wrap;gap:4px;padding:10px 0 18px;font-size:13px}.controls{width:100%;justify-content:space-between;order:-1}.rail a span{width:34px;height:34px}
 }
 @media(prefers-reduced-motion:reduce){.hero *{animation:none!important;transition:none!important}.tilt,.spin{transform:none}}
-.nav img{filter:brightness(0) invert(1)}
+
 @media(max-width:760px){
 .stage{display:grid;align-content:center}
 .copy{display:contents}

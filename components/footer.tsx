@@ -127,11 +127,11 @@ export default function Footer({ showCta = true }: { showCta?: boolean }) {
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 py-12 sm:px-10 lg:grid-cols-[1fr_auto]">
           <div>
             <Image
-              src="/logo.png"
+              src="/nexlytic.svg"
               alt="Nexlytic"
-              width={652}
-              height={325}
-              className="logo-neon h-9 w-auto"
+              width={144}
+              height={32}
+              className="h-9 w-auto"
             />
             <p className="mt-6 max-w-xs text-[15px] leading-relaxed text-zinc-400">
               Your digital agency for measurable growth and sustainable results.
