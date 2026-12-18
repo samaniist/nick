@@ -97,3 +97,9 @@
  .live-build[data-enhanced=true] .lb-inspect {inset:6% 4% 6% 42%}
 }
 .live-build:not([data-enhanced=true]) .lb-stage {display:flex;flex-direction:column-reverse}
+
+/* The transformed tiles overlap the viewport before their chapter is visible.
+   Keep the tile geometry but let native lazy loading wait for How we build. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .live-build:not([data-visited]) .pc-shot img {display:none}
+}

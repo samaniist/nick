@@ -134,6 +134,7 @@ export default function LiveBuild() {
     const observer = new IntersectionObserver(([entry]) => {
       active = entry.isIntersecting;
       root.dataset.active = String(active);
+      if (active) root.dataset.visited = "true";
       if (active) { measure(); if (!reduced.matches) { displayed = target; paint(); } }
       else { cancelAnimationFrame(frame); frame = 0; lastTime = 0; }
     });

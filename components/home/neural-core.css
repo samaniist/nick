@@ -89,3 +89,7 @@
  .nc-links span {font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){.nc *,.nc *:before {animation:none!important}}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .live-build:not([data-visited]) .nc-glass {background-image:none}
+}

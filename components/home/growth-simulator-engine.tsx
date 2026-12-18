@@ -1,10 +1,10 @@
 import { type CSSProperties } from "react";
 import { SERVICES, type Service } from "./growth-simulator-data";
 
-export default function GrowthEngine({step,focus,signal}:{step:number;focus:Service[];signal:string}){
+export default function GrowthEngine({ready,step,focus,signal}:{ready:boolean;step:number;focus:Service[];signal:string}){
   return <div className="axial" aria-hidden="true" style={{"--speed":(23-step*4-focus.length*.5)+"s","--power":.34+step*.16} as CSSProperties}>
     <svg viewBox="250 0 550 450" fill="none">
-      <image href="/media/axial-drive.webp" width="800" height="450"/>
+      {ready && <image href="/media/axial-drive.webp" width="800" height="450"/>}
       <defs>
         <linearGradient id="ax-steel" x2="1" y2=".18">
           <stop stopColor="#0d1113"/><stop offset=".45" stopColor="#66686a"/>

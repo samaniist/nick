@@ -64,6 +64,7 @@ export default function GrowthSimulator() {
   const [input,setInput]=useState<Input>(DEFAULT_INPUT);
   const [budget,setBudget]=useState(budgets[0]);
   const [step,setStep]=useState(0);
+  const [engineReady,setEngineReady]=useState(false);
   const plan=useMemo(()=>buildPlan(input),[input]);
   const focus=plan.services.slice(0,budget===budgets[1]?1:budget===budgets[2]?2:3);
   const options:Choice<string>[][]=[BUSINESSES,GOALS,STAGES,budgets.map(value=>({value,label:value}))];
@@ -75,6 +76,16 @@ export default function GrowthSimulator() {
   const result=step===4;
   const services=focus.map(s=>SERVICES[s].name).join(" + ");
   const summary=[plan.summary,"First phase: "+services].filter(Boolean).join("\n");
+
+  useEffect(()=>{
+    const observer = new IntersectionObserver(([entry])=>{
+      if (!entry.isIntersecting) return;
+      setEngineReady(true);
+      observer.disconnect();
+    }, {rootMargin:"1200px 0px"});
+    observer.observe(panel.current!);
+    return ()=>observer.disconnect();
+  },[]);
 
   useEffect(()=>{
     if(!moved.current)return;
@@ -98,7 +109,7 @@ export default function GrowthSimulator() {
         <p className="gs-mono">07 / Growth simulator</p>
         <h2 id="gs-title">What could your<br/>business <em>become?</em></h2>
       </header>
-      <GrowthEngine step={step} focus={focus} signal={plan.key+budget+step}/>
+      <GrowthEngine ready={engineReady} step={step} focus={focus} signal={plan.key+budget+step}/>
       {!result && <form className="gs-setup" onSubmit={e=>{e.preventDefault();go(step+1)}}>
         <div className="gs-progress" aria-hidden="true">{questions.map((q,i)=><i key={q} data-on={step>=i}/>)}</div>
         <fieldset key={step}>

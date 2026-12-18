@@ -64,7 +64,7 @@
 .footer-label {font-size:10px;color:#95b9c5}
 .footer-directory a {font-size:14px;min-height:38px;overflow-wrap:anywhere}
 .footer-wordmark {position:relative;width:110%;margin:1% -5% -1%;aspect-ratio:3.85;isolation:isolate;mix-blend-mode:screen;touch-action:pan-y pinch-zoom}
-.footer-wordmark>div,.footer-wordmark:after,.footer-portal:before {background:url('/media/smoked-glass.webp') center 46% / 100% auto no-repeat}
+.footer-wordmark>div,.footer-wordmark:after,.footer-portal[data-running]:before {background:url('/media/smoked-glass.webp') center 46% / 100% auto no-repeat}
 .footer-wordmark>div,.footer-wordmark:after {position:absolute;inset:0;mask-image:linear-gradient(transparent,black 10%,black 79%,transparent)}
 .footer-wordmark:after {content:"";filter:brightness(2.35) saturate(1.15);opacity:var(--wm-on);mask-image:radial-gradient(circle clamp(96px,16vw,260px) at var(--wm-x,50%) var(--wm-y,50%),black,transparent),linear-gradient(transparent,black 10%,black 79%,transparent);mask-composite:intersect}
 .footer-bottom {font-size:12px;color:#acc3ca}
@@ -126,3 +126,5 @@
 @media(prefers-reduced-motion:reduce){
  .letter-sent *,.letter-sent:before,.footer-portrait,.story-footer .reveal-line>span {animation:none;transition:none}
 }
+
+.footer-wordmark {content-visibility:auto}

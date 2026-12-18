@@ -76,6 +76,10 @@ export default function HeroFilm({ children }: { children: ReactNode }) {
       root.style.setProperty("--pointer-x", currentX.toFixed(3));
       root.style.setProperty("--pointer-y", currentY.toFixed(3));
       if (lastPaint === displayed) return;
+      if (lastPaint < 0 || (lastPaint > 0) !== (displayed > 0)) {
+        root.toggleAttribute("data-moving", displayed > 0);
+        if (displayed > 0 && mobile && !film.hasAttribute("src")) loadFilm();
+      }
       lastPaint = displayed;
       updateContent();
       const handoff = smooth((displayed - JOIN) / .19);
@@ -89,6 +93,7 @@ export default function HeroFilm({ children }: { children: ReactNode }) {
       intro.style.transform = `translateX(${-smooth((position + .86) / .39)*35}vw)`;
       slides.forEach((slide, i) => {
         const offset = i - position;
+        if (reduced.matches || Math.abs(offset) < 1.65) slide.dataset.loaded ||= "true";
         const visible = reduced.matches || Math.abs(offset) < .83;
         if (slide.hidden === visible) slide.hidden = !visible;
         const inert = !reduced.matches && i !== current;
@@ -149,6 +154,33 @@ export default function HeroFilm({ children }: { children: ReactNode }) {
 
       schedule();
     };
+    const mobile = window.matchMedia("(max-width: 767px) and (pointer: coarse)").matches;
+    const poster = root.querySelector<HTMLImageElement>(".hero-film-poster")!;
+    const loadFilm = () => {
+      if (!reduced.matches && !failedHero && !disposed) {
+
+        // Mobile can start scrubbing the fast-start file before the full download.
+        // Keep local random access on desktop for rapid trackpad reversals.
+        if (mobile) {
+          if (!film.hasAttribute("src")) {
+            film.preload = "auto";
+            film.src = "/media/hero/engine-mobile.mp4";
+          }
+        } else {
+          void source.load(FILM);
+        }
+      }
+    };
+    // Give the browser a paint opportunity before fetching the full scroll film.
+    let loadFrame = 0;
+    const queueFilm = () => {
+      if (mobile && !displayed) return;
+      cancelAnimationFrame(loadFrame);
+      loadFrame = requestAnimationFrame(() => { loadFrame = requestAnimationFrame(loadFilm); });
+    };
+    if (mobile) window.addEventListener("touchstart", loadFilm, { passive: true, once: true });
+    poster.addEventListener("load", queueFilm);
+    poster.addEventListener("error", loadFilm);
     const configure = () => {
       root.dataset.reduced = String(reduced.matches);
       if (reduced.matches) {
@@ -157,7 +189,7 @@ export default function HeroFilm({ children }: { children: ReactNode }) {
         root.dataset.ready = "false";
         pointerX = pointerY = currentX = currentY = displayed = 0;
       } else {
-        if (!failedHero) void source.load(FILM);
+        if (poster.complete) queueFilm();
       }
       contentStage = lastPaint = -1;
       updateContent();
@@ -224,6 +256,10 @@ export default function HeroFilm({ children }: { children: ReactNode }) {
       cancelAnimationFrame(frame);
       observer.disconnect(); resize.disconnect();
       scrub.dispose();
+      cancelAnimationFrame(loadFrame);
+      window.removeEventListener("touchstart", loadFilm);
+      poster.removeEventListener("load", queueFilm);
+      poster.removeEventListener("error", loadFilm);
       source.dispose();
       film.removeEventListener("loadeddata", ready); film.removeEventListener("error", fail);
       reduced.removeEventListener("change", configure); finePointer.removeEventListener("change", resetPointer);
@@ -239,7 +275,7 @@ export default function HeroFilm({ children }: { children: ReactNode }) {
     <section ref={scene} className="hero-film engine" data-scroll-scene aria-label="The Nexlytic story">
       <div className="hero-film-stage">
         <div className="hero-film-visual" aria-hidden="true">
-          <Image src="/media/hero/digital-engine-poster.jpg" alt="" fill priority sizes="100vw" className="hero-film-poster" />
+          <Image src="/media/hero/digital-engine-poster.jpg" alt="" fill preload fetchPriority="high" sizes="100vw" className="hero-film-poster" />
           <video ref={video} className="hero-film-first" muted playsInline preload="auto" tabIndex={-1} disablePictureInPicture aria-hidden="true" />
           <div className="engine-beam" />
           <div className="engine-screen">

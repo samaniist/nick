@@ -4,7 +4,7 @@ body:has(.hero-film[data-active="true"]) .scroll-cue { opacity: 0; pointer-event
 .hero-film-visual { position: absolute; inset: 0; z-index: -3; pointer-events: none; }
 .hero-film-visual video, .hero-film-poster { width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .hero-film-visual video { position: absolute; inset: 0; opacity: 0; }
-.hero-film[data-ready="true"] .hero-film-visual video { opacity: 1; }
+.hero-film[data-ready="true"][data-moving] .hero-film-visual video { opacity: 1; }
 .hero-film[data-failed="true"] .hero-film-first, .hero-film[data-reduced="true"] .hero-film-visual video { display: none; }
 .hero-film-lens { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .hero-film[data-failed="true"] .hero-film-lens, .hero-film[data-reduced="true"] .hero-film-lens { display: none; }
@@ -164,4 +164,10 @@ body:has(.hero-film[data-active="true"]) .scroll-cue { opacity: 0; pointer-event
     background: linear-gradient(transparent, #000d);
     opacity: var(--opening-opacity, 1);
   }
+}
+
+/* Reserve the opening frame while React prepares the scroll scenes. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .hero-film.engine:not([data-enhanced]) .hero-film-stage { height: 100svh; }
+  .hero-film.engine .disciplines article:not([data-loaded]) { --art: none !important; }
 }

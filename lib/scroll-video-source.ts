@@ -26,7 +26,7 @@ export function createScrollVideoSource(video: HTMLVideoElement, onError: () => 
       controller = request;
       pending = (async () => {
         try {
-          const response = await fetch(src, { signal: request.signal });
+          const response = await fetch(src, { signal: request.signal, priority: "low" });
           if (!response.ok) throw new Error(`Video request failed: ${response.status}`);
           const blob = await response.blob();
           if (disposed || request.signal.aborted) return false;
