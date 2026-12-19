@@ -27,8 +27,8 @@ async function resolveCategory(params: Props["params"]) {
 }
 
 export async function generateMetadata({params}: Props): Promise<Metadata> {
-  const {slug, title, intro} = await resolveCategory(params);
-  return pageMetadata(`/services/${slug}`, title + " in Munich", intro);
+  const {slug, searchTitle, description} = await resolveCategory(params);
+  return pageMetadata(`/services/${slug}`, searchTitle, description);
 }
 
 export default async function CategoryPage({params}: Props) {
@@ -43,7 +43,7 @@ export default async function CategoryPage({params}: Props) {
         <a href="#contact">Start a project <ArrowUpRight/></a>
       </header>
       <p className={s.tag}>0{index+1} / Nexlytic · Munich</p>
-      <h1>{category.title}</h1>
+      <h1>{category.heading}</h1>
     </div>
     <Chapter index={index} full/>
     <section className={s.feature}>
@@ -51,9 +51,9 @@ export default async function CategoryPage({params}: Props) {
         <p className={s.tag}>{file ? "Selected work" : "Illustrative scenario"}</p>
         <h2>{name}</h2>
         <p className={s.body}>{caption}</p>
-        {href && <a className={s.cta} href={href}>View project <ArrowUpRight/></a>}
+        {href && <a className={s.cta} href={href}>{category.slug === "development" ? "View concept" : "View project"} <ArrowUpRight/></a>}
       </div>
-      {file ? <Image width={1440} height={900} src={`/case-studies/${file}-home.png`} alt={name+" website"}/> :
+      {file ? <Image width={1440} height={900} src={`/case-studies/${file}-home.png`} alt={category.imageAlt}/> :
         category.slug === "white-label" ? <Badge/> :
         <ol className="space-y-4 text-2xl tracking-tight">
           {["Capture the enquiry","Match the CRM record","Assign a follow-up","Confirm the appointment"].map((step,i)=>
@@ -64,6 +64,6 @@ export default async function CategoryPage({params}: Props) {
       <Link href={`/services/${next.slug}`}>Next · {next.title} <ArrowUpRight/></Link>
     </nav>
     </div><ServicesFooter topic={category.title}/>
-    <ServiceData path={`/services/${category.slug}`} name={category.title} description={category.intro} />
+    <ServiceData path={`/services/${category.slug}`} name={category.heading} description={category.overview} />
   </main>;
 }

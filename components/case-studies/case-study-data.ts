@@ -30,7 +30,7 @@ export const webProjects: WebProject[] = [
     domain: "atlantiswellnesscenters.com",
     href: "https://www.atlantiswellnesscenters.com/",
     description:
-      "A calm, clearly structured digital experience that makes an expansive wellness offering feel considered and approachable.",
+      "The Atlantis Wellness Centers website organises a wide range of wellness services so visitors can compare options and find care.",
     services: ["Web Design", "Digital Experience"],
     preview: "atlantis",
     size: "wide",
@@ -40,7 +40,7 @@ export const webProjects: WebProject[] = [
     domain: "onelogy.com",
     href: "https://onelogy.com/",
     description:
-      "A bold, product-first storefront that gives an unconventional skincare format a clear and memorable digital identity.",
+      "A skincare storefront for Onelogy that shows how its products work and helps shoppers explore the range.",
     services: ["Web Design", "Brand Presentation", "Digital Product"],
     preview: "onelogy",
     size: "compact",
@@ -80,7 +80,7 @@ export const webProjects: WebProject[] = [
     domain: "mondzorgpraktijkveenendaal.nl",
     href: "https://mondzorgpraktijkveenendaal.nl/",
     description:
-      "A warm local-service experience that brings practical patient information and clear appointment paths to the foreground.",
+      "The Veenendaal dental practice website helps patients find treatment information and request an appointment.",
     services: ["Web Design", "User Experience", "Local Positioning"],
     preview: "veenendaal",
     size: "compact",
@@ -100,7 +100,7 @@ export const webProjects: WebProject[] = [
     domain: "mondzorghaveneiland.nl",
     href: "https://mondzorghaveneiland.nl/",
     description:
-      "A professional healthcare presence balancing a modern presentation with an approachable, reassuring experience.",
+      "A dental website for Mondzorg Haveneiland that introduces the practice and helps new patients find information about care.",
     services: ["Web Design", "User Experience", "Healthcare"],
     preview: "haveneiland",
     size: "wide",
@@ -120,7 +120,7 @@ export const webProjects: WebProject[] = [
     domain: "tandarts-corridor.nl",
     href: "https://tandarts-corridor.nl/",
     description:
-      "An editorial dental experience for Mondzorgpraktijk Veenendaal, pairing warm imagery and considered typography with clear paths to care and appointments.",
+      "The Tandarts Corridor website pairs treatment information with clear routes to dental care and appointment booking.",
     services: ["Web Design", "User Experience", "Healthcare"],
     preview: "corridor",
     size: "compact",
@@ -128,10 +128,10 @@ export const webProjects: WebProject[] = [
 ];
 
 export const capabilities = [
-  "Web Design",
-  "Web Development",
-  "Conversion Optimization",
-  "Growth Strategy",
-  "Amazon Growth",
-  "Performance Marketing",
-];
+  ["Web Design", "creative-design"],
+  ["Web Development", "development"],
+  ["Conversion Optimization", "marketing-growth#conversion"],
+  ["Growth Strategy", "marketing-growth"],
+  ["Amazon Growth", "e-commerce#amazon"],
+  ["Performance Marketing", "performance-marketing"],
+] as const;

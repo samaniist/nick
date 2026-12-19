@@ -88,8 +88,8 @@ export default function ContactExperience() {
             <span className="hero-neon">something big.</span>
           </h1>
           <p className="mt-6 max-w-md text-base leading-relaxed text-zinc-400 sm:text-lg">
-            Tell us where your business should be in twelve months — we&apos;ll
-            answer within one business day with a plan to get there.
+            Tell our Munich team about your website, campaign or agency brief.
+            We’ll reply within one business day with a suggested next step.
           </p>
 
           <ul className="mt-10 space-y-3">

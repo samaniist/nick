@@ -11,33 +11,33 @@ import TiltHover from "@/components/tilt-hover";
 import { ArrowDown, ArrowRight } from "@/components/icons";
 
 const path = "/services/performance-marketing";
-const name = "Performance Marketing";
-const description = "Performance marketing built around profitable growth — paid media strategy, conversion tracking, creative testing and continuous optimization from Nexlytic.";
+const name = "Performance Marketing Agency in Munich";
+const description = "Plan Google Ads and Meta campaigns with Nexlytic in Munich. Connect ad spend to enquiries and sales through conversion tracking and landing page tests.";
 export const metadata = pageMetadata(path, name, description);
 
 const capabilities = [
   {
     number: "01",
     title: "Paid search",
-    text: "Capture high-intent demand with a Google Ads structure built around margin, not vanity traffic.",
+    text: "Group Google Ads by search intent and set bids around the margin on each product or service.",
     tags: ["Google Ads", "Search", "Shopping"],
   },
   {
     number: "02",
     title: "Paid social",
-    text: "Turn sharp creative angles into a repeatable testing system across Meta's discovery ecosystem.",
+    text: "Compare ad concepts on Instagram and Facebook to see which messages bring qualified leads.",
     tags: ["Meta Ads", "Creative testing", "Retargeting"],
   },
   {
     number: "03",
     title: "Measurement",
-    text: "Build a reliable data layer so every decision connects ad spend to qualified leads and revenue.",
+    text: "Check each form submission or purchase is counted once and credited to the right campaign.",
     tags: ["GA4", "GTM", "Attribution"],
   },
   {
     number: "04",
     title: "Conversion",
-    text: "Improve the journey after the click with focused landing pages and an evidence-led CRO roadmap.",
+    text: "Test landing page headlines, forms and checkout steps to see where visitors drop out.",
     tags: ["Landing pages", "CRO", "A/B testing"],
   },
 ];
@@ -178,7 +178,7 @@ export default function PerformanceMarketingPage() {
               its place.
             </h1>
             <p className="pm-reveal pm-delay-2 mt-7 max-w-xl text-base leading-7 text-zinc-400 sm:text-lg sm:leading-8">
-              Paid media designed as a profit system—not a collection of campaigns. We connect strategy, creative, tracking and conversion into one measurable growth loop.
+              Our Munich team manages Google Ads and Meta campaigns. We track what happens after the click, from the first enquiry to the cost of winning a customer.
             </p>
             <div className="pm-reveal pm-delay-3 mt-9 flex flex-col gap-3 sm:flex-row">
               <Magnetic strength={0.18}>
@@ -224,9 +224,9 @@ export default function PerformanceMarketingPage() {
           <div className="grid gap-8 lg:grid-cols-2 lg:items-end">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#65733e]">One connected system</p>
-              <h2 className="mt-5 max-w-3xl text-4xl font-medium leading-[1.02] tracking-[-0.04em] sm:text-6xl">More than media buying.</h2>
+              <h2 className="mt-5 max-w-3xl text-4xl font-medium leading-[1.02] tracking-[-0.04em] sm:text-6xl">Google Ads and Meta Ads.</h2>
             </div>
-            <p className="max-w-xl text-base leading-7 text-zinc-600 lg:justify-self-end">Growth stalls when media, creative and measurement live in separate rooms. We bring them together, so each week produces a clearer next decision.</p>
+            <p className="max-w-xl text-base leading-7 text-zinc-600 lg:justify-self-end">Search ads reach people looking for a solution. Paid social introduces your offer to new audiences. We compare both by cost per lead or sale.</p>
           </div>
 
           <div className="mt-14 grid border-l border-t border-black/15 sm:grid-cols-2 lg:mt-20">
@@ -254,9 +254,9 @@ export default function PerformanceMarketingPage() {
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_78%_45%,rgba(185,255,43,.07),transparent_34%)]" aria-hidden="true" />
         <div className="relative mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-20">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#b9ff2b]">Live decision layer</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#b9ff2b]">Campaign reporting</p>
             <h2 className="mt-5 text-4xl font-medium leading-[1.03] tracking-[-0.04em] sm:text-6xl">See the signal.<br /><span className="text-zinc-500">Cut the noise.</span></h2>
-            <p className="mt-6 max-w-md text-base leading-7 text-zinc-400">A reporting layer should answer the next business question—not bury it under twenty charts.</p>
+            <p className="mt-6 max-w-md text-base leading-7 text-zinc-400">Which campaigns bring paying customers? Compare spend, leads and revenue by channel.</p>
             <div className="mt-9 flex flex-wrap gap-2">
               {[
                 <>Spend <ArrowRight className="mx-0.5 h-3 w-3" /> revenue</>,

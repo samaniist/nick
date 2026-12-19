@@ -6,8 +6,8 @@ import StoryFooter from "@/components/story-footer";
 import LiveBuild from "@/components/home/live-build";
 
 export const metadata = pageMetadata(
-  "/", "Nexlytic — Digital Growth Agency in Munich",
-  "Your digital growth agency in Munich — web design, SEO and performance marketing built for measurable, long-term success.",
+  "/", "Nexlytic — Web Design & Digital Agency in Munich",
+  "Work with a Munich studio on interactive web design, custom development, SEO and AI automation. Explore our projects or partner with us under your own brand.",
 );
 
 export default function Home() {

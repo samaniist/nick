@@ -15,8 +15,8 @@ import Magnetic from "@/components/magnetic";
 import TiltHover from "@/components/tilt-hover";
 
 export const metadata = pageMetadata(
-  "/case-studies", "Case Studies & Selected Work",
-  "Explore Nexlytic’s selected web design, development, Amazon growth, and performance marketing projects—including a campaign that generated more than 200% sales growth.",
+  "/case-studies", "Web Design, SEO & Amazon Case Studies",
+  "Explore Nexlytic’s work for dental practices, skincare brands and online retailers, including organic search data and an Amazon sales case study.",
 );
 
 const CASE_STUDIES_JSON_LD = {
@@ -131,7 +131,7 @@ export default function CaseStudiesPage() {
               Built to grow.
             </h1>
             <p className="work-reveal work-delay-2 mt-7 max-w-xl text-base leading-7 text-zinc-400 sm:text-lg sm:leading-8">
-              We combine strategy, design, development, and performance marketing to turn ambitious ideas into measurable digital outcomes.
+              Explore our web design and marketing work, from dental practice websites to skincare stores and Amazon campaigns.
             </p>
             <div className="work-reveal work-delay-3 mt-9 flex flex-col gap-3 sm:flex-row">
               <Magnetic strength={0.18}>
@@ -162,10 +162,10 @@ export default function CaseStudiesPage() {
           <div className="grid gap-10 border-b border-black/15 pb-12 lg:grid-cols-[0.82fr_1.18fr] lg:items-end lg:gap-20 lg:pb-16">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#65733e]">Featured impact / 01</p>
-              <h2 className="mt-5 text-4xl font-medium leading-[0.98] tracking-[-0.045em] sm:text-6xl">Growth you can measure.</h2>
+              <h2 className="mt-5 text-4xl font-medium leading-[0.98] tracking-[-0.045em] sm:text-6xl">Amazon sales growth.</h2>
             </div>
             <p className="max-w-xl text-base leading-7 text-zinc-600 lg:justify-self-end">
-              For Fiberglas Discount, the work connected Amazon growth, performance marketing, conversion optimization, and e-commerce growth around one commercial objective.
+              Fiberglas Discount wanted to grow sales on Amazon. Our work combined <Link href="/services/e-commerce#amazon">Amazon growth strategy</Link> with paid campaigns and conversion optimisation.
             </p>
           </div>
 
@@ -244,13 +244,13 @@ export default function CaseStudiesPage() {
           <div id="fiberglas-approach" className="scroll-mt-8 grid border-y border-black/15 lg:grid-cols-2">
             <article className="border-b border-black/15 py-10 lg:border-b-0 lg:border-r lg:pr-12">
               <span className="font-mono text-[10px] text-[#65733e]">01 / Challenge</span>
-              <h3 className="mt-4 text-2xl font-medium tracking-[-0.03em] sm:text-3xl">Turn marketplace activity into a stronger growth engine.</h3>
-              <p className="mt-4 max-w-lg text-base leading-7 text-zinc-600">The project called for a connected view of Amazon performance, customer decisions, and the conversion journey—not isolated marketing activity.</p>
+              <h3 className="mt-4 text-2xl font-medium tracking-[-0.03em] sm:text-3xl">Turn Amazon visits into sales.</h3>
+              <p className="mt-4 max-w-lg text-base leading-7 text-zinc-600">The challenge was to understand which campaigns brought interested shoppers to the listing and what influenced their decision to buy.</p>
             </article>
             <article className="py-10 lg:pl-12">
               <span className="font-mono text-[10px] text-[#65733e]">02 / Approach</span>
-              <h3 className="mt-4 text-2xl font-medium tracking-[-0.03em] sm:text-3xl">Align acquisition, conversion, and e-commerce growth.</h3>
-              <p className="mt-4 max-w-lg text-base leading-7 text-zinc-600">A focused performance approach brought the marketplace and conversion disciplines together around sustained sales growth.</p>
+              <h3 className="mt-4 text-2xl font-medium tracking-[-0.03em] sm:text-3xl">Connect advertising to purchase decisions.</h3>
+              <p className="mt-4 max-w-lg text-base leading-7 text-zinc-600">We combined performance marketing with conversion optimisation, connecting the work on Amazon to the goal of increasing sales.</p>
             </article>
           </div>
         </div>
@@ -262,11 +262,11 @@ export default function CaseStudiesPage() {
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#b9ff2b]">Selected web experiences / 02—{String(webProjects.length + 1).padStart(2, "0")}</p>
               <h2 id="web-experiences-title" className="mt-5 max-w-3xl text-4xl font-medium leading-[0.98] tracking-[-0.045em] sm:text-6xl">
-                Different stories.<br /><span className="text-zinc-500">One standard of craft.</span>
+                Web design<br /><span className="text-zinc-500">across industries.</span>
               </h2>
             </div>
             <p className="max-w-xl text-base leading-7 text-zinc-400 lg:justify-self-end">
-              From healthcare and wellness to product innovation and mission-led storytelling, each experience is shaped around the audience it needs to move.
+              See how design changes with the task, from finding a dentist and booking an appointment to understanding a skincare product before buying it.
             </p>
           </div>
 
@@ -276,7 +276,7 @@ export default function CaseStudiesPage() {
               const previewHeight = project.size === "full" ? "h-[255px] sm:h-[470px]" : "h-[255px] sm:h-[430px]";
 
               return (
-                <article key={project.name} className={`${columnClass} group min-w-0`}>
+                <article id={project.preview} key={project.name} className={`${columnClass} group min-w-0`}>
                   <TiltHover max={3.5} glare glareClass="rounded-[22px]" className="w-full">
                     <div className={`${previewHeight} relative overflow-hidden rounded-[22px] border border-white/12 bg-white/[0.025] shadow-[0_30px_80px_-34px_rgba(0,0,0,.8)] transition-colors duration-300 group-hover:border-white/25`}>
                       <ProjectPreview preview={project.preview} index={index} />
@@ -294,10 +294,10 @@ export default function CaseStudiesPage() {
                           href={project.href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          aria-label={`Visit ${project.name} website (opens in a new tab)`}
+                          aria-label={`View ${project.name} ${project.preview === "mag" ? "concept" : "website"} (opens in a new tab)`}
                           className="inline-flex min-h-11 shrink-0 items-center gap-2 self-start rounded-full border border-white/15 px-4 text-xs font-medium text-zinc-300 transition-colors duration-200 hover:border-white/40 hover:bg-white/[0.05] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b9ff2b]"
                         >
-                          Visit website <ExternalArrow className="h-4 w-4" />
+                          {project.preview === "mag" ? "View concept" : "Visit website"} <ExternalArrow className="h-4 w-4" />
                         </a>
                       </div>
                       <p className="mt-5 max-w-xl text-[15px] leading-7 text-zinc-400 sm:text-base">{project.description}</p>
@@ -354,14 +354,14 @@ export default function CaseStudiesPage() {
           <div className="flex flex-col gap-5 border-b border-white/10 pb-10 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#b9ff2b]">Connected capabilities</p>
-              <h2 id="capabilities-title" className="mt-4 text-3xl font-medium tracking-[-0.035em] sm:text-4xl">Built across the whole growth journey.</h2>
+              <h2 id="capabilities-title" className="mt-4 text-3xl font-medium tracking-[-0.035em] sm:text-4xl">Services behind the projects.</h2>
             </div>
-            <p className="max-w-md text-sm leading-6 text-zinc-500 sm:text-right">Strategy, craft, and performance—connected from the first idea to the next commercial decision.</p>
+            <p className="max-w-md text-sm leading-6 text-zinc-500 sm:text-right">Explore the design, development and marketing services behind our work.</p>
           </div>
           <ol className="grid sm:grid-cols-2 lg:grid-cols-3">
-            {capabilities.map((capability, index) => (
+            {capabilities.map(([capability, slug], index) => (
               <li key={capability} className="group flex min-h-32 items-end justify-between border-b border-white/10 py-7 pr-5 sm:border-r sm:px-5 sm:first:pl-0 sm:[&:nth-child(2n)]:border-r-0 lg:[&:nth-child(2n)]:border-r lg:[&:nth-child(3n)]:border-r-0 lg:[&:nth-child(4)]:pl-0">
-                <span className="text-lg font-medium tracking-[-0.02em] text-zinc-300 transition-colors duration-200 group-hover:text-white">{capability}</span>
+                <Link href={`/services/${slug}`} className="text-lg font-medium tracking-[-0.02em] text-zinc-300 transition-colors duration-200 group-hover:text-white">{capability}</Link>
                 <span className="font-mono text-[10px] text-zinc-600 transition-colors duration-200 group-hover:text-[#b9ff2b]">0{index + 1}</span>
               </li>
             ))}

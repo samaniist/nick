@@ -4,8 +4,8 @@ import ContactExperience from "@/components/contact/contact-experience";
 import Footer from "@/components/footer";
 
 export const metadata = pageMetadata(
-  "/contact", "Contact",
-  "Start your project with Nexlytic. Tell us about your goals and we'll reply within one business day — web design, SEO and performance marketing from Munich.",
+  "/contact", "Contact Our Munich Digital Agency",
+  "Talk to Nexlytic in Munich about a website, marketing campaign or white-label partnership. Send a project brief and get a reply within one business day.",
 );
 
 export default function ContactPage() {

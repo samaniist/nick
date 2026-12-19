@@ -2,6 +2,12 @@ type Category = {
   slug: string;
   title: string;
   short: string;
+  searchTitle: string;
+  heading: string;
+  sectionTitle: string;
+  description: string;
+  overview: string;
+  imageAlt: string;
   intro: string;
   example: [string, string, string, string];
   items: [string, string, boolean?][];
@@ -10,7 +16,13 @@ type Category = {
 export const categories: Category[] = [
   {
     slug: "creative-design", short: "Creative", title: "Creative & design",
-    intro: "From a visual identity to a cinematic website, we shape how your brand looks, moves and tells its story.",
+    searchTitle: "Branding & Web Design in Munich",
+    heading: "Branding & web design",
+    sectionTitle: "Brand identity, UX and motion design",
+    description: "Our Munich designers turn your brand identity into responsive websites, from the first user flow to the final animation.",
+    overview: "We start with the action a visitor needs to take. For a service business, that might mean designing a clear path from a first visit to a booking. We prototype that journey before adding motion.",
+    imageAlt: "Samaniist personal website with expressive typography",
+    intro: "Our designers bring your brand identity to the web through responsive layouts, art direction and motion design.",
     example: ["Samaniist", "samaniist", "https://samaniist.com/", "Personal branding and interactive storytelling"],
     items: [
       ["Brand strategy & identity", "We define your audience, positioning and tone of voice, then build a logo system, colour palette and typography with guidelines for web and print."],
@@ -23,6 +35,12 @@ export const categories: Category[] = [
   },
   {
     slug: "development", short: "Development", title: "Development & technology",
+    searchTitle: "Next.js & WordPress Development in Munich",
+    heading: "Web development",
+    sectionTitle: "Custom websites and integrations",
+    description: "Hire a Munich web development team for custom Next.js sites, WordPress relaunches, web apps and CRM integrations, from prototype to launch.",
+    overview: "Choose WordPress when your editors need familiar publishing tools. For a custom interface, we can build in Next.js and connect your CMS, booking system or CRM.",
+    imageAlt: "MAG Rénovation concept landing page for a Bordeaux renovation business",
     intro: "We build fast, accessible websites, from interactive landing pages to custom Next.js sites and WordPress relaunches.",
     example: ["MAG Rénovation", "mag", "/mag", "Creative development and scroll animation for a renovation concept"],
     items: [
@@ -36,6 +54,12 @@ export const categories: Category[] = [
   },
   {
     slug: "ai-automation", short: "AI & automation", title: "AI & automation",
+    searchTitle: "AI Agents & Workflow Automation in Munich",
+    heading: "AI automation",
+    sectionTitle: "AI agents and CRM workflows",
+    description: "Automate lead routing, appointment booking and follow-ups with AI agents and CRM integrations. Our Munich team maps where human review is needed.",
+    overview: "Start with one repetitive task. A booking workflow can check for duplicate leads and assign a follow-up. An AI agent can draft replies from approved material and flag uncertain cases for review.",
+    imageAlt: "",
     intro: "Connect enquiries, CRM records and follow-ups. We map the work your team repeats and identify where a person needs to stay involved.",
     example: ["Enquiry to appointment", "", "", "Example workflow · A form checks for an existing contact, creates a CRM task and offers a booking link. Unclear enquiries go to a person for review."],
     items: [
@@ -48,11 +72,17 @@ export const categories: Category[] = [
   },
   {
     slug: "marketing-growth", short: "Growth", title: "Marketing & growth",
-    intro: "We connect search, ads and landing pages to qualified enquiries and sales, with reporting built around your business goals.",
+    searchTitle: "SEO & Digital Marketing Agency in Munich",
+    heading: "SEO & marketing",
+    sectionTitle: "Local SEO and conversion",
+    description: "Our Munich team audits technical SEO, improves local search visibility and tracks how organic visits turn into qualified enquiries and sales.",
+    overview: "We check which pages appear in search and where visitors leave. For a local practice, that means tracing the path from a treatment query to the service page and the appointment form.",
+    imageAlt: "Mondzorgpraktijk Veenendaal dental practice homepage",
+    intro: "We combine local SEO, paid ads and landing page tests to find which channels bring qualified enquiries and sales.",
     example: ["Mondzorgpraktijk Veenendaal", "veenendaal", "https://mondzorgpraktijkveenendaal.nl/", "Local positioning and patient experience for a dental practice"],
     items: [
-      ["SEO & local search", "We audit indexing and speed, research keywords and improve service pages, location pages and Google Business Profiles."],
-      ["AI search optimisation (GEO)", "We can review how clearly your pages describe your services, add verifiable sources and structure answers to common buyer questions. AI citations cannot be guaranteed.", true],
+      ["SEO & local search", "We check indexing and page speed, research local search terms and align service pages with your Google Business Profile."],
+      ["AI search optimisation (GEO)", "We structure answers to buyer questions, check service details against public profiles and link claims to evidence. AI citations cannot be guaranteed.", true],
       ["Google & Meta Ads", "We plan paid search and social campaigns, test creative and compare cost per qualified lead or sale before reallocating budget."],
       ["Conversion optimisation", "We look for drop-offs in forms, landing pages and checkout, then test changes to copy, layout and calls to action."],
       ["Analytics & tracking", "We define conversion events, check that they fire once and connect campaign spend to enquiries, appointments and orders."],
@@ -61,11 +91,17 @@ export const categories: Category[] = [
   },
   {
     slug: "e-commerce", short: "Commerce", title: "E-commerce",
+    searchTitle: "Shopify, WooCommerce & Amazon Services in Munich",
+    heading: "E-commerce",
+    sectionTitle: "Online shops and marketplaces",
+    description: "Build a Shopify, WooCommerce or Shopware store with Nexlytic in Munich. Get help with Amazon listings, advertising and mobile checkout.",
+    overview: "For your own store, we review product pages, payment options and checkout on mobile. For Amazon, we look at search terms, listing content and ad spend for each product.",
+    imageAlt: "Onelogy skincare storefront and product presentation",
     intro: "We design online shops and manage marketplace listings, from the first product image to mobile checkout.",
     example: ["Onelogy", "onelogy", "https://onelogy.com/", "Skincare product presentation and web design"],
     items: [
       ["Shopify", "We design storefronts, configure payments and shipping, and test checkout on mobile. For existing shops we start with where shoppers leave."],
-      ["Amazon", "We manage seller accounts, product launches, PPC, listing SEO, product images, A+ content and Brand Stores."],
+      ["Amazon", "We manage Amazon listings, product launches and PPC campaigns. We review search terms, product images, A+ content and Brand Stores."],
       ["WooCommerce", "We configure product variations, tax and delivery rules, and resolve plugin conflicts that slow down browsing or checkout."],
       ["Shopware", "We build storefronts for complex catalogues, connect inventory systems and configure sales channels across markets."],
       ["Marketplace management", "We review catalogue quality, stock updates and promotion schedules. For channels beyond Amazon, we first check platform access and feed requirements.", true],
@@ -73,6 +109,12 @@ export const categories: Category[] = [
   },
   {
     slug: "white-label", short: "White-label", title: "White-label partnerships",
+    searchTitle: "White-Label Web Design & Development for Agencies",
+    heading: "White-label services",
+    sectionTitle: "How we support agencies",
+    description: "Our Munich studio delivers white-label web design, development and campaign support. Your agency keeps the client relationship and presents the work.",
+    overview: "Send us a brief or an approved design. We agree on deliverables and review dates, share a staging link with your team and hand over source files for you to present under your brand.",
+    imageAlt: "",
     intro: "Your agency leads the client relationship. Our Munich studio works behind the scenes on design, development and campaigns under your name.",
     example: ["A launch under your name", "", "", "Example engagement · You supply an approved brief. We prototype the landing page, build it in staging and hand over the tested site for your client presentation."],
     items: [

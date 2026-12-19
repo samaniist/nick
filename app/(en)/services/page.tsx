@@ -5,8 +5,8 @@ import ServicesFooter from "./services-footer";
 import ServiceCatalog from "./service-catalog";
 
 export const metadata = pageMetadata(
-  "/services", "Creative Web Design, AI Automation & Growth in Munich",
-  "Munich-based studio for motion design, web development, AI automation, SEO, paid ads and e-commerce. Work directly with Nexlytic or bring us in as your white-label agency partner.",
+  "/services", "Web Design, Development & Marketing Services",
+  "Explore web design, development, AI automation, SEO, paid media and e-commerce services from Munich. Choose a project or a white-label partnership.",
 );
 
 export default function ServicesPage() {

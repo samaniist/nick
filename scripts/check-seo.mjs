@@ -10,6 +10,8 @@ assert.equal(urls.length, new Set(urls).size, "Duplicate sitemap URL");
 assert.ok(read("robots.txt.body").includes("Sitemap: " + origin + "/sitemap.xml"));
 
 const titles = new Set();
+const descriptions = new Set();
+const pages = new Map();
 const canonical = html => [...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)]
   .map(m => new URL(m[1]).href);
 for (const url of urls) {
@@ -23,7 +25,11 @@ for (const url of urls) {
   const title = html.match(/<title>(.+?)<\/title>/)?.[1];
   assert.ok(title && !titles.has(title), pathname);
   titles.add(title);
-  assert.match(html, /<meta name="description" content="[^"]+"/);
+  const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
+  assert.ok(description && !descriptions.has(description), "Missing or duplicate description: " + pathname);
+  descriptions.add(description);
+  assert.equal(html.match(/<h1(?:\s|>)/g)?.length, 1, pathname);
+  pages.set(pathname, html);
   assert.equal(new URL(html.match(/property="og:url" content="([^"]+)"/)[1]).href, url);
   for (const key of ["og:image", "twitter:image"]) {
     assert.ok(html.includes(key + '" content="' + origin + '/'), pathname + " " + key);
@@ -46,3 +52,18 @@ for (const file of readdirSync(root, { recursive: true })) {
   } else assert.ok(urls.includes(url), "Missing sitemap entry: " + file);
 }
 console.log("SEO checks passed for " + urls.length + " public URLs and excluded pages.");
+
+// Check the HTML that a crawler receives, including fragment destinations.
+for (const [path, html] of pages) {
+  for (const [, href] of html.matchAll(/<a\b[^>]*?\shref="([^"]+)"/g)) {
+    const target = new URL(href, origin + path);
+    if (target.origin !== origin || target.pathname === "/mag" || target.pathname.includes(".")) continue;
+    const destination = pages.get(target.pathname);
+    assert.ok(destination, path + " links to missing page " + href);
+    if (target.hash) {
+      const id = decodeURIComponent(target.hash.slice(1));
+      assert.ok(destination.includes(' id="' + id + '"'), path + " links to missing anchor " + href);
+    }
+  }
+}
+console.log("On-page checks passed for headings, descriptions and internal page links.");

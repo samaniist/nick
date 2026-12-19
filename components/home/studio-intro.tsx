@@ -23,7 +23,7 @@ export default function StudioIntro() {
         <p className={s.description} key={agency ? "agency" : "studio"}>
           {agency
             ? "White-label design, development and campaigns. You lead the client relationship."
-            : "A creative digital studio for brand identities, interactive websites and growth."}
+            : "A Munich web design studio for interactive websites, branding and digital growth."}
         </p>
       </div>
       <div className={s.actions}>
