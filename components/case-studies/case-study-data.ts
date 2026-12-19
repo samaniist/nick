@@ -128,7 +128,7 @@ export const webProjects: WebProject[] = [
 ];
 
 export const capabilities = [
-  ["Web Design", "creative-design"],
+  ["Web Design", "web-design"],
   ["Web Development", "development"],
   ["Conversion Optimization", "marketing-growth#conversion"],
   ["Growth Strategy", "marketing-growth"],

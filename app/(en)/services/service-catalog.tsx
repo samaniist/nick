@@ -7,6 +7,7 @@ import Link from "next/link";
 import { categories } from "./categories";
 
 const related: Partial<Record<string, [string, string]>> = {
+  "Brand strategy & identity": ["/services/web-design", "Custom web design in Munich"],
   "UI & UX design": ["/services/development", "Web development"],
   "Interactive storytelling": ["/case-studies#samaniist", "See Samaniist"],
   "Creative web development": ["/case-studies#mag", "See the MAG concept"],
@@ -15,7 +16,7 @@ const related: Partial<Record<string, [string, string]>> = {
   "SEO & local search": ["/case-studies#veenendaal", "Dental search data"],
   "Google & Meta Ads": ["/services/performance-marketing", "Performance marketing"],
   "Amazon": ["/case-studies#selected-work", "Amazon case study"],
-  "Design partner": ["/services/creative-design", "Web design services"],
+  "Design partner": ["/services/web-design", "Web design services"],
   "Development partner": ["/services/development", "Development services"],
 };
 

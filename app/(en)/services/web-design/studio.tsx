@@ -1,0 +1,128 @@
+"use client";
+
+import Closing from "./closing";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight } from "@/components/icons";
+import { controls, motions, packages, projectBrief } from "@/lib/web-design-brief";
+import { createScrollVideo } from "@/lib/scroll-video";
+import { createScrollVideoSource } from "@/lib/scroll-video-source";
+import Questions from "./questions";
+import s from "./studio.module.css";
+
+const clamp = (n: number) => Math.min(1, Math.max(0, n));
+
+function Packages({onBrief}: {onBrief:(brief:string)=>void}) {
+  const [tier, setTier] = useState(1);
+  const [configs, setConfigs] = useState(packages.map(item => item.values));
+  const values = configs[tier];
+  const brief=projectBrief([tier,...values].join("-"));
+  function update(field: number, value: number) {
+    onBrief(projectBrief([tier,...values.map((v,i)=>field===i?value:v)].join("-")));
+    setConfigs(old => old.map((row, i) => i === tier
+      ? row.map((v, j) => j === field ? value : v) : row));
+  }
+  return <section className={s.packages} id="investment" aria-labelledby="investment-title">
+    <p className={s.label}>06 / Investment</p>
+    <h2 id="investment-title">The right scale<br/><em>for your ambition.</em></h2>
+    <div className={s.index}>
+      {packages.map(({ name, use }, i) => <button key={name} type="button" aria-pressed={i===tier}
+        onClick={()=>{setTier(i);onBrief(projectBrief([i,...configs[i]].join("-")))}}>
+        <small>0{i+1}</small>{name}<span>{use}</span>
+      </button>)}
+    </div>
+    <div className={s.fields} role="group" aria-label={packages[tier].name+" project options"}>
+      {controls.slice(0,2).map(({name,min,max},i)=><div key={name}>
+        <span>{name}</span>
+        <button type="button" aria-label={"Decrease "+name} disabled={values[i]===min} onClick={()=>update(i,values[i]-1)}>−</button>
+        <output aria-label={name}>{values[i]}</output>
+        <button type="button" aria-label={"Increase "+name} disabled={values[i]===max} onClick={()=>update(i,values[i]+1)}>+</button>
+      </div>)}
+    </div>
+    <div className={s.motion} role="group" aria-label="Motion">
+      <span>Motion</span>
+      {motions.map((name,i)=><button type="button" key={name} aria-pressed={values[2]===i} onClick={()=>update(2,i)}>{name}</button>)}
+    </div>
+    <div className={s.quote}><span>Quote on request</span>
+      <a href="#contact" onClick={()=>onBrief(brief)}>Discuss my project <ArrowUpRight/></a>
+    </div>
+  </section>;
+}
+
+export default function Studio(){
+  const [brief,setBrief]=useState("");
+  const root=useRef<HTMLDivElement>(null);
+  const film=useRef<HTMLVideoElement>(null);
+  useEffect(()=>{
+    const scene=root.current!;
+    const stage=scene.firstElementChild as HTMLElement;
+    const video=film.current!;
+    const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+    const portrait=matchMedia("(max-aspect-ratio: 1/1)");
+    const source=createScrollVideoSource(video,()=>{scene.dataset.fallback="true"});
+    const scrub=createScrollVideo(video,()=>!document.hidden && !reduced.matches);
+    let frame=0,last=0,progress=0,target=0,requested=false;
+    function draw(now:number){
+      frame=0;
+      const elapsed=last?Math.min(64,now-last):16;
+      progress+=(target-progress)*(1-Math.exp(-elapsed/72));
+      if(Math.abs(progress-target)<.0002)progress=target;
+      const p=progress;
+      const set=(name:string,value:number)=>scene.style.setProperty("--"+name,String(clamp(value)));
+      set("enter",p/.09);
+      set("copy",Math.min((p-.05)/.12,(.57-p)/.11));
+      set("archive",(p-.61)/.36);
+      set("heading",(p-.76)/.19);
+      stage.inert=p<.09 || p>.55;
+      const time=clamp((p-.075)/.21)+clamp((p-.47)/.235)+clamp((p-.705)/.295);
+      scrub.setProgress(time/3);
+      if(progress!==target){last=now;frame=requestAnimationFrame(draw)}else last=0;
+    }
+    function measure(){
+      if(document.hidden||reduced.matches)return;
+      const rect=scene.getBoundingClientRect();
+      if(!requested && rect.bottom>0 && rect.top<innerHeight*3){
+        requested=true;
+        void source.load("/media/atelier/archive-"+(portrait.matches?"portrait":"wide")+".mp4");
+      }
+      target=clamp(-rect.top/Math.max(1,stage.offsetHeight*2.7));
+      if(!frame && target!==progress)frame=requestAnimationFrame(draw);
+    }
+    function reset(){
+      source.reset();
+      requested=false;
+      scene.dataset.fallback="false";
+      cancelAnimationFrame(frame);
+      frame=last=0;
+      if(reduced.matches){stage.inert=false;return}
+      measure();
+      if(!frame)frame=requestAnimationFrame(draw);
+    }
+    reset();
+    window.addEventListener("scroll",measure,{passive:true});
+    window.addEventListener("resize",measure);
+    document.addEventListener("visibilitychange",measure);
+    for(const q of [portrait,reduced])q.addEventListener("change",reset);
+    return ()=>{
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll",measure);
+      window.removeEventListener("resize",measure);
+      document.removeEventListener("visibilitychange",measure);
+      for(const q of [portrait,reduced])q.removeEventListener("change",reset);
+      scrub.dispose();source.dispose();
+    };
+  },[]);
+
+  return <><div ref={root} className={s.root}>
+    <div className={s.stage}>
+      <div className={s.media}>
+        <video ref={film} muted playsInline disablePictureInPicture aria-hidden="true" tabIndex={-1}/>
+      </div>
+      <Packages onBrief={setBrief}/>
+      <div className={s.archive} aria-hidden="true">
+        <p className={s.label}>07 / Knowledge archive</p>
+        <p>Good questions.<br/><em>Clear answers.</em></p>
+      </div>
+    </div>
+    <Questions/>
+  </div><Closing brief={brief}/></>;
+}

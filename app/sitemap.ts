@@ -7,6 +7,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     "/", "/contact", "/case-studies", "/services",
     ...categories.map(({ slug }) => `/services/${slug}`),
-    "/services/performance-marketing", "/impressum", "/datenschutz",
+    "/services/web-design", "/services/performance-marketing", "/impressum", "/datenschutz",
   ].map(path => ({ url: siteUrl(path) }));
 }

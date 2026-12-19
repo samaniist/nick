@@ -1,5 +1,6 @@
 "use client";
 
+import { projectBrief } from "@/lib/web-design-brief";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "@/components/icons";
@@ -46,13 +47,21 @@ type Errors = Partial<Record<"name" | "email" | "message", string>>;
 
 type Status = "idle" | "sending" | "sent" | "fallback";
 
-export default function ContactForm({ idPrefix = "c", topics: choices, initialTopic, letter = false }: { letter?: boolean; idPrefix?: string; topics?: string[]; initialTopic?: string }) {
+export default function ContactForm({ idPrefix = "c", topics: choices, initialTopic, initialBrief, letter = false }: { initialBrief?: string; letter?: boolean; idPrefix?: string; topics?: string[]; initialTopic?: string }) {
+  const messageField = useRef<HTMLTextAreaElement>(null);
   const topicSelect = useRef<HTMLSelectElement>(null);
   useEffect(() => {
     const topics: Record<string, string> = choices ? {
       brand: "Creative & design", sales: "E-commerce", systems: "AI & automation", leads: "Marketing & growth",
     } : { brand: "Branding", sales: "E-Commerce", systems: "Automation & Workflows", leads: "Lead Generation & Appointments" };
-    const goal = new URLSearchParams(window.location.search).get("goal");
+    const params = new URLSearchParams(window.location.search);
+    const brief = projectBrief(params.get("studio"));
+    if (brief && window.location.pathname === "/contact" && topicSelect.current && messageField.current && !messageField.current.value) {
+      topicSelect.current.value = "Web Design & Development";
+      messageField.current.value = brief + "\n\n";
+      return;
+    }
+    const goal = params.get("goal");
     if (!goal || !topicSelect.current || initialTopic) return;
     const value = topics[goal];
     if (Array.from(topicSelect.current.options).some(option => option.value === value)) {
@@ -257,6 +266,8 @@ export default function ContactForm({ idPrefix = "c", topics: choices, initialTo
           {letter ? "Here’s what I have in mind" : "Your project"} <span className="text-zinc-500">(optional)</span>
         </label>
         <textarea
+          ref={messageField}
+          defaultValue={initialBrief}
           id={`${p}-message`}
           name="message"
           rows={letter ? 3 : 4}
@@ -317,6 +328,7 @@ export default function ContactForm({ idPrefix = "c", topics: choices, initialTo
         </p>
       </div>
       <p className="text-xs leading-5 text-zinc-500">
+        {initialBrief !== undefined ? <>We use your details to respond to your enquiry. Read our <Link className="text-zinc-300 underline" href="/datenschutz#kontakt">privacy policy</Link>.</> : <>
         Mit dem Absenden verarbeiten wir Ihre Angaben zur Bearbeitung Ihrer Anfrage.
         Weitere Informationen finden Sie in unserer{" "}
         <Link
@@ -326,6 +338,7 @@ export default function ContactForm({ idPrefix = "c", topics: choices, initialTo
           Datenschutzerklärung
         </Link>
         .
+        </>}
       </p>
     </form>
   );
