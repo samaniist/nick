@@ -1,0 +1,48 @@
+// Run with node scripts/check-seo.mjs after next build. No live requests.
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync } from "node:fs";
+
+const root = new URL("../.next/server/app/", import.meta.url);
+const read = file => readFileSync(new URL(file, root), "utf8");
+const origin = "https://www.nexlytic.de";
+const urls = [...read("sitemap.xml.body").matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
+assert.equal(urls.length, new Set(urls).size, "Duplicate sitemap URL");
+assert.ok(read("robots.txt.body").includes("Sitemap: " + origin + "/sitemap.xml"));
+
+const titles = new Set();
+const canonical = html => [...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)]
+  .map(m => new URL(m[1]).href);
+for (const url of urls) {
+  const { pathname } = new URL(url);
+  assert.equal(url, origin + pathname);
+  const html = read((pathname === "/" ? "index" : pathname.slice(1)) + ".html");
+  assert.deepEqual(canonical(html), [url], pathname);
+  assert.doesNotMatch(html, /<meta name="(?:robots|googlebot)"[^>]*noindex/);
+  const lang = ["/impressum", "/datenschutz"].includes(pathname) ? "de" : "en";
+  assert.ok(html.includes('<html lang="' + lang + '"'), pathname);
+  const title = html.match(/<title>(.+?)<\/title>/)?.[1];
+  assert.ok(title && !titles.has(title), pathname);
+  titles.add(title);
+  assert.match(html, /<meta name="description" content="[^"]+"/);
+  assert.equal(new URL(html.match(/property="og:url" content="([^"]+)"/)[1]).href, url);
+  for (const key of ["og:image", "twitter:image"]) {
+    assert.ok(html.includes(key + '" content="' + origin + '/'), pathname + " " + key);
+  }
+  const graph = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/g)]
+    .flatMap(m => { const data = JSON.parse(m[1]); return data["@graph"] ?? [data]; });
+  const has = type => graph.some(node => node["@type"] === type);
+  assert.ok(has("Organization") && has("WebSite"), pathname);
+  if (pathname.startsWith("/services/")) assert.ok(has("Service") && has("BreadcrumbList"), pathname);
+  if (pathname === "/case-studies") assert.ok(has("CollectionPage"));
+}
+for (const file of readdirSync(root, { recursive: true })) {
+  if (!file.endsWith(".html") || file.startsWith("_")) continue;
+  const html = read(file);
+  const url = origin + "/" + (file === "index.html" ? "" : file.slice(0, -5));
+  if (file === "mag.html" || file.startsWith("proposals/")) {
+    assert.ok(!urls.includes(url));
+    assert.match(html, /<meta name="robots" content="noindex/);
+    if (file === "mag.html") assert.match(html, /<html lang="fr"/);
+  } else assert.ok(urls.includes(url), "Missing sitemap entry: " + file);
+}
+console.log("SEO checks passed for " + urls.length + " public URLs and excluded pages.");

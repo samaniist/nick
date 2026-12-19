@@ -1,3 +1,5 @@
+import { ServiceData } from "@/app/structured-data";
+import { pageMetadata } from "@/lib/site";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -10,6 +12,8 @@ import ServicesFooter from "../services-footer";
 import s from "../catalog.module.css";
 
 type Props = { params: Promise<{ category: string }> };
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return categories.map(({slug}) => ({category: slug}));
@@ -24,13 +28,7 @@ async function resolveCategory(params: Props["params"]) {
 
 export async function generateMetadata({params}: Props): Promise<Metadata> {
   const {slug, title, intro} = await resolveCategory(params);
-  const url = `https://www.nexlytic.de/services/${slug}`;
-  return {
-    title: title + " in Munich",
-    description: intro,
-    alternates: {canonical: url},
-    openGraph: {title: title + " | Nexlytic", description: intro, url},
-  };
+  return pageMetadata(`/services/${slug}`, title + " in Munich", intro);
 }
 
 export default async function CategoryPage({params}: Props) {
@@ -66,5 +64,6 @@ export default async function CategoryPage({params}: Props) {
       <Link href={`/services/${next.slug}`}>Next · {next.title} <ArrowUpRight/></Link>
     </nav>
     </div><ServicesFooter topic={category.title}/>
+    <ServiceData path={`/services/${category.slug}`} name={category.title} description={category.intro} />
   </main>;
 }

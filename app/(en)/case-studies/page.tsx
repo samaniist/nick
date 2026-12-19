@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import { JsonLd } from "@/app/structured-data";
+import { pageMetadata, siteUrl, websiteId } from "@/lib/site";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -13,30 +14,10 @@ import Footer from "@/components/footer";
 import Magnetic from "@/components/magnetic";
 import TiltHover from "@/components/tilt-hover";
 
-export const metadata: Metadata = {
-  title: {
-    absolute: "Case Studies & Selected Work | Nexlytic",
-  },
-  description:
-    "Explore Nexlytic’s selected web design, development, Amazon growth, and performance marketing projects—including a campaign that generated more than 200% sales growth.",
-  alternates: {
-    canonical: "/case-studies",
-  },
-  openGraph: {
-    title: "Case Studies & Selected Work | Nexlytic",
-    description:
-      "Selected web design, development, Amazon growth, and performance marketing work from Nexlytic.",
-    url: "https://nexlytic.de/case-studies",
-    images: [
-      {
-        url: "/nexlytic-studio.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Nexlytic selected work and case studies",
-      },
-    ],
-  },
-};
+export const metadata = pageMetadata(
+  "/case-studies", "Case Studies & Selected Work",
+  "Explore Nexlytic’s selected web design, development, Amazon growth, and performance marketing projects—including a campaign that generated more than 200% sales growth.",
+);
 
 const CASE_STUDIES_JSON_LD = {
   "@context": "https://schema.org",
@@ -44,12 +25,8 @@ const CASE_STUDIES_JSON_LD = {
   name: "Case Studies & Selected Work",
   description:
     "Selected web design, development, Amazon growth, and performance marketing projects from Nexlytic.",
-  url: "https://nexlytic.de/case-studies",
-  isPartOf: {
-    "@type": "WebSite",
-    name: "Nexlytic",
-    url: "https://nexlytic.de",
-  },
+  url: siteUrl("/case-studies"),
+  isPartOf: { "@id": websiteId },
   mainEntity: {
     "@type": "ItemList",
     itemListElement: [
@@ -108,10 +85,7 @@ function Tag({ children, light = false }: { children: React.ReactNode; light?: b
 export default function CaseStudiesPage() {
   return (
     <main className="overflow-hidden bg-[#080908] font-sans text-white selection:bg-[#b9ff2b] selection:text-black">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(CASE_STUDIES_JSON_LD) }}
-      />
+      <JsonLd data={CASE_STUDIES_JSON_LD} />
 
       <section className="relative min-h-dvh border-b border-white/10">
         <div className="work-hero-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />

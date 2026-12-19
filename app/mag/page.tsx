@@ -1,13 +1,10 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 import MagExperience from "./mag-experience";
 
-export const metadata: Metadata = {
-  title: "MAG Rénovation — L’art de tout réinventer",
-  description: "Rénovation intérieure et extérieure à Bordeaux. Découvrez une nouvelle vision de votre espace avec MAG Rénovation.",
+export const metadata = {
+  ...pageMetadata("/mag", "MAG Rénovation — L’art de tout réinventer",
+    "Rénovation intérieure et extérieure à Bordeaux. Découvrez une nouvelle vision de votre espace avec MAG Rénovation.", "fr_FR"),
   robots: { index: false, follow: false },
-  alternates: {
-    canonical: "/mag",
-  },
 };
 
 export default function MagPage() {

@@ -1,3 +1,4 @@
+import { siteUrl } from "@/lib/site";
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
 import {
@@ -31,7 +32,7 @@ export const metadata: Metadata = {
   description:
     "A connected website, local SEO and Google Ads strategy prepared for Atrosa Med Spa.",
   alternates: {
-    canonical: "https://nexlytic.de/proposals/atrosa-med-spa",
+    canonical: "/proposals/atrosa-med-spa",
   },
   robots: {
     index: false,
@@ -213,7 +214,7 @@ export default function AtrosaProposalPage() {
         <section className={styles.hero} aria-labelledby="proposal-title">
           <div className={styles.heroGrain} aria-hidden="true" />
           <div className={styles.heroTop}>
-            <a className={styles.nexlyticMark} href="https://nexlytic.de" aria-label="Nexlytic home">
+            <a className={styles.nexlyticMark} href={siteUrl("/")} aria-label="Nexlytic home">
               N<span>∕</span>
             </a>
             <div className={styles.wordmark} aria-label="Atrosa Med Spa">
@@ -547,7 +548,7 @@ export default function AtrosaProposalPage() {
                 <span>WhatsApp</span>
                 +49 176 70767725
               </a>
-              <a href="https://nexlytic.de/contact">
+              <a href={siteUrl("/contact")}>
                 <span>Contact</span>
                 Start the conversation <ArrowUpRight className="h-[1em] w-[1em]" />
               </a>

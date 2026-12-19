@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 
 import {
   LegalPage,
@@ -6,17 +6,10 @@ import {
   legalLinkClass,
 } from "@/components/legal/legal-page";
 
-export const metadata: Metadata = {
-  title: "Impressum",
-  description: "Impressum und Anbieterkennzeichnung von Nexlytic, Inhaber Ali Pouryaghma, München.",
-  alternates: { canonical: "/impressum" },
-  openGraph: {
-    title: "Impressum | Nexlytic",
-    description: "Anbieterkennzeichnung von Nexlytic.",
-    url: "https://nexlytic.de/impressum",
-    locale: "de_DE",
-  },
-};
+export const metadata = pageMetadata(
+  "/impressum", "Impressum",
+  "Impressum und Anbieterkennzeichnung von Nexlytic, Inhaber Ali Pouryaghma, München.", "de_DE",
+);
 
 const navItems = [
   { href: "#anbieter", label: "Anbieter" },

@@ -1,0 +1,51 @@
+import { organizationId, siteUrl, websiteId } from "@/lib/site";
+
+export function JsonLd({ data }: { data: object }) {
+  return <script type="application/ld+json"
+    dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />;
+}
+
+export function StudioIdentity() {
+  return <JsonLd data={{
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization", "@id": organizationId,
+        name: "Nexlytic", url: siteUrl("/"),
+        logo: siteUrl("/nexlytic.svg"), image: siteUrl("/nexlytic-studio.jpg"),
+        email: "hello@nexlytic.de", telephone: "+4917670767725",
+        address: { "@type": "PostalAddress", addressLocality: "München", addressCountry: "DE" },
+        founder: {
+          "@type": "Person", "@id": siteUrl("/#about-saman"),
+          name: "Saman Pouryaghma", jobTitle: "Founder",
+        },
+      },
+      {
+        "@type": "WebSite", "@id": websiteId, url: siteUrl("/"),
+        name: "Nexlytic", publisher: { "@id": organizationId },
+      },
+    ],
+  }} />;
+}
+
+export function ServiceData({ path, name, description }: {
+  path: string; name: string; description: string;
+}) {
+  const url = siteUrl(path);
+  const trail = [["Home", "/"], ["Services", "/services"], [name, path]];
+  return <JsonLd data={{
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service", "@id": url + "#service", url, name, description,
+        provider: { "@id": organizationId },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: trail.map(([label, href], i) => ({
+          "@type": "ListItem", position: i + 1, name: label, item: siteUrl(href),
+        })),
+      },
+    ],
+  }} />;
+}

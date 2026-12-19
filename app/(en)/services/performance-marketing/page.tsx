@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import { ServiceData } from "@/app/structured-data";
+import { pageMetadata } from "@/lib/site";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -9,14 +10,10 @@ import Magnetic from "@/components/magnetic";
 import TiltHover from "@/components/tilt-hover";
 import { ArrowDown, ArrowRight } from "@/components/icons";
 
-export const metadata: Metadata = {
-  title: "Performance Marketing",
-  description:
-    "Performance marketing built around profitable growth — paid media strategy, conversion tracking, creative testing and continuous optimization from Nexlytic.",
-  alternates: {
-    canonical: "/services/performance-marketing",
-  },
-};
+const path = "/services/performance-marketing";
+const name = "Performance Marketing";
+const description = "Performance marketing built around profitable growth — paid media strategy, conversion tracking, creative testing and continuous optimization from Nexlytic.";
+export const metadata = pageMetadata(path, name, description);
 
 const capabilities = [
   {
@@ -303,6 +300,7 @@ export default function PerformanceMarketingPage() {
           <span>© 2026 Nexlytic</span>
         </div>
       </footer>
+      <ServiceData path={path} name={name} description={description} />
     </main>
   );
 }

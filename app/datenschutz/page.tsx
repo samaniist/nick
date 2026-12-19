@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site";
 
 import {
   LegalPage,
@@ -6,18 +6,10 @@ import {
   legalLinkClass,
 } from "@/components/legal/legal-page";
 
-export const metadata: Metadata = {
-  title: "Datenschutzerklärung",
-  description:
-    "Datenschutzerklärung von Nexlytic mit Informationen zu Hosting, Server-Logs und Kontaktaufnahme.",
-  alternates: { canonical: "/datenschutz" },
-  openGraph: {
-    title: "Datenschutzerklärung | Nexlytic",
-    description: "Informationen zur Verarbeitung personenbezogener Daten bei Nexlytic.",
-    url: "https://nexlytic.de/datenschutz",
-    locale: "de_DE",
-  },
-};
+export const metadata = pageMetadata(
+  "/datenschutz", "Datenschutzerklärung",
+  "Datenschutzerklärung von Nexlytic mit Informationen zu Hosting, Server-Logs und Kontaktaufnahme.", "de_DE",
+);
 
 const navItems = [
   { href: "#verantwortlicher", label: "Verantwortlicher" },
