@@ -1,7 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  async redirects() {
+    return [{ source: "/phm.html", destination: "/phm", permanent: false }];
+  },
+  async rewrites() {
+    return [{ source: "/phm", destination: "/phm.html" }];
+  },
 };
 
 export default nextConfig;
