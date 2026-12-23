@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowUpRight } from "@/components/icons";
 import { createScrollVideo } from "@/lib/scroll-video";
 import { createScrollVideoSource } from "@/lib/scroll-video-source";
-import Gallery from "./gallery";
+import Gallery, { projectCount } from "./gallery";
 import s from "./atelier.module.css";
 
 const shots = [
@@ -86,8 +86,8 @@ export default function Atelier() {
       const reveal = clamp((progress - 4.6) / .16) * (1 - clamp((progress - 5) / .13));
       const exit = clamp((progress - 5) / .13);
       const entry = clamp((progress - 5.56) / .19);
-      const project = (progress - 5.68) / .33;
-      const next = progress < 5.57 ? -1 : Math.min(3, Math.max(0, Math.floor(project)));
+      const project = (progress - 5.68) * projectCount / (7 - 5.68);
+      const next = progress < 5.57 ? -1 : Math.min(projectCount - 1, Math.max(0, Math.floor(project)));
       if (next !== workIndex) {
         workIndex = next;
         setWork(next);

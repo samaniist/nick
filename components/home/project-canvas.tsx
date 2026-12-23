@@ -14,7 +14,7 @@ const indexOfTile = (x: number, y: number) =>
 const offsets = [-2, -1, 0, 1, 2];
 
 const route = [[0,0],[1,0],[1,1],[0,1]];
-const hues = ["#dabb72","#b77aff","#68b5ff","#ff8b4b","#6af8ca","#63d1e8","#ffb483","#d3ff83","#8eaefa"];
+const hues = ["#dabb72","#8fcfff","#b77aff","#68b5ff","#ff8b4b","#6af8ca","#63d1e8","#ffb483","#d3ff83","#8eaefa"];
 const longShots = new Set(["atlantis","veenendaal","haveneiland","onelogy","sepehr"]);
 
 export default function ProjectCanvas({layers,stop=0}: {layers?: ReactNode; stop?:number} = {}) {
@@ -91,7 +91,7 @@ export default function ProjectCanvas({layers,stop=0}: {layers?: ReactNode; stop
           return <div key={col+":"+row} data-tile="" data-x={x} data-y={y} data-current={selected}
             className="pc-tile" style={{"--end":item.preview==="haveneiland"?"50%":item.preview==="onelogy"?"62%":"100%","--depth":Math.min(2,Math.abs(x)+Math.abs(y)),transform:`translate(${x*100}%,${y*100}%)`} as CSSProperties}>
             <div className="pc-shot">
-            <Image src={`/case-studies/${file}.png`} alt="" width={900} height={540}
+            <Image src={item.preview==="ali"?"/media/atelier/ali.webp":`/case-studies/${file}.png`} alt="" width={900} height={540}
               sizes="(max-width:767px) 85vw, 46vw" draggable={false}/>
             {longShots.has(item.preview) && <Image className="pc-long" src={`/case-studies/${item.preview}-scroll.png`} alt="" width={900} height={1800} sizes="(max-width:767px) 85vw, 46vw" draggable={false}/>}
             </div>
@@ -105,7 +105,7 @@ export default function ProjectCanvas({layers,stop=0}: {layers?: ReactNode; stop
     </header>
     <div className="pc-info">
       <div aria-live="polite">
-        <p>0{active+1} / 0{projects.length} &nbsp; · &nbsp; {project.services.at(-1)}</p>
+        <p>{String(active+1).padStart(2,"0")} / {String(projects.length).padStart(2,"0")} &nbsp; · &nbsp; {project.services.at(-1)}</p>
         <h3 key={active}>{project.name}</h3>
       </div>
       <div className="pc-controls">

@@ -283,7 +283,7 @@ export default function CaseStudiesPage() {
                     </div>
                   </TiltHover>
                   <div className="mt-6 flex items-start gap-5 border-t border-white/10 pt-6 sm:mt-7 sm:pt-7">
-                    <span className="shrink-0 font-mono text-[10px] text-[#b9ff2b]">0{index + 2}</span>
+                    <span className="shrink-0 font-mono text-[10px] text-[#b9ff2b]">{String(index + 2).padStart(2, "0")}</span>
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-5">
                         <div>

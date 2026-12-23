@@ -9,9 +9,12 @@ import s from "./gallery.module.css";
 const work = [
   ["onelogy", "Onelogy", "Skincare", "A tablet-to-serum ritual, explained through product photography and motion.", "#bfcfdf"],
   ["mag", "MAG Rénovation", "Renovation · Concept", "A Bordeaux renovation concept that lets visitors explore the same room before and after.", "#f5ac68"],
+  ["ali", "Fahrschule Ali", "Driving school", "A scroll-controlled Lexus drive introduces a Munich driving school in German and Persian.", "#8fcfff"],
   ["samaniist", "Samaniist", "Personal brand", "A portrait of Saman Pouryaghma told through a sequence of photographs and first-person stories.", "#d4d7e1"],
   ["niksupports", "Nik Supports", "Disability support", "A calm introduction to support services, with a clear path to a first conversation.", "#82c8be"],
 ];
+
+export const projectCount = work.length;
 
 export default function Gallery({current,still=false}:{current:number;still?:boolean}) {
   const [selection,setSelection] = useState<{index:number;at:number}|null>(null);
@@ -48,7 +51,7 @@ export default function Gallery({current,still=false}:{current:number;still?:boo
       </div>
     </div>
     <div className={s.legend}>
-      <small>0{active+1} / 04 &nbsp; — &nbsp; {category}</small>
+      <small>0{active+1} / {String(projectCount).padStart(2,"0")} &nbsp; — &nbsp; {category}</small>
       <p>{copy}</p>
     </div>
     <Link prefetch={false} href="/case-studies" className={s.all}>View all work <ArrowUpRight/></Link>

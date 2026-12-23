@@ -5,6 +5,7 @@ export type ProjectPreview =
   | "onelogy"
   | "samaniist"
   | "niksupports"
+  | "ali"
   | "mag"
   | "corridor"
   | "sepehr";
@@ -44,6 +45,16 @@ export const webProjects: WebProject[] = [
     services: ["Web Design", "Brand Presentation", "Digital Product"],
     preview: "onelogy",
     size: "compact",
+  },
+  {
+    name: "Fahrschule Ali Qaderi",
+    domain: "ali-fahrschule.de",
+    href: "https://www.ali-fahrschule.de/",
+    description:
+      "A Lexus moves through the city as you scroll, introducing Ali Qaderi’s Munich driving school. Learners can compare licence options, explore the fleet and check prices in German or Persian.",
+    services: ["Web Design", "Development", "Scroll Animation"],
+    preview: "ali",
+    size: "full",
   },
   {
     name: "Samaniist",

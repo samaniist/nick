@@ -5,6 +5,13 @@ const screenshots: Record<
   ProjectPreviewName,
   { src: string; alt: string; domain: string; width: number; height?: number }
 > = {
+  ali: {
+    src: "/case-studies/ali-scroll.webp",
+    alt: "Fahrschule Ali Qaderi website showing the Lexus driving sequence and licence options",
+    domain: "ali-fahrschule.de",
+    width: 1440,
+    height: 2700,
+  },
   corridor: {
     src: "/case-studies/corridor-selected-scroll.png",
     alt: "Tandarts Corridor website: dental care and treatments",
