@@ -1,0 +1,29 @@
+h1.wide.wide{font-size:min(7.5vw,132px)}
+h2.heading.heading{font-size:min(5.5vw,95px);overflow-wrap:break-word}
+.related{padding:clamp(54px,7vw,120px) var(--pad) 0}
+.related>p,.read>p{color:var(--ice)}
+.related h2{margin-block:clamp(20px,2.4vw,36px) clamp(30px,3.8vw,60px)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.8vw,32px)}
+.cards a{background:radial-gradient(ellipse at 50% 15%,#14232a,#0c1012 64%);border:1px solid #ffffff26;border-radius:clamp(18px,1.8vw,32px);padding:clamp(20px,2.25vw,44px);position:relative}
+.cards a:hover{border-color:var(--ice)}
+.cards a>svg{position:absolute;top:clamp(16px,1.9vw,35px);right:clamp(16px,1.9vw,35px);width:1.55em;height:auto;color:var(--ice)}
+.cards img{margin:0 auto 2.4vw;width:60%;max-width:220px;mix-blend-mode:screen;aspect-ratio:1;object-fit:contain}
+.cards h3{font-size:clamp(19px,2.12vw,38px);font-weight:520;letter-spacing:-.055em;line-height:1.15}
+.cards p{max-width:32ch;margin-top:12px;color:#bcc8cd}
+.read{margin-top:clamp(35px,5vw,75px);display:flex;align-items:center;gap:4vw;flex-wrap:wrap}
+.read a{display:flex;align-items:center;font-size:clamp(16px,1.35vw,23px);gap:12px;letter-spacing:-.03em}
+.read a:hover{color:var(--ice)}
+.related::after{content:"";display:block;border-bottom:1px solid #ffffff30;padding-top:clamp(48px,7vw,112px)}
+@media(prefers-reduced-motion:no-preference){.cards img{transition:transform .65s cubic-bezier(.15,.55,.18,1)}.cards a:hover img{transform:rotate(-6deg) scale(1.05)}}
+@media(max-width:800px){
+ h2.heading.heading{font-size:clamp(35px,8.5vw,65px)}
+ .read{display:grid;gap:18px}
+ .cards{grid-template-columns:1fr}
+ .cards a{display:flex;align-items:center;gap:5vw;padding:26px 40px 26px 16px}
+ .cards img{margin:0;width:22vw;max-width:130px}
+ .cards h3{font-size:clamp(18px,4.7vw,30px)}
+ .cards p{font-size:clamp(14px,2.9vw,17px);margin-top:8px;line-height:1.4}
+ .cards a>svg{width:18px;top:15px;right:13px}
+}
+@media(max-width:690px){h1.wide.wide{font-size:min(14.2vw,87px)}}
+@media(max-width:420px){.cards a{padding:20px 26px 20px 8px;gap:10px}.cards a>svg{right:7px;top:7px;width:15px}.cards h3{letter-spacing:-.06em}.cards img{width:19vw}}

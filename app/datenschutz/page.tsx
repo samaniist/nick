@@ -98,7 +98,7 @@ export default function DatenschutzPage() {
         <p>
           Wenn Sie uns per Kontaktformular, E-Mail oder Telefon kontaktieren, verarbeiten
           wir Ihre Angaben zur Bearbeitung und Beantwortung Ihrer Anfrage. Beim Formular
-          sind Name und E-Mail-Adresse erforderlich. Beim Preischeck ist auch die Nachricht
+          sind Name und E-Mail-Adresse erforderlich. Bei den E-Commerce-Tools ist auch die Nachricht
           erforderlich. Thema und Telefonnummer können Sie in den übrigen Formularen freiwillig angeben.
         </p>
         <p>
@@ -132,9 +132,9 @@ export default function DatenschutzPage() {
 
       <LegalSection id="cookies" index="04" title="Cookies, Analyse und Werbetracking">
         <p>
-          Der Preischeck liest Ihre Preislisten lokal im Browser. Weder die Dateien noch
+          Preischeck, Margenrechner, Verkaufspreisrechner und CSV-Duplikat-Finder verarbeiten Ihre Daten lokal im Browser. Weder die Dateien noch
           ihre Namen, Artikelnummern, Preise oder Ergebnisse werden an uns übermittelt.
-          Die Kontaktanfrage enthält nur Ihre Formulareingaben und die Kennzeichnung „Preischeck“.
+          Die Kontaktanfrage enthält nur Ihre Formulareingaben und den Namen des verwendeten Tools.
         </p>
         <p>
           Um die Nutzung des Preischecks einzuschätzen, zählen wir die Aufrufe des Beispiels,

@@ -62,6 +62,8 @@
 .formula {margin-top:24px;background:#d7f4f9;padding:clamp(18px,2vw,30px);border-radius:14px;display:grid;gap:12px}
 .formula code {font:500 clamp(14px,1.09vw,19px)/1.65 var(--font-geist-mono),monospace;white-space:pre-wrap;user-select:all;word-break:break-word}
 .formula button {font-size:14px;justify-self:start;cursor:pointer;text-decoration:underline;text-underline-offset:4px;min-height:38px}
+.answer .action {margin-top:24px;background:var(--ink);color:var(--ice)}
+.answer .action:hover {background:#214550;color:white}
 .sources {margin-top:40px;padding-top:26px}
 .sources .eyebrow {margin-bottom:16px}
 .sources a {display:block;width:fit-content;font-size:clamp(15px,1.05vw,19px);padding-block:8px}

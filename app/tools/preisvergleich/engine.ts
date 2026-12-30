@@ -24,7 +24,7 @@ function separator(source: string) {
   return [...counts].sort((a, b) => b[1] - a[1])[0][0];
 }
 
-export function parseCSV(text: string): Sheet {
+export function parseCSV(text: string, minColumns: 1 | 2 = 2, preserveValues = false): Sheet {
   if (text.includes("\0") || text.includes("\uFFFD")) {
     throw new Error("Die Datei ist nicht lesbar. Bitte als CSV in UTF-8 speichern.");
   }
@@ -54,14 +54,14 @@ export function parseCSV(text: string): Sheet {
       }
     } else if (char === delimiter || char === "\n" || char === "\r" || char === undefined) {
       if (++count > 2_000_000) throw new Error("Bitte die Datei auf die benötigten Spalten und maximal 2 Millionen Zellen kürzen.");
-      row.push(cell.trim());
+      row.push(preserveValues ? cell : cell.trim());
       cell = "";
       closed = false;
       if (char === delimiter) continue;
-      if (row.some(Boolean)) {
+      if (row.some((value) => value.trim())) {
         if (!headers.length) {
-          if (row.length < 2) throw new Error("Mindestens zwei Spalten mit Überschriften erforderlich. Trennzeichen können Semikolon, Komma oder Tabulator sein.");
-          row.forEach((value, index) => headers.push(value || `Spalte ${index + 1}`));
+          if (row.length < minColumns) throw new Error("Mindestens zwei Spalten mit Überschriften erforderlich. Trennzeichen können Semikolon, Komma oder Tabulator sein.");
+          row.forEach((value, index) => headers.push(preserveValues ? value : value || `Spalte ${index + 1}`));
         } else {
           if (row.length !== headers.length) {
             throw new Error(`Zeile ${line} hat ${row.length} statt ${headers.length} Spalten. Bitte Trennzeichen und Dezimalkommas prüfen.`);

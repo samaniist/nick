@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowUpRight, ArrowLeft, ArrowDown, ArrowUp } from "@/components/icons";
 import { JsonLd } from "@/app/structured-data";
 import { organizationId, pageMetadata, siteUrl, websiteId } from "@/lib/site";
+import { tools, guidesFor, type Kind } from "../../../_kit/catalog";
 import Formula from "../formula";
 import { groups, guides, number, guidePath, toolPath } from "../catalog";
 import s from "../guide.module.css";
@@ -31,6 +32,7 @@ export async function generateMetadata(props: Props) {
 export default async function GuidePage(props: Props) {
   const guide = await guideFor(props);
   const index = guides.indexOf(guide);
+  const match = (Object.keys(guidesFor) as Kind[]).find(k => guidesFor[k].includes(guide.slug));
   const url = siteUrl(guidePath(guide.slug));
   const group = groups.find(g => g.entries.includes(guide))!;
   const related = group.entries.filter(g => g !== guide);
@@ -86,6 +88,7 @@ export default async function GuidePage(props: Props) {
             </section>)}
             <section className={s.answer}>
               <h2>{guide.question}</h2><p>{guide.answer}</p>
+              {match && <Link className={s.action} href={tools[match].path} prefetch={false}>{tools[match].name} öffnen <ArrowUpRight/></Link>}
             </section>
             {guide.sources && <div className={s.sources}>
               <h2 className={s.eyebrow}>Offizielle Dokumentation</h2>
