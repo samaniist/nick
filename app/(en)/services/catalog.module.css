@@ -86,3 +86,5 @@
 .detail h1{font-size:12vw}
 }
 .feature .badge{color:white;background-color:#030405}.catalog nav[aria-label="Next service"]{display:flex;border-top:1px solid #1113}
+
+.chapter a.toolLink{display:flex;width:fit-content;gap:8px;align-items:center;margin-top:18px;border-bottom:1px solid;padding-block:4px;font-size:clamp(15px,1.15vw,19px)}

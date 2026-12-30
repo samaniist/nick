@@ -20,7 +20,7 @@ for (const url of urls) {
   const html = read((pathname === "/" ? "index" : pathname.slice(1)) + ".html");
   assert.deepEqual(canonical(html), [url], pathname);
   assert.doesNotMatch(html, /<meta name="(?:robots|googlebot)"[^>]*noindex/);
-  const lang = ["/impressum", "/datenschutz"].includes(pathname) ? "de" : "en";
+  const lang = ["/impressum", "/datenschutz", "/tools/preisvergleich"].includes(pathname) ? "de" : "en";
   assert.ok(html.includes('<html lang="' + lang + '"'), pathname);
   const title = html.match(/<title>(.+?)<\/title>/)?.[1];
   assert.ok(title && !titles.has(title), pathname);
@@ -39,6 +39,11 @@ for (const url of urls) {
   const has = type => graph.some(node => node["@type"] === type);
   assert.ok(has("Organization") && has("WebSite"), pathname);
   if (pathname.startsWith("/services/")) assert.ok(has("Service") && has("BreadcrumbList"), pathname);
+  if (pathname === "/tools/preisvergleich") {
+    assert.ok(has("WebApplication") && has("BreadcrumbList"), pathname);
+    assert.ok(html.includes('property="og:locale" content="de_DE"'));
+    assert.equal(graph.find(node => node["@type"] === "WebApplication").offers.price, 0);
+  }
   if (pathname === "/case-studies") assert.ok(has("CollectionPage"));
 }
 for (const file of readdirSync(root, { recursive: true })) {

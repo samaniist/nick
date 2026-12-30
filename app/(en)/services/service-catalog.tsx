@@ -28,6 +28,9 @@ export function Chapter({index, full = false}: {index: number; full?: boolean}) 
       <h2>{full ? sectionTitle : title}</h2>
       <p className={s.body}>{full ? overview : intro}</p>
       {!full && <Link className={s.explore} href={`/services/${slug}`}>Explore {heading} <ArrowUpRight/></Link>}
+      {slug === "e-commerce" && <Link className={s.toolLink} href="/tools/preisvergleich" hrefLang="de">
+        Free supplier price checker (DE) <ArrowUpRight/>
+      </Link>}
       <svg className={s.orbit} viewBox="-180 -105 360 210" aria-hidden="true">
         {Array.from({length:36}, (_,i)=><ellipse key={i} rx={82-index*6} ry={35+index*9}
           transform={`translate(${(i-17.5)*5} 0) rotate(${i*(4+index)})`} />)}
