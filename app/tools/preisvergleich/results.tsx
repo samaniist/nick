@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight } from "@/components/icons";
+import { ArrowDown, ArrowLeft, ArrowRight } from "@/components/icons";
 import { exportCSV, type Result } from "./engine";
 import { measure } from "./measure";
 import s from "./preis.module.css";
@@ -48,7 +48,7 @@ export default function Results({ rows, target, demo, onClose }: {
     link.href = URL.createObjectURL(blob);
     link.download = demo ? "Nexlytic-Beispiel.csv" : "Nexlytic-Preischeck.csv";
     link.click();
-    if (!demo) measure("export");
+    if (!demo) measure("preischeck", "export");
     setTimeout(() => URL.revokeObjectURL(link.href), 30000);
   }
   function changePage(next: number) {
@@ -108,7 +108,6 @@ export default function Results({ rows, target, demo, onClose }: {
     <div className={s.next}>
       {demo ? <button className={s.primary} type="button" onClick={onClose}>Eigene Dateien wählen <ArrowRight/></button> :
         <button className={s.under} type="button" onClick={onClose}>Zielmarge ändern <ArrowLeft/></button>}
-      <a href="#kontakt" className={s.under}>Preisabgleich automatisieren <ArrowUpRight/></a>
     </div>
   </section>;
 }

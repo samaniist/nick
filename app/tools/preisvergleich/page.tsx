@@ -100,8 +100,8 @@ export default function PricePage() {
       <section className={s.contact} id="kontakt">
         <div>
           <p className={s.tag}>06 / Nexlytic · München</p>
-          <h2>Jede Woche <br/><em>neue Preise?</em></h2>
-          <p className={s.explain}>Wir prüfen, wie sich mehrere Lieferanten, abweichende Artikelnummern und regelmäßige Preisupdates in Ihrem Shop zusammenführen lassen. Für die erste Einschätzung reichen Angaben zu Ihrem System und Sortiment.</p>
+          <h2>20 Zeilen. <br/><em>Kostenlos.</em></h2>
+          <p className={s.explain}>Zwei Händler verwenden unterschiedliche Artikelnummern für dasselbe Produkt? Wir zeigen Ihnen an einer Stichprobe, welche Positionen sich eindeutig zuordnen lassen und wo Sie vor dem Import nachprüfen sollten.</p>
           <a className={s.under} href="mailto:hello@nexlytic.de">hello@nexlytic.de <ArrowUpRight/></a>
         </div>
         <Contact/>

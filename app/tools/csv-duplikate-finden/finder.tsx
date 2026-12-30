@@ -2,6 +2,7 @@
 
 import { useMemo, useRef, useState } from "react";
 import { ArrowDown, ArrowLeft, ArrowRight } from "@/components/icons";
+import { measure } from "../preisvergleich/measure";
 import { detect, parseCSV, type Sheet } from "../preisvergleich/engine";
 import { exportRows, findDuplicates, type Keep } from "./engine";
 import s from "./finder.module.css";
@@ -55,6 +56,7 @@ function Inspection({ sheet, sample, onClear }: { sheet: Sheet; sample: boolean;
   function save(mode: Keep | "duplicates") {
     if (!result) return;
     const filename = mode === "duplicates" ? "duplikate" : "bereinigt";
+    if (!sample) measure("duplikate","export");
     download(exportRows(sheet, result, mode), (sample ? "beispiel-" : "") + filename + ".csv");
   }
 
@@ -159,6 +161,7 @@ export default function Finder({ demo }: { demo: number }) {
       if (sheet.rows.length > 50_000 || sheet.headers.length > 1_000) {
         throw new Error("Bitte kürzen Sie die Datei auf maximal 50.000 Datenzeilen und 1.000 Spalten.");
       }
+      measure("duplikate","pruefung");
       setFile({ name: source.name, sheet });
     } catch (e) {
       setError(e instanceof Error ? e.message : "Datei nicht lesbar. Bitte als CSV speichern.");
@@ -168,7 +171,7 @@ export default function Finder({ demo }: { demo: number }) {
   return <div className={s.finder}>
     <div className={s.title}>
       <h2>Duplikate finden.</h2>
-      <button type="button" className={s.link} onClick={() => setClosedDemo(showDemo ? demo : -1)}>
+      <button type="button" className={s.link} onClick={() => { if (!showDemo) measure("duplikate","beispiel"); setClosedDemo(showDemo ? demo : -1); }}>
         {showDemo ? (file ? "Zurück zu Ihrer Datei" : "Eigene Datei prüfen") : "Beispiel ausprobieren"} <ArrowRight/>
       </button>
     </div>

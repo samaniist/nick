@@ -4,6 +4,8 @@ import Image from "next/image";
 import { useState, type PointerEvent } from "react";
 import { ArrowDown } from "@/components/icons";
 import type { Kind } from "./catalog";
+import { measure } from "../preisvergleich/measure";
+import Review from "./review";
 import Calculator from "./calculator";
 import Finder from "../csv-duplikate-finden/finder";
 import s from "../preisvergleich/preis.module.css";
@@ -19,6 +21,7 @@ type Props = { kind:Kind; name:string; hero:string[]; intro:string; button:strin
 export default function Start({kind,name,hero,intro,button}:Props) {
   const [demo, setDemo] = useState(0);
   function example() {
+    measure(kind, "beispiel");
     setDemo(v => v + 1);
     requestAnimationFrame(() => {
       const area = document.getElementById("rechner");
@@ -53,6 +56,7 @@ export default function Start({kind,name,hero,intro,button}:Props) {
       </div>
       <noscript>Bitte aktivieren Sie JavaScript, um das Tool zu verwenden.</noscript>
       {kind==="duplikate" ? <Finder demo={demo}/> : <Calculator key={demo} mode={kind} demo={demo>0}/>}
+      <Review tool={kind}/>
     </section>
   </>;
 }

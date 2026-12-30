@@ -61,6 +61,8 @@ const previews = new Set();
 for (const path of toolkit) {
   const page = pages.get(path);
   assert.ok(page && page.includes('id="tools"'), path);
+  assert.ok(page.includes('20 Zeilen kostenlos prüfen lassen') && page.includes('Kostenlosen Check anfragen'), path);
+  assert.ok(page.includes('id="kontakt"') && page.includes('href="#kontakt"'),path);
   for (const other of toolkit.filter(h => h !== path)) {
     assert.ok(page.includes('href="'+other+'"'),path+" missing "+other);
   }

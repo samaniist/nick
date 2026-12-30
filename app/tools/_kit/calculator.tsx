@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { calculationCounter, measure } from "../preisvergleich/measure";
+import { useRef, useState } from "react";
 import { calculate, empty, sample, type Field, type Mode } from "./math";
 import s from "../preisvergleich/preis.module.css";
 import c from "./calculator.module.css";
@@ -12,6 +13,7 @@ const pct = (n: number) => decimal.format(n) + " %";
 const names = {cost:"Einkaufspreis netto", price:"Verkaufspreis netto", target:"Zielmarge", fee:"Verkaufsgebühr", fixed:"Weitere Stückkosten", discount:"Geplanter Rabatt", vat:"MwSt. auf Listenpreis"};
 
 export default function Calculator({mode, demo}:{mode:Mode; demo:boolean}) {
+  const counter = useRef(calculationCounter());
   const sales = mode === "verkaufspreis";
   const [values,set] = useState(() => demo ? sample(mode) : empty);
   const [example,mark] = useState(demo);
@@ -26,7 +28,12 @@ export default function Calculator({mode, demo}:{mode:Mode; demo:boolean}) {
           value={values[name]} placeholder={required || name === "vat" ? "–" : "0,00"}
           aria-required={required} aria-label={names[name] + (percent ? " in Prozent" : " in Euro")}
           aria-invalid={!!errors[name]} aria-describedby={errors[name] ? "error-" + name : undefined}
-          onChange={e => { set({...values,[name]:e.target.value}); mark(false); }}/>
+          onChange={e => {
+            const next = {...values,[name]:e.target.value};
+            if (counter.current(name,!!calculate(mode,next).result)) measure(mode,"berechnung");
+            set(next);
+            mark(false);
+          }}/>
         <span aria-hidden="true">{percent ? "%" : "€"}</span>
       </span>
       {errors[name] && <small id={"error-"+name}>{errors[name]}</small>}
@@ -36,14 +43,14 @@ export default function Calculator({mode, demo}:{mode:Mode; demo:boolean}) {
   return <>
     <div className={s.toolHead}>
       <h2>{sales ? "Ihr Zielpreis." : "Ihre Marge."}</h2>
-      <button className={s.under} type="button" onClick={()=>{set(empty);mark(false);}}>Zurücksetzen</button>
+      <button className={s.under} type="button" onClick={()=>{counter.current=calculationCounter();set(empty);mark(false);}}>Zurücksetzen</button>
     </div>
     <p className={s.help}>Alle Beträge pro Stück in Euro. {sales ? "Die Zielmarge gilt nach Stückkosten und Gebühren." : "Verwenden Sie den tatsächlichen Verkaufspreis nach Rabatt."}</p>
     <div className={c.grid}>
       <div className={c.entry}>
         <div className={c.row}>
           <h3>{sales ? "Kalkulation" : "Nettopreise"}</h3>
-          {example ? <span className={s.tag}>Beispieldaten</span> : <button type="button" className={s.under} onClick={()=>{set(sample(mode));mark(true);}}>Beispiel laden</button>}
+          {example ? <span className={s.tag}>Beispieldaten</span> : <button type="button" className={s.under} onClick={()=>{measure(mode,"beispiel");counter.current=calculationCounter();set(sample(mode));mark(true);}}>Beispiel laden</button>}
         </div>
         <div className={c.inputs}>{field("cost")}{field(sales ? "target" : "price")}</div>
         <div className={c.row}><h3>Zusatzkosten</h3><span className={s.tag}>Optional</span></div>

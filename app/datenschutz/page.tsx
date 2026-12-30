@@ -137,9 +137,11 @@ export default function DatenschutzPage() {
           Die Kontaktanfrage enthält nur Ihre Formulareingaben und den Namen des verwendeten Tools.
         </p>
         <p>
-          Um die Nutzung des Preischecks einzuschätzen, zählen wir die Aufrufe des Beispiels,
-          Vergleiche mit Treffern, ausgelöste CSV-Exporte und erfolgreich übermittelte Anfragen
-          über separate Anfragen an unsere eigene Website. Der jeweilige Pfad bezeichnet die Aktion.
+          Für jedes Tool zählen wir Aufrufe der Beispiele, die erste Eingabe im Kontaktformular
+          und erfolgreich übermittelte Anfragen. Je nach Tool zählen wir auch Preisvergleiche mit
+          Treffern, gültige Berechnungen mit eigenen Eingaben, das erfolgreiche Einlesen einer
+          Liste zur Duplikatprüfung und ausgelöste CSV-Exporte außerhalb der Beispiele.
+          Dazu sendet der Browser separate Anfragen an unsere eigene Website. Der Pfad bezeichnet das Tool und die Aktion.
           Diese Zählanfragen enthalten weder Formulardaten noch Cookies oder Nutzerkennungen.
           Dabei fallen die unter „Hosting und Server-Logfiles“ beschriebenen Verbindungsdaten an.
           Wir werten die Anzahl der Aktionen in den Betriebsstatistiken unseres Hosters aus.

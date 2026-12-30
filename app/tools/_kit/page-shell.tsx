@@ -62,7 +62,7 @@ export default function ToolPage({kind}:{kind:Kind}) {
           <p className={s.explain}>{pitch}</p>
           <a className={s.under} href="mailto:hello@nexlytic.de">hello@nexlytic.de <ArrowUpRight/></a>
         </div>
-        <Contact topic={name}/>
+        <Contact tool={kind}/>
       </section>
     </main>
     <footer className={s.footer}>

@@ -102,7 +102,7 @@ export default async function GuidePage(props: Props) {
           <p>Prüfen Sie zwei Excel- oder CSV-Listen direkt im Browser. Ihre Dateien bleiben auf Ihrem Gerät.</p>
         </div>
         <div><Link href={trial} className={s.action}>Kostenlos vergleichen <ArrowUpRight/></Link>
-          <Link className={s.jump} href={contact}>Automatisierung anfragen <ArrowUpRight/></Link>
+          <Link className={s.jump} href={contact}>20 Zeilen kostenlos prüfen lassen <ArrowUpRight/></Link>
         </div>
       </section>
       <nav aria-label="Weiterlesen" className={s.related}>

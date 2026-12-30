@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useRef, useState, type FormEvent, type PointerEvent } from "react";
 import { ArrowDown, ArrowRight, ArrowUpRight } from "@/components/icons";
 import { compare, detect, parseCSV, type Mapping, type Result, type Sheet } from "./engine";
+import Review from "../_kit/review";
 import Results from "./results";
 import { measure } from "./measure";
 import s from "./preis.module.css";
@@ -124,7 +125,7 @@ export default function PriceCheck() {
   const isDemo = report?.demo ?? false;
   function showExample() {
     const { shop, supplier } = demoFiles();
-    measure("beispiel");
+    measure("preischeck", "beispiel");
     setError("");
     setReport({ rows: compare(shop.sheet, supplier.sheet, shop.map, supplier.map, 40), target: 40, demo: true });
     present("ergebnis");
@@ -144,7 +145,7 @@ export default function PriceCheck() {
     try {
       const rows = compare(shop.sheet, supplier.sheet, shop.map, supplier.map, margin);
       setReport({rows, target: margin, demo: false});
-      if (rows.some(row => row.change !== null)) measure("vergleich");
+      if (rows.some(row => row.change !== null)) measure("preischeck", "vergleich");
       present("ergebnis");
     } catch (e) { setError(e instanceof Error ? e.message : "Bitte prüfen Sie die Spalten."); }
   }
@@ -197,6 +198,7 @@ export default function PriceCheck() {
         {error && <p className={s.error} role="alert">{error}</p>}
       </form>
       {report && <Results key={String(isDemo)} {...report} onClose={() => {setReport(null); present("preischeck");}}/>}
+    <Review tool="preischeck"/>
     </section>
   </>;
 }
