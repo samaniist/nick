@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight } from "@/components/icons";
 import { exportCSV, type Result } from "./engine";
+import { measure } from "./measure";
 import s from "./preis.module.css";
 
 const status = {
@@ -47,6 +48,7 @@ export default function Results({ rows, target, demo, onClose }: {
     link.href = URL.createObjectURL(blob);
     link.download = demo ? "Nexlytic-Beispiel.csv" : "Nexlytic-Preischeck.csv";
     link.click();
+    if (!demo) measure("export");
     setTimeout(() => URL.revokeObjectURL(link.href), 30000);
   }
   function changePage(next: number) {

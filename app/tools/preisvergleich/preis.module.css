@@ -183,7 +183,7 @@
   .drop button:first-child {min-height:134px}
 }
 @media (max-width:690px) {
-  .header nav a:nth-child(2) {display:none}
+  .header nav a:nth-child(2),.header nav a:nth-child(3) {display:none}
   .header {height:70px;font-size:13px}
   .header img,.footer img {width:115px}
   .contactLink {gap:10px;padding:9px 13px}

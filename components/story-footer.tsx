@@ -106,7 +106,7 @@ export default function StoryFooter() {
       </div>
       <div className="footer-directory">
         <div className="footer-studio"><span className="footer-label">NEXLYTIC / CREATIVE DIGITAL STUDIO</span><p>We design.<br/>We engineer. We grow.</p></div>
-        <nav aria-label="Explore Nexlytic"><span className="footer-label">EXPLORE</span><Link href="/services">Services</Link><Link href="/case-studies">Our Work</Link><a href="#about-saman">Meet Saman</a><Link href="/services/white-label">For agencies</Link><Link href="/contact">Contact</Link></nav>
+        <nav aria-label="Explore Nexlytic"><span className="footer-label">EXPLORE</span><Link href="/services">Services</Link><Link href="/case-studies">Our Work</Link><Link href="/tools/preisvergleich" hrefLang="de" prefetch={false}>Free price checker (DE) <ArrowUpRight/></Link><a href="#about-saman">Meet Saman</a><Link href="/services/white-label">For agencies</Link><Link href="/contact">Contact</Link></nav>
         <div><span className="footer-label">GET IN TOUCH</span><a href="mailto:hello@nexlytic.de">hello@nexlytic.de</a><a href="tel:+4917670767725">+49 176 70767725</a><a href="https://wa.me/4917670767725" target="_blank" rel="noopener noreferrer">WhatsApp <ArrowUpRight/></a></div>
         <div><span className="footer-label">FIND US</span><a href="https://maps.google.com/?q=M%C3%BCnchen%2C+Deutschland" target="_blank" rel="noopener noreferrer">Munich, Germany <ArrowUpRight/></a><span className="footer-location-note">Local understanding.<br/>International perspective.</span></div>
       </div>

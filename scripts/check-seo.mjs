@@ -20,7 +20,7 @@ for (const url of urls) {
   const html = read((pathname === "/" ? "index" : pathname.slice(1)) + ".html");
   assert.deepEqual(canonical(html), [url], pathname);
   assert.doesNotMatch(html, /<meta name="(?:robots|googlebot)"[^>]*noindex/);
-  const lang = ["/impressum", "/datenschutz", "/tools/preisvergleich"].includes(pathname) ? "de" : "en";
+  const lang = ["/impressum", "/datenschutz"].includes(pathname) || pathname.startsWith("/tools/preisvergleich") ? "de" : "en";
   assert.ok(html.includes('<html lang="' + lang + '"'), pathname);
   const title = html.match(/<title>(.+?)<\/title>/)?.[1];
   assert.ok(title && !titles.has(title), pathname);
@@ -44,7 +44,21 @@ for (const url of urls) {
     assert.ok(html.includes('property="og:locale" content="de_DE"'));
     assert.equal(graph.find(node => node["@type"] === "WebApplication").offers.price, 0);
   }
+  if (pathname.startsWith("/tools/preisvergleich/ratgeber/")) {
+    assert.ok(has("Article") && has("BreadcrumbList"), pathname);
+    assert.ok(html.includes('property="og:locale" content="de_DE"'));
+    assert.ok(html.includes('href="/tools/preisvergleich#preischeck"'));
+    assert.ok(html.includes('href="/tools/preisvergleich#kontakt"'));
+    assert.ok(html.includes("<table") && html.includes("<article"));
+  }
   if (pathname === "/case-studies") assert.ok(has("CollectionPage"));
+}
+const tool = "/tools/preisvergleich";
+const guides = [...pages.keys()].filter(p => p.startsWith(tool+"/ratgeber/"));
+assert.equal(guides.length,10);
+for (const p of guides) assert.ok(pages.get(tool).includes('href="'+p+'"'),p);
+for (const p of ["/", "/services", "/services/e-commerce"]) {
+  assert.ok(pages.get(p).includes('href="'+tool+'"'),p);
 }
 for (const file of readdirSync(root, { recursive: true })) {
   if (!file.endsWith(".html") || file.startsWith("_")) continue;

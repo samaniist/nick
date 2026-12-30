@@ -31,7 +31,7 @@ export default function DatenschutzPage() {
       eyebrow="Rechtliche Angaben / 02"
       title="Datenschutz"
       intro="Transparent erklärt: welche personenbezogenen Daten beim Besuch dieser Website und bei einer Kontaktaufnahme verarbeitet werden."
-      updated="22. September 2026"
+      updated="30. Dezember 2026"
       navItems={navItems}
       siblingHref="/impressum"
       siblingLabel="Impressum"
@@ -98,8 +98,8 @@ export default function DatenschutzPage() {
         <p>
           Wenn Sie uns per Kontaktformular, E-Mail oder Telefon kontaktieren, verarbeiten
           wir Ihre Angaben zur Bearbeitung und Beantwortung Ihrer Anfrage. Beim Formular
-          sind Name und E-Mail-Adresse erforderlich; Thema, Telefonnummer und Nachricht
-          können freiwillig angegeben werden.
+          sind Name und E-Mail-Adresse erforderlich. Beim Preischeck ist auch die Nachricht
+          erforderlich. Thema und Telefonnummer können Sie in den übrigen Formularen freiwillig angeben.
         </p>
         <p>
           Erfolgt die Kontaktaufnahme zur Anbahnung oder Durchführung eines Vertrags, ist
@@ -132,14 +132,18 @@ export default function DatenschutzPage() {
 
       <LegalSection id="cookies" index="04" title="Cookies, Analyse und Werbetracking">
         <p>
-          Diese Website setzt derzeit keine einwilligungspflichtigen Cookies ein. Wir
-          verwenden keine Webanalyse-, Werbe- oder Retargeting-Dienste und erstellen keine
-          Nutzerprofile.
+          Der Preischeck liest Ihre Preislisten lokal im Browser. Weder die Dateien noch
+          ihre Namen, Artikelnummern, Preise oder Ergebnisse werden an uns übermittelt.
+          Die Kontaktanfrage enthält nur Ihre Formulareingaben und die Kennzeichnung „Preischeck“.
         </p>
         <p>
-          Sollten künftig entsprechende Technologien eingesetzt werden, wird diese
-          Datenschutzerklärung vorab angepasst und – soweit gesetzlich erforderlich – eine
-          Einwilligung eingeholt.
+          Um die Nutzung des Preischecks einzuschätzen, zählen wir die Aufrufe des Beispiels,
+          Vergleiche mit Treffern, ausgelöste CSV-Exporte und erfolgreich übermittelte Anfragen
+          über separate Anfragen an unsere eigene Website. Der jeweilige Pfad bezeichnet die Aktion.
+          Diese Zählanfragen enthalten weder Formulardaten noch Cookies oder Nutzerkennungen.
+          Dabei fallen die unter „Hosting und Server-Logfiles“ beschriebenen Verbindungsdaten an.
+          Wir werten die Anzahl der Aktionen in den Betriebsstatistiken unseres Hosters aus.
+          Wir erstellen keine Nutzerprofile und setzen dafür keine Werbe- oder Tracking-Cookies ein.
         </p>
       </LegalSection>
 

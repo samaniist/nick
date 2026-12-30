@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "@/components/icons";
+import { measure } from "./measure";
 import s from "./preis.module.css";
 
 export default function Contact() {
@@ -22,6 +23,7 @@ export default function Contact() {
         signal: AbortSignal.timeout(20000),
       });
       if (!response.ok || !(await response.json()).ok) throw new Error();
+      measure("anfrage");
       form.reset();
       set("sent");
     } catch { set("error"); }

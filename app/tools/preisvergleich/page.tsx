@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUp, ArrowUpRight } from "@/components/icons";
 import { JsonLd } from "@/app/structured-data";
 import { organizationId, pageMetadata, siteUrl, websiteId } from "@/lib/site";
+import Directory from "./ratgeber/directory";
 import PriceCheck from "./price-check";
 import Contact from "./contact";
 import s from "./preis.module.css";
@@ -68,6 +69,7 @@ export default function PricePage() {
         <a href="#preischeck">Preischeck</a>
         <a href="#anleitung">So geht’s</a>
         <a href="#faq">FAQ</a>
+        <a href="#ratgeber">Ratgeber</a>
         <a className={s.contactLink} href="#kontakt">Kontakt <ArrowUpRight/></a>
       </nav>
     </header>
@@ -92,9 +94,10 @@ export default function PricePage() {
           <summary>{q}<span aria-hidden="true"/></summary><p>{a}</p>
         </details>)}</div>
       </section>
+      <Directory/>
       <section className={s.contact} id="kontakt">
         <div>
-          <p className={s.tag}>04 / Nexlytic · München</p>
+          <p className={s.tag}>05 / Nexlytic · München</p>
           <h2>Jede Woche <br/><em>neue Preise?</em></h2>
           <p className={s.explain}>Wir prüfen, wie sich mehrere Lieferanten, abweichende Artikelnummern und regelmäßige Preisupdates in Ihrem Shop zusammenführen lassen. Für die erste Einschätzung reichen Angaben zu Ihrem System und Sortiment.</p>
           <a className={s.under} href="mailto:hello@nexlytic.de">hello@nexlytic.de <ArrowUpRight/></a>

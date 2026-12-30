@@ -5,6 +5,7 @@ import { useRef, useState, type FormEvent, type PointerEvent } from "react";
 import { ArrowDown, ArrowRight, ArrowUpRight } from "@/components/icons";
 import { compare, detect, parseCSV, type Mapping, type Result, type Sheet } from "./engine";
 import Results from "./results";
+import { measure } from "./measure";
 import s from "./preis.module.css";
 
 type Side = "shop" | "supplier";
@@ -123,6 +124,7 @@ export default function PriceCheck() {
   const isDemo = report?.demo ?? false;
   function showExample() {
     const { shop, supplier } = demoFiles();
+    measure("beispiel");
     setError("");
     setReport({ rows: compare(shop.sheet, supplier.sheet, shop.map, supplier.map, 40), target: 40, demo: true });
     present("ergebnis");
@@ -142,6 +144,7 @@ export default function PriceCheck() {
     try {
       const rows = compare(shop.sheet, supplier.sheet, shop.map, supplier.map, margin);
       setReport({rows, target: margin, demo: false});
+      if (rows.some(row => row.change !== null)) measure("vergleich");
       present("ergebnis");
     } catch (e) { setError(e instanceof Error ? e.message : "Bitte prüfen Sie die Spalten."); }
   }
