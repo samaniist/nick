@@ -72,7 +72,20 @@ const screenshots: Record<
   },
 };
 
-export default function ProjectPreview({ preview, index }: { preview: ProjectPreviewName; index: number }) {
+const altDE: Record<ProjectPreviewName,string> = {
+  ali: "Website der Fahrschule Ali Qaderi mit Lexus-Fahrt und Führerscheinklassen",
+  atlantis: "Startseite und Angebote von Atlantis Wellness Centers",
+  corridor: "Website von Tandarts Corridor mit Informationen zu Zahnbehandlungen",
+  veenendaal: "Startseite der Zahnarztpraxis Mondzorgpraktijk Veenendaal",
+  haveneiland: "Startseite der Zahnarztpraxis Mondzorg Haveneiland",
+  onelogy: "Startseite des Onelogy-Shops für Hautpflege",
+  samaniist: "Samaniist – Saman Pouryaghmas persönliche Website mit Projekten und Beiträgen",
+  niksupports: "Nik Supports – persönliche Unterstützung in Melbourne und online",
+  mag: "Landingpage-Konzept für MAG Rénovation mit animierter Renovierung",
+  sepehr: "Startseite von The Sepehr",
+};
+
+export default function ProjectPreview({ lang="en", preview, index }: { lang?:"en"|"de"; preview: ProjectPreviewName; index: number }) {
   const screenshot = screenshots[preview];
 
   return (
@@ -86,9 +99,9 @@ export default function ProjectPreview({ preview, index }: { preview: ProjectPre
         </span>
       </div>
       <div className="relative h-[calc(100%-2.5rem)] overflow-hidden bg-zinc-900">
-        <LiveSiteImage
+        <LiveSiteImage lang={lang}
           src={screenshot.src}
-          alt={screenshot.alt}
+          alt={lang === "de" ? altDE[preview] : screenshot.alt}
           width={screenshot.width}
           height={screenshot.height ?? 3600}
           sizes="(max-width: 1023px) 100vw, 58vw"

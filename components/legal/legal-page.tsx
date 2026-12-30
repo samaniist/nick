@@ -3,6 +3,8 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import Footer from "@/components/footer";
+import LanguageSwitch from "@/components/language-switch";
+import { localize, type Lang } from "@/lib/i18n";
 
 type LegalNavItem = {
   href: string;
@@ -10,6 +12,7 @@ type LegalNavItem = {
 };
 
 type LegalPageProps = {
+  lang?: Lang;
   eyebrow: string;
   title: string;
   intro: string;
@@ -21,6 +24,7 @@ type LegalPageProps = {
 };
 
 export function LegalPage({
+  lang = "de",
   eyebrow,
   title,
   intro,
@@ -30,9 +34,11 @@ export function LegalPage({
   siblingLabel,
   children,
 }: LegalPageProps) {
+  const en = lang === "en";
+  const home = localize("/", lang);
   return (
     <>
-      <main lang="de" className="bg-black font-sans text-white selection:bg-white selection:text-black">
+      <main lang={lang} className="bg-black font-sans text-white selection:bg-white selection:text-black">
         <section className="relative overflow-hidden border-b border-white/10">
           <div
             aria-hidden="true"
@@ -50,10 +56,10 @@ export function LegalPage({
             className="pointer-events-none absolute left-[12%] top-[-8rem] h-80 w-80 rounded-full bg-white/[0.055] blur-[110px]"
           />
 
-          <header className="relative z-10 mx-auto flex w-full max-w-7xl items-center justify-between gap-4 px-6 py-6 sm:px-10 lg:px-14">
+          <header className="relative z-10 mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-6 sm:gap-3 sm:px-8 lg:px-14">
             <Link
-              href="/"
-              aria-label="Nexlytic Startseite"
+              href={home}
+              aria-label={en ? "Nexlytic home" : "Nexlytic Startseite"}
               className="rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
               <Image
@@ -62,22 +68,23 @@ export function LegalPage({
                 width={144}
                 height={32}
                 priority
-                className="h-8 w-auto sm:h-9"
+                className="h-5 w-auto min-[390px]:h-6 sm:h-8 md:h-9"
               />
             </Link>
-            <nav aria-label="Rechtliche Seiten" className="flex items-center gap-2 sm:gap-3">
+            <nav aria-label={en ? "Legal pages" : "Rechtliche Seiten"} className="flex items-center gap-2 sm:gap-3">
               <Link
-                href={siblingHref}
-                className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/15 px-4 text-xs font-medium text-zinc-300 transition-colors duration-200 hover:border-white/35 hover:bg-white/[0.05] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-5 sm:text-sm"
+                href={localize(siblingHref, lang)}
+                className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/15 px-3 text-xs font-medium text-zinc-300 transition-colors duration-200 hover:border-white/35 hover:bg-white/[0.05] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-5 sm:text-sm"
               >
                 {siblingLabel}
               </Link>
               <Link
-                href="/"
+                href={home}
                 className="hidden min-h-11 items-center justify-center rounded-full bg-white px-5 text-sm font-semibold text-black transition-colors duration-200 hover:bg-zinc-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:inline-flex"
               >
-                Zur Startseite
+                {en ? "Back to home" : "Zur Startseite"}
               </Link>
+              <LanguageSwitch />
             </nav>
           </header>
 
@@ -86,7 +93,7 @@ export function LegalPage({
               <span className="h-px w-8 bg-white/55" aria-hidden="true" />
               {eyebrow}
             </div>
-            <h1 className="mt-7 max-w-5xl text-[clamp(3.5rem,9vw,8.2rem)] font-medium leading-[0.88] tracking-[-0.065em]">
+            <h1 className="mt-7 max-w-5xl text-[clamp(2.5rem,12.2vw,3.5rem)] sm:text-[clamp(3.5rem,9vw,8.2rem)] font-medium leading-[0.88] tracking-[-0.065em]">
               {title}
             </h1>
             <div className="mt-9 grid gap-6 border-t border-white/12 pt-7 md:grid-cols-[1fr_auto] md:items-end">
@@ -94,7 +101,7 @@ export function LegalPage({
                 {intro}
               </p>
               <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-500">
-                Stand: {updated}
+                {en ? "Last updated" : "Stand:"} {updated}
               </p>
             </div>
           </div>
@@ -104,9 +111,9 @@ export function LegalPage({
           <div className="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-20">
             <aside className="lg:sticky lg:top-8 lg:self-start">
               <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#65733e]">
-                Auf dieser Seite
+                {en ? "On this page" : "Auf dieser Seite"}
               </p>
-              <nav aria-label={"Inhaltsverzeichnis " + title} className="mt-5">
+              <nav aria-label={(en ? "Contents for " : "Inhaltsverzeichnis ") + title} className="mt-5">
                 <ol className="border-t border-black/15">
                   {navItems.map((item, index) => (
                     <li key={item.href} className="border-b border-black/15">
@@ -125,13 +132,13 @@ export function LegalPage({
               </nav>
             </aside>
 
-            <article className="min-w-0 rounded-[28px] border border-black/10 bg-white/55 px-6 py-3 shadow-[0_30px_90px_-60px_rgba(0,0,0,.4)] sm:px-10 lg:px-14">
+            <article className="min-w-0 [overflow-wrap:anywhere] hyphens-auto rounded-[28px] border border-black/10 bg-white/55 px-6 py-3 shadow-[0_30px_90px_-60px_rgba(0,0,0,.4)] sm:px-10 lg:px-14">
               {children}
             </article>
           </div>
         </section>
       </main>
-      <Footer showCta={false} />
+      <Footer showCta={false} lang={lang} />
     </>
   );
 }

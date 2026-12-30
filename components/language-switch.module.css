@@ -1,0 +1,23 @@
+.switch.switch {
+  --ink:#f7fbff; --base:rgba(14,18,22,.58); --edge:#ffffff47;
+  display:inline-flex; flex:0 0 auto; align-items:center; vertical-align:middle;
+  padding:2px; margin:0; border:1px solid var(--edge); border-radius:999px;
+  background:var(--base); color:var(--ink); backdrop-filter:blur(16px);
+  font:600 11px/1 var(--font-geist-sans),sans-serif; letter-spacing:.045em;
+  white-space:nowrap; isolation:isolate; text-transform:uppercase;
+}
+.switch[data-light="true"] {--ink:#13171b;--base:rgba(255,255,255,.82);--edge:#14171b42}
+.switch.switch.switch > :is(a,span) {
+  display:inline-flex; align-items:center; justify-content:center;
+  text-indent:0; font:inherit; letter-spacing:inherit; margin:0; padding:0;
+  height:30px; width:38px; min-width:0; min-height:0; border:0; border-radius:999px;
+  text-decoration:none; color:inherit; background:none; transition:background .18s ease;
+}
+.switch.switch.switch > span {color:#121619;background:#fff}
+.switch.switch[data-light="true"] > span {color:white;background:#15191c}
+.switch.switch.switch > a:hover {background:#9daabf38}
+.switch.switch.switch > a:focus-visible {outline:2px solid currentColor;outline-offset:1px}
+.switch.switch.switch > a::after, .switch.switch.switch > a::before {content:none}
+@media (max-width:640px) {
+  .switch.switch.switch > :is(a,span) {width:33px;height:30px}
+}

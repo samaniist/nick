@@ -22,7 +22,7 @@ export function StudioIdentity() {
       },
       {
         "@type": "WebSite", "@id": websiteId, url: siteUrl("/"),
-        name: "Nexlytic", publisher: { "@id": organizationId },
+        name: "Nexlytic", inLanguage: ["en", "de"], publisher: { "@id": organizationId },
       },
     ],
   }} />;
@@ -32,7 +32,9 @@ export function ServiceData({ path, name, description }: {
   path: string; name: string; description: string;
 }) {
   const url = siteUrl(path);
-  const trail = [["Home", "/"], ["Services", "/services"], [name, path]];
+  const trail = path.startsWith("/de/")
+    ? [["Startseite", "/de"], ["Leistungen", "/de/services"], [name, path]]
+    : [["Home", "/"], ["Services", "/services"], [name, path]];
   return <JsonLd data={{
     "@context": "https://schema.org",
     "@graph": [

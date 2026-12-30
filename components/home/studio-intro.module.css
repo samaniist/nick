@@ -105,3 +105,9 @@
   .actions { gap: 6px; font-size: 11px; }
   .actions a,.actions button { padding-inline: 9px; }
 }
+
+:global(html[lang=de]) .title {font-size:min(7.7vw,12svh)}
+@media(max-width:767px) {
+  :global(html[lang=de]) .title {font-size:min(12.6vw,8.5svh)}
+  :global(html[lang=de]) .actions {gap:2vw;flex-wrap:wrap}
+}

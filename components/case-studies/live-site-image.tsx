@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, type CSSProperties } from "react";
 
 type LiveSiteImageProps = {
+  lang?: "en" | "de";
   src: string;
   alt: string;
   width: number;
@@ -19,6 +20,7 @@ export default function LiveSiteImage({
   height,
   sizes,
   delay = 0,
+  lang = "en",
 }: LiveSiteImageProps) {
   const frameRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLImageElement>(null);
@@ -79,7 +81,7 @@ export default function LiveSiteImage({
         className="pointer-events-none absolute bottom-3 left-3 flex items-center gap-2 rounded-full border border-white/15 bg-black/65 px-2.5 py-1 font-mono text-[8px] uppercase tracking-[0.16em] text-white/75 backdrop-blur-sm"
       >
         <span className="h-1.5 w-1.5 rounded-full bg-[#b9ff2b] shadow-[0_0_8px_#b9ff2b]" />
-        Live scroll
+        {lang === "de" ? "Seitenvorschau" : "Live scroll"}
       </div>
       <div aria-hidden="true" className="pointer-events-none absolute bottom-3 right-3 top-3 w-px bg-white/20">
         <span className="work-site-scrollbar absolute left-[-1px] top-0 h-8 w-[3px] rounded-full bg-[#b9ff2b]" />

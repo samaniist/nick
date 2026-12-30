@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
-import { siteUrl } from "@/lib/site";
+import { localize } from "@/lib/i18n";
+import { siteUrl, languageUrls } from "@/lib/site";
 import { guides, guidePath } from "./tools/preisvergleich/ratgeber/catalog";
 import { tools, keys } from "./tools/_kit/catalog";
 import { categories } from "./(en)/services/categories";
@@ -11,5 +12,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...guides.map(({ slug }) => guidePath(slug)),
     ...categories.map(({ slug }) => `/services/${slug}`),
     "/services/web-design", "/services/performance-marketing", ...keys.map(key => tools[key].path), "/impressum", "/datenschutz",
-  ].map(path => ({ url: siteUrl(path) }));
+  ].flatMap(path => [localize(path, "en"), localize(path, "de")])
+    .map(path => ({ url: siteUrl(path), alternates: { languages: languageUrls(path) } }));
 }

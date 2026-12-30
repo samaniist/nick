@@ -1,3 +1,5 @@
+import type { Lang } from "@/lib/i18n";
+
 export type Sheet = { headers: string[]; rows: string[][] };
 export type Mapping = { sku: number; cost: number; sale: number };
 export type Result = {
@@ -24,9 +26,10 @@ function separator(source: string) {
   return [...counts].sort((a, b) => b[1] - a[1])[0][0];
 }
 
-export function parseCSV(text: string, minColumns: 1 | 2 = 2, preserveValues = false): Sheet {
+export function parseCSV(text: string, minColumns: 1 | 2 = 2, preserveValues = false, lang: Lang = "de"): Sheet {
+  const en = lang === "en";
   if (text.includes("\0") || text.includes("\uFFFD")) {
-    throw new Error("Die Datei ist nicht lesbar. Bitte als CSV in UTF-8 speichern.");
+    throw new Error(en ? "Could not read the file. Save it as a UTF-8 CSV." : "Die Datei ist nicht lesbar. Bitte als CSV in UTF-8 speichern.");
   }
   let source = text.replace(/^\uFEFF/, "").replace(/^(?:[ \t]*[\r\n])+/, "");
   const excel = /^sep=([;,\t])\r?\n/i.exec(source);
@@ -44,7 +47,7 @@ export function parseCSV(text: string, minColumns: 1 | 2 = 2, preserveValues = f
   for (let i = 0; i <= source.length; i++) {
     const char = source[i];
     if (quoted) {
-      if (char === undefined) throw new Error("Ein schließendes Anführungszeichen fehlt in der CSV-Datei.");
+      if (char === undefined) throw new Error(en ? "A closing quotation mark is missing from the CSV file." : "Ein schließendes Anführungszeichen fehlt in der CSV-Datei.");
       if (char === '"') {
         if (source[i + 1] === '"') { cell += '"'; i++; }
         else { quoted = false; closed = true; }
@@ -53,20 +56,20 @@ export function parseCSV(text: string, minColumns: 1 | 2 = 2, preserveValues = f
         if (char === "\n") line++;
       }
     } else if (char === delimiter || char === "\n" || char === "\r" || char === undefined) {
-      if (++count > 2_000_000) throw new Error("Bitte die Datei auf die benötigten Spalten und maximal 2 Millionen Zellen kürzen.");
+      if (++count > 2_000_000) throw new Error(en ? "Remove unused columns and limit the file to two million cells." : "Bitte die Datei auf die benötigten Spalten und maximal 2 Millionen Zellen kürzen.");
       row.push(preserveValues ? cell : cell.trim());
       cell = "";
       closed = false;
       if (char === delimiter) continue;
       if (row.some((value) => value.trim())) {
         if (!headers.length) {
-          if (row.length < minColumns) throw new Error("Mindestens zwei Spalten mit Überschriften erforderlich. Trennzeichen können Semikolon, Komma oder Tabulator sein.");
-          row.forEach((value, index) => headers.push(preserveValues ? value : value || `Spalte ${index + 1}`));
+          if (row.length < minColumns) throw new Error(en ? "Include at least two columns with headings. Separate fields with commas, semicolons or tabs." : "Mindestens zwei Spalten mit Überschriften erforderlich. Trennzeichen können Semikolon, Komma oder Tabulator sein.");
+          row.forEach((value, index) => headers.push(preserveValues ? value : value || `${en ? "Column" : "Spalte"} ${index + 1}`));
         } else {
           if (row.length !== headers.length) {
-            throw new Error(`Zeile ${line} hat ${row.length} statt ${headers.length} Spalten. Bitte Trennzeichen und Dezimalkommas prüfen.`);
+            throw new Error(en ? `Row ${line} contains ${row.length} columns instead of ${headers.length}. Check delimiters and decimal separators.` : `Zeile ${line} hat ${row.length} statt ${headers.length} Spalten. Bitte Trennzeichen und Dezimalkommas prüfen.`);
           }
-          if (rows.length >= 50_000) throw new Error("Bitte die Datei auf maximal 50.000 Datenzeilen kürzen.");
+          if (rows.length >= 50_000) throw new Error(en ? "Limit the file to 50,000 data rows." : "Bitte die Datei auf maximal 50.000 Datenzeilen kürzen.");
           rows.push(row);
         }
       }
@@ -77,12 +80,12 @@ export function parseCSV(text: string, minColumns: 1 | 2 = 2, preserveValues = f
       quoted = true;
       cell = "";
     } else if (closed || char === '"') {
-      if (char !== " " && char !== "\t") throw new Error(`Bitte die Anführungszeichen in Zeile ${line} prüfen.`);
+      if (char !== " " && char !== "\t") throw new Error(en ? `Check the quotation marks in row ${line}.` : `Bitte die Anführungszeichen in Zeile ${line} prüfen.`);
     } else {
       cell += char;
     }
   }
-  if (!rows.length) throw new Error("Die CSV-Datei braucht eine Kopfzeile und mindestens eine Datenzeile.");
+  if (!rows.length) throw new Error(en ? "The CSV needs a header row and at least one data row." : "Die CSV-Datei braucht eine Kopfzeile und mindestens eine Datenzeile.");
   return { headers, rows };
 }
 
@@ -122,11 +125,11 @@ function cents(value: string) {
   return Number(whole) * 100 + Number(fraction.padEnd(2, "0")) || null;
 }
 
-function indexRows(sheet: Sheet, map: Mapping) {
+function indexRows(sheet: Sheet, map: Mapping, en:boolean) {
   const columns = map.sale === -1 ? [map.sku, map.cost] : [map.sku, map.cost, map.sale];
   if (columns.some((i) => !Number.isInteger(i) || i < 0 || i >= sheet.headers.length)
       || new Set(columns).size !== columns.length) {
-    throw new Error("Bitte für Artikelnummer und Preise jeweils eine eigene Spalte auswählen.");
+    throw new Error(en ? "Choose a different column for the item number and each price." : "Bitte für Artikelnummer und Preise jeweils eine eigene Spalte auswählen.");
   }
   // null marks an ambiguous key. Missing keys must never match one another.
   const index = new Map<string | symbol, string[] | null>();
@@ -141,13 +144,14 @@ function euros(value: number | null) {
   return value === null ? null : value / 100;
 }
 
-export function compare(shop: Sheet, supplier: Sheet, shopMap: Mapping, supplierMap: Mapping, target: number): Result[] {
+export function compare(shop: Sheet, supplier: Sheet, shopMap: Mapping, supplierMap: Mapping, target: number, lang: Lang = "de"): Result[] {
+  const en = lang === "en";
   const bp = Math.round(target * 100);
   if (!Number.isFinite(target) || bp < 0 || bp >= 10_000 || Math.abs(target - bp / 100) > 1e-10) {
-    throw new Error("Die Zielmarge muss zwischen 0 und 99,99 % liegen und darf höchstens zwei Nachkommastellen haben.");
+    throw new Error(en ? "Enter a target margin from 0 to 99.99% with up to two decimal places." : "Die Zielmarge muss zwischen 0 und 99,99 % liegen und darf höchstens zwei Nachkommastellen haben.");
   }
-  const current = indexRows(shop, shopMap);
-  const incoming = indexRows(supplier, supplierMap);
+  const current = indexRows(shop, shopMap, en);
+  const incoming = indexRows(supplier, supplierMap, en);
   const keys = new Set([...current.keys(), ...incoming.keys()]);
   const results: Result[] = [];
   for (const key of keys) {
@@ -183,21 +187,29 @@ const labels = {
   new: "Neu beim Lieferanten", invalid: "Daten prüfen", duplicate: "Doppelte Artikelnummer", noSale: "Ohne Verkaufspreis",
 };
 
+const englishLabels: typeof labels = {
+  loss: "Loss", low: "Below target", ok: "Target met", missing: "Missing from supplier list",
+  new: "New in supplier list", invalid: "Check data", duplicate: "Duplicate item number", noSale: "No selling price",
+};
+
 function csvSku(value: string) {
   // Quoting alone does not stop spreadsheets from interpreting formulas.
   const safe = /^[\s\u200b-\u200f]*[=+@\-＝＋＠－]/u.test(value) ? "'" + value : value;
   return '"' + safe.replace(/"/g, '""') + '"';
 }
 
-function numberCell(value: number | null) {
-  return value === null ? "" : value.toFixed(2).replace(".", ",");
-}
-
-export function exportCSV(results: Result[]): string {
-  const lines = ["\uFEFFSKU;EK alt (EUR);EK neu (EUR);Änderung (%);VK (EUR);Marge (%);Ziel-VK (EUR);Status"];
+export function exportCSV(results: Result[], lang: Lang = "de"): string {
+  const en = lang === "en";
+  const status = en ? englishLabels : labels;
+  const lines = [en
+    ? "\uFEFFSKU,Old cost (EUR),New cost (EUR),Change (%),Selling price (EUR),Margin (%),Target price (EUR),Status"
+    : "\uFEFFSKU;EK alt (EUR);EK neu (EUR);Änderung (%);VK (EUR);Marge (%);Ziel-VK (EUR);Status"];
+  function numberCell(value: number | null) {
+    return value === null ? "" : value.toFixed(2).replace(".", en ? "." : ",");
+  }
   for (const row of results) {
     lines.push([csvSku(row.sku), numberCell(row.oldCost), numberCell(row.newCost), numberCell(row.change),
-      numberCell(row.sale), numberCell(row.margin), numberCell(row.suggested), labels[row.status]].join(";"));
+      numberCell(row.sale), numberCell(row.margin), numberCell(row.suggested), status[row.status]].join(en ? "," : ";"));
   }
   return lines.join("\r\n") + "\r\n";
 }

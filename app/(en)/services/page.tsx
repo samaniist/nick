@@ -1,8 +1,5 @@
 import { pageMetadata } from "@/lib/site";
-import ServicesHero from "./services-hero";
-
-import ServicesFooter from "./services-footer";
-import ServiceCatalog from "./service-catalog";
+import Services from "./services";
 
 export const metadata = pageMetadata(
   "/services", "Web Design, Development & Marketing Services",
@@ -10,12 +7,5 @@ export const metadata = pageMetadata(
 );
 
 export default function ServicesPage() {
-  return (
-    <main id="top" className="bg-white font-sans">
-      <ServicesHero />
-      <ServiceCatalog />
-
-      <ServicesFooter />
-    </main>
-  );
+  return <Services lang="en"/>;
 }

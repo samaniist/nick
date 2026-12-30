@@ -41,3 +41,13 @@ test("impossible, incomplete and oversized calculations have no result", () => {
   assert.ok(margin({cost:"2",price:"0"}).errors.price);
   assert.equal(margin({cost:"2",price:"1",fixed:"-1"}).result,null);
 });
+
+test("English calculators parse grouped prices with cents and explain invalid inputs", () => {
+  assert.equal(parseNumber("1,234.56", "en"), 123456);
+  assert.equal(parseNumber("1,234", "en"), null);
+  const input = { ...empty, cost: "1,200.00", price: "2,000.00", target: "40" };
+  assert.equal(calculate("marge", input, "en").result.margin, 40);
+  assert.equal(calculate("verkaufspreis", input, "en").result.price, 200000);
+  assert.match(calculate("marge", { ...input, price: "0" }, "en").errors.price, /selling price/);
+  assert.match(calculate("verkaufspreis", { ...input, fee: "60" }, "en").errors.target, /less than 100%/);
+});

@@ -1,11 +1,12 @@
+import type { Lang } from "@/lib/i18n";
 import type { Sheet } from "../preisvergleich/engine";
 
 export type Keep = "first" | "last";
 type Match = Record<Keep, boolean> & { index: number; group: number };
 
-export function findDuplicates(sheet: Sheet, columns: number[], ignoreCase = false) {
+export function findDuplicates(sheet: Sheet, columns: number[], ignoreCase = false, lang: Lang = "de") {
   if (!columns.length || columns.some((c) => !Number.isInteger(c) || c < 0 || c >= sheet.headers.length)) {
-    throw new Error("Bitte wählen Sie mindestens eine gültige Spalte aus.");
+    throw new Error(lang === "en" ? "Select at least one valid column." : "Bitte wählen Sie mindestens eine gültige Spalte aus.");
   }
   const groups = new Map<string, number[]>();
   let skipped = 0;
@@ -41,8 +42,8 @@ function quote(cell: string) {
   return '"' + (unsafe ? "'" : "") + cell.replaceAll('"', '""') + '"';
 }
 
-export function exportRows(sheet: Sheet, result: ReturnType<typeof findDuplicates>, mode: Keep | "duplicates") {
-  const csvRow = (row: string[]) => row.map(quote).join(";");
+export function exportRows(sheet: Sheet, result: ReturnType<typeof findDuplicates>, mode: Keep | "duplicates", lang: Lang = "de") {
+  const csvRow = (row: string[]) => row.map(quote).join(lang === "en" ? "," : ";");
   const lines = [csvRow(sheet.headers)];
   if (mode === "duplicates") {
     for (const match of result.matches) lines.push(csvRow(sheet.rows[match.index]));

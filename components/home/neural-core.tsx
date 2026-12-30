@@ -1,9 +1,11 @@
 "use client";
 
+import type { Lang } from "@/lib/i18n";
+
 import { useEffect, useRef, useState, type RefObject } from "react";
 import "./neural-core.css";
 
-const scenarios = [
+const englishScenarios = [
   {name:"Website", message:"Can we book a call about our new clinic website?", steps:[
     ["AI","Identifies a website enquiry"],["CRM","Creates a lead for the clinic"],["Calendar","Offers two available call times"]]},
   {name:"E-commerce", message:"Where’s my order #2048?",steps:[
@@ -82,7 +84,18 @@ function Particles({dissolve}:{dissolve:RefObject<number>}) {
   return <canvas width="920" height="920" ref={ref}/>;
 }
 
-export default function NeuralCore({dissolve}:{dissolve:RefObject<number>}){
+const germanScenarios = [
+  {name:"Website", message:"Können wir über unsere neue Praxiswebsite sprechen?", steps:[
+    ["KI","Erkennt die Website-Anfrage"],["CRM","Legt die Praxis als Kontakt an"],["Kalender","Bietet zwei freie Termine an"]]},
+  {name:"E-Commerce", message:"Wo ist meine Bestellung Nr. 2048?",steps:[
+    ["KI","Erkennt die Lieferanfrage"],["Shop","Prüft den aktuellen Versandstatus"],["E-Mail","Entwirft eine Antwort mit Tracking-Link"]]},
+  {name:"Agentur", message:"Wir suchen für den Launch einen White-Label-Entwickler.",steps:[
+    ["KI","Erkennt die Partneranfrage"],["Projekte","Legt ein internes Briefing an"],["Team","Leitet es an die Projektleitung weiter"]]},
+];
+
+export default function NeuralCore({dissolve,lang="en"}:{dissolve:RefObject<number>;lang?:Lang}){
+  const de = lang === "de";
+  const scenarios = de ? germanScenarios : englishScenarios;
   const [choice,choose]=useState(0);
   const [run,replay]=useState(0);
   const selected=scenarios[choice];
@@ -95,10 +108,10 @@ export default function NeuralCore({dissolve}:{dissolve:RefObject<number>}){
       </div>
     </div>
     <div className="nc-copy">
-      <p className="nc-label">06 / AI &amp; automation</p>
-      <h2 id="nc-title">Intelligence.<br/><em>In motion.</em></h2>
+      <p className="nc-label">06 / {de ? "KI & Automatisierung" : "AI & automation"}</p>
+      <h2 id="nc-title">{de ? "Intelligenz." : "Intelligence."}<br/><em>{de ? "In Bewegung." : "In motion."}</em></h2>
       <div className="nc-demo">
-        <div className="nc-options" role="group" aria-label="Choose a workflow">
+        <div className="nc-options" role="group" aria-label={de ? "Ablauf auswählen" : "Choose a workflow"}>
           {scenarios.map(({name},i)=><button type="button" key={name} aria-pressed={i===choice}
             onClick={()=>{choose(i);replay(v=>v+1)}}>{name}</button>)}
         </div>
@@ -108,7 +121,7 @@ export default function NeuralCore({dissolve}:{dissolve:RefObject<number>}){
             <ol>{selected.steps.map(([tool,action])=><li key={tool}><span>{tool}</span>{action}</li>)}</ol>
           </div>
         </div>
-        <div className="nc-bottom">Simulation · Sample data<button onClick={()=>replay(v=>v+1)}>Replay
+        <div className="nc-bottom">{de ? "Simulation · Beispieldaten" : "Simulation · Sample data"}<button onClick={()=>replay(v=>v+1)}>{de ? "Erneut" : "Replay"}
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>
         </button></div>
       </div>

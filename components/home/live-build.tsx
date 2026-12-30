@@ -1,5 +1,7 @@
 "use client";
 
+import type { Lang } from "@/lib/i18n";
+
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import "./live-build.css";
 import NeuralCore from "./neural-core";
@@ -10,6 +12,12 @@ const STEPS = [
   ["Design", "We shape the type, colour and interactions around that journey, then test a working prototype with you."],
   ["Build", "We turn the prototype into responsive components, connect your tools and test on real devices."],
   ["Grow", "We follow the journey after launch, find where people drop off and test one improvement at a time."],
+];
+const STEPS_DE = [
+  ["Strategie", "Wir planen den Weg von der ersten Frage Ihrer Besucher bis zur Buchung, Anfrage oder Bestellung."],
+  ["Design", "Wir gestalten Schrift, Farben und Interaktionen. Gemeinsam mit Ihnen testen wir den ersten Prototyp."],
+  ["Umsetzung", "Wir entwickeln die Website, verbinden Ihre Systeme und testen auf echten Geräten."],
+  ["Wachstum", "Nach dem Start prüfen wir, wo Besucher abspringen, und testen gezielt einzelne Verbesserungen."],
 ];
 const SPAN = 13.8;
 
@@ -22,7 +30,8 @@ function inspect(e: PointerEvent<HTMLDivElement>) {
   e.currentTarget.style.setProperty("--my", (e.clientY-box.top)+"px");
 }
 
-export default function LiveBuild() {
+export default function LiveBuild({ lang="en" }: {lang?: Lang}) {
+  const de = lang === "de";
   const [stop,setStop] = useState(0);
   const dissolve = useRef(0);
   const scene = useRef<HTMLElement>(null);
@@ -168,16 +177,16 @@ export default function LiveBuild() {
   return (
     <section ref={scene} id="process" className="live-build" aria-labelledby="live-build-title">
       <div className="lb-stage">
-        <ProjectCanvas stop={stop} layers={<div aria-hidden="true" className="lb-stack">
-          <div className="lb-sheet lb-map"><RouteMap/></div>
+        <ProjectCanvas lang={lang} stop={stop} layers={<div aria-hidden="true" className="lb-stack">
+          <div className="lb-sheet lb-map"><RouteMap de={de}/></div>
           <div className="lb-sheet lb-grid"><Blueprint/></div>
-          <div className="lb-sheet lb-code"><Code/></div>
+          <div className="lb-sheet lb-code"><Code de={de}/></div>
         </div>}/>
         <div className="lb-copy">
-          <h2 id="live-build-title">How we build<span>.</span></h2>
-          <p className="lb-kicker">04 / Process</p>
+          <h2 id="live-build-title">{de ? "So arbeiten wir" : "How we build"}<span>.</span></h2>
+          <p className="lb-kicker">{de ? "04 / Ablauf" : "04 / Process"}</p>
           <ol>
-            {STEPS.map(([title,text],i)=><li key={title} ref={el=>{ items.current[i]=el; }}>
+            {(de ? STEPS_DE : STEPS).map(([title,text],i)=><li key={title} ref={el=>{ items.current[i]=el; }}>
               <button onClick={()=>goTo.current(i)}><small>0{i+1}</small>{title}</button>
               <p>{text}</p>
             </li>)}
@@ -190,20 +199,20 @@ export default function LiveBuild() {
             e.currentTarget.style.removeProperty("--mx");
             e.currentTarget.style.removeProperty("--my");
           }}>
-          <div className="lb-cut"><RouteMap/><Blueprint/><Code/><div className="lb-heat"/></div>
+          <div className="lb-cut"><RouteMap de={de}/><Blueprint/><Code de={de}/><div className="lb-heat"/></div>
           <div className="lb-ring"/>
-          <span>Move to inspect</span>
+          <span>{de ? "Details erkunden" : "Move to inspect"}</span>
         </div>
-        <NeuralCore dissolve={dissolve}/>
+        <NeuralCore lang={lang} dissolve={dissolve}/>
       </div>
     </section>
   );
 }
 
-function RouteMap(){
+function RouteMap({de}:{de:boolean}){
   return <svg viewBox="0 0 540 330" fill="none" stroke="currentColor">
     <path d="M0 164H110C180 164 160 68 230 68H290C375 68 320 158 410 158H540M110 164C180 164 160 260 230 260H290C375 260 320 158 410 158" strokeWidth="2" strokeDasharray="7 5"/>
-    {[[110,164,"Visit"],[260,68,"Discover"],[260,260,"Compare"],[410,158,"Act"]].map(([x,y,label])=><g key={label} transform={`translate(${x} ${y})`}><circle r="9" fill="#bcefff"/><text y="32" fill="white" stroke="none" textAnchor="middle" fontSize="16">{label}</text></g>)}
+    {(de ? [[110,164,"Besuch"],[260,68,"Entdecken"],[260,260,"Vergleichen"],[410,158,"Handeln"]] : [[110,164,"Visit"],[260,68,"Discover"],[260,260,"Compare"],[410,158,"Act"]]).map(([x,y,label])=><g key={label} transform={`translate(${x} ${y})`}><circle r="9" fill="#bcefff"/><text y="32" fill="white" stroke="none" textAnchor="middle" fontSize="16">{label}</text></g>)}
   </svg>
 }
 
@@ -217,14 +226,14 @@ function Blueprint(){
   </svg>
 }
 
-function Code(){
+function Code({de}:{de:boolean}){
   return <pre>{`<main>
   <ProductHero
     image={product.cover}
     title={product.name}
   />
   <Button onClick={addToCart}>
-    Add to cart
+    ${de ? "In den Warenkorb" : "Add to cart"}
   </Button>
 </main>`}</pre>
 }

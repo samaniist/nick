@@ -1,3 +1,4 @@
+import type { Lang } from "@/lib/i18n";
 /* Growth simulator — pure plan logic. Given a visitor's situation it ranks
    services, writes the phased plan and shapes the illustrative growth
    curve. No React here so the same data renders on the server (no-JS
@@ -139,10 +140,84 @@ export type Plan = {
 
 const listJoin = (xs: string[]) => (xs.length < 3 ? xs.join(" and ") : `${xs.slice(0, -1).join(", ")} and ${xs.at(-1)}`);
 
-export function buildPlan(input: Input): Plan {
+export const businessesDE: Choice<Business>[] = [
+  {value:"clinic",label:"Praxis & Gesundheit"}, {value:"shop",label:"Onlineshop"},
+  {value:"local",label:"Lokale Dienstleistung"}, {value:"b2b",label:"B2B & Beratung"},
+];
+export const goalsDE: Choice<Goal>[] = [
+  {value:"customers",label:"Mehr Kunden oder Termine"}, {value:"sales",label:"Mehr Onlineverkäufe"},
+  {value:"brand",label:"Marke stärken"}, {value:"automation",label:"Zeit durch Automatisierung sparen"},
+];
+export const stagesDE: Choice<Stage>[] = [
+  {value:"scratch",label:"Neustart",hint:"Wir planen eine neue Website."},
+  {value:"underperform",label:"Website verbessern",hint:"Wir bekommen zu wenige Besucher oder Anfragen."},
+  {value:"scale",label:"Wachstum ausbauen",hint:"Was gut funktioniert, soll mehr Menschen erreichen."},
+];
+export const servicesDE: typeof SERVICES = {
+  web: {...SERVICES.web, name:"Webdesign", topic:"Webdesign & Entwicklung", why:"Eine schnelle, übersichtliche Website hilft Besuchern aus allen Kanälen, den nächsten Schritt zu machen."},
+  ecom: {...SERVICES.ecom, short:"Shop", why:"Schnelle Produktseiten und ein einfacher Checkout erleichtern die Kaufentscheidung."},
+  seo: {...SERVICES.seo, why:"Wer Ihr Angebot bereits sucht, soll direkt die passende Seite finden."},
+  ads: {...SERVICES.ads, short:"Anzeigen", why:"Gezielte Anzeigen erreichen Menschen, die sich gerade für Ihr Angebot interessieren."},
+  brand: {...SERVICES.brand, name:"Markenauftritt", short:"Marke", why:"Ein einheitlicher Auftritt sorgt dafür, dass Menschen Ihre Marke beim nächsten Kontakt wiedererkennen."},
+  auto: {...SERVICES.auto, name:"Automatisierung", topic:"Automatisierung & Workflows", why:"Automatische Abläufe helfen Ihrem Team, Anfragen ohne zusätzlichen Verwaltungsaufwand nachzuverfolgen."},
+};
+
+function planDE({business, goal, stage}:Input, services:Service[]): Plan {
+  const lead = services[0];
+  const [hub, single, plural] = {
+    clinic:["Praxis","Termin","Termine"],shop:["Shop","Bestellung","Bestellungen"],
+    local:["Lokal","Anfrage","Anfragen"],b2b:["B2B","qualifizierter Anfrage","qualifizierte Anfragen"],
+  }[business];
+  const first = {
+    scratch:"In einem Workshop klären wir Positionierung, Angebot und Seitenstruktur.",
+    underperform:"Wir prüfen Ladezeiten, Sichtbarkeit und Abbrüche und ordnen die Maßnahmen nach ihrer Wirkung.",
+    scale:"Wir untersuchen die Schritte vom Erstkontakt bis zum Abschluss und suchen nach Engpässen.",
+  }[stage];
+  const second = {
+    web:"Wir bauen eine schnelle Website mit kurzen Wegen von der ersten Frage bis zum Abschluss.",
+    ecom:"Wir überarbeiten Shop, Checkout und Produktfeeds für einen reibungslosen Einkauf.",
+    brand:"Wir entwickeln eine klare Botschaft und einen wiedererkennbaren visuellen Auftritt.",
+    seo:"Wir verbessern die technische Grundlage und erstellen Inhalte zu konkreten Suchanfragen.",
+    ads:"Wir starten Kampagnen auf Google und Meta und messen, welche Anzeigen Ergebnisse liefern.",
+    auto:"Wir verbinden Terminbuchung, CRM und Nachfassaktionen zu einem durchgängigen Ablauf.",
+  }[lead];
+  const third = {
+    customers:`Wir optimieren Seiten und Kampagnen wöchentlich für mehr ${plural}.`,
+    sales:"Wir testen Angebote, Produktfeeds und Checkout, um den Bestellwert zu steigern.",
+    brand:"Wir stimmen Inhalte und Kampagnen über alle Kanäle hinweg aufeinander ab.",
+    automation:"Wir automatisieren jeden Monat einen weiteren Arbeitsablauf.",
+  }[goal];
+  const outlook = {
+    customers:{scratch:`Regelmäßig ${plural} gewinnen`,underperform:`Mehr ${plural} bei gleicher Besucherzahl`,scale:`Sinkende Kosten pro ${single} bei wachsendem Volumen`},
+    sales:{scratch:"Ein Shop, der vom ersten Tag an Bestellungen annehmen kann",underperform:"Mehr Umsatz bei gleicher Besucherzahl",scale:"Wachsender Umsatz bei stabilen Margen"},
+    brand:{scratch:"Eine Marke, die in Erinnerung bleibt",underperform:"Ein Auftritt, der die Qualität Ihrer Arbeit zeigt",scale:"Eine Marke, die jede Kampagne stärkt"},
+    automation:{scratch:"Abläufe, die mit dem Unternehmen wachsen",underperform:"Weniger Handarbeit zwischen Anfrage und Verkauf",scale:"Weniger Zeitaufwand trotz höherer Nachfrage"},
+  }[goal][stage];
+  const metric = {customers:`Kosten pro ${single}`,sales:"Kaufquote und Bestellwert",brand:"Markenbekanntheit und Suchanfragen nach der Marke",automation:"Eingesparte Stunden pro Woche"}[goal];
+  const names = services.map(id=>servicesDE[id].name).join(", ");
+  const b = businessesDE.find(o=>o.value===business)!.label;
+  const g = goalsDE.find(o=>o.value===goal)!.label;
+  const st = stagesDE.find(o=>o.value===stage)!.label;
+  return {
+    key:`${business}-${goal}-${stage}`, services, hub, outlook, metric, why:servicesDE[lead].why,
+    nodes:[...new Set(services.map(id=>SERVICES[id].node))],
+    phases:[
+      {when:"Woche 1–2",title:stage==="scale" ? "Potenziale finden" : "Analysieren und planen",text:first},
+      {when:"Woche 3–6",title:stage==="scale" ? "Optimieren und starten" : "Umsetzen und starten",text:second},
+      {when:"Fortlaufend",title:"Ergebnisse ausbauen",text:third},
+    ],
+    signals:{scratch:"6–10 Wochen",underperform:"3–6 Wochen",scale:"2–4 Wochen"}[stage],
+    topic: goal==="customers" && (lead==="ads" || lead==="seo") ? "Kundenanfragen & Termine" : servicesDE[lead].topic,
+    summary:`Hallo Nexlytic, ich habe den Wachstumsplaner auf Ihrer Website ausprobiert.\n\nUnternehmen: ${b}\nZiel: ${g}\nAktuelle Situation: ${st}\nEmpfehlung: ${names}\n\nIch möchte die Umsetzung dieses Plans besprechen.`,
+    announce:`Empfehlung: ${names}. Mögliches Ziel: ${outlook}.`,
+  };
+}
+
+export function buildPlan(input: Input, lang:Lang="en"): Plan {
   const { business, goal, stage } = input;
   const n = NOUNS[business];
   const services = rank(input);
+  if (lang === "de") return planDE(input,services);
   const lead = services[0];
 
   const phase1: Record<Stage, string> = {

@@ -88,3 +88,21 @@ test("50,000 data rows per input file, no silent truncation", () => {
   assert.equal(parseCSV(file).rows.length, 50_000);
   assert.throws(() => parseCSV(file + "B;2"), /50\.000/);
 });
+
+test("English price comparison uses recognised headers, comma CSV, point decimals and English statuses", () => {
+  const shop = parseCSV('SKU,Old cost,Net selling price\n"A,1",60.00,100.00\n+X,2.50,5.00', 2, false, "en");
+  const supplier = parseCSV('Item number,New cost\n+X,8.00\n"A,1",70.00', 2, false, "en");
+  const a = detect(shop, "shop");
+  const b = detect(supplier, "supplier");
+  const rows = compare(shop, supplier, a, b, 40, "en");
+  const output = exportCSV(rows, "en");
+  assert.ok(output.startsWith("\uFEFFSKU,Old cost (EUR),New cost (EUR),"));
+  assert.deepEqual(parseCSV(output).rows, [
+    ["A,1", "60.00", "70.00", "16.67", "100.00", "30.00", "116.67", "Below target"],
+    ["'+X", "2.50", "8.00", "220.00", "5.00", "-60.00", "13.34", "Loss"],
+  ]);
+  assert.throws(() => compare(shop, supplier, a, b, 101, "en"), /target margin/);
+  assert.throws(() => compare(shop, supplier, { ...a, cost: 0 }, b, 40, "en"), /different column/);
+  assert.throws(() => parseCSV("SKU,Cost\nA,1,2", 2, false, "en"), /Row 2 contains 3 columns/);
+  assert.deepEqual(parseCSV("SKU,\nA,2", 2, false, "en").headers, ["SKU", "Column 2"]);
+});

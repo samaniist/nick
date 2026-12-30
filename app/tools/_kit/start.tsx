@@ -1,5 +1,6 @@
 "use client";
 
+import type { Lang } from "@/lib/i18n";
 import Image from "next/image";
 import { useState, type PointerEvent } from "react";
 import { ArrowDown } from "@/components/icons";
@@ -17,8 +18,9 @@ function move(e: PointerEvent<HTMLDivElement>) {
   e.currentTarget.style.setProperty("--x", String((e.clientX-r.left)/r.width-.5));
   e.currentTarget.style.setProperty("--y", String((e.clientY-r.top)/r.height-.5));
 }
-type Props = { kind:Kind; name:string; hero:string[]; intro:string; button:string };
-export default function Start({kind,name,hero,intro,button}:Props) {
+type Props = { lang:Lang; kind:Kind; name:string; hero:string[]; intro:string; button:string };
+export default function Start({lang,kind,name,hero,intro,button}:Props) {
+  const en = lang==="en";
   const [demo, setDemo] = useState(0);
   function example() {
     measure(kind, "beispiel");
@@ -32,14 +34,14 @@ export default function Start({kind,name,hero,intro,button}:Props) {
   return <>
     <div className={s.hero} onPointerMove={move}>
       <div className={s.copy}>
-        <p className={s.kicker}><i/> E-Commerce <span>/</span> Kostenloses Tool</p>
+        <p className={s.kicker}><i/> E-Commerce <span>/</span> {en ? "Free tool" : "Kostenloses Tool"}</p>
         <h1 className={kind==="marge" ? undefined : k.wide}>{hero[0]} <br/><em>{hero[1]}</em></h1>
         <p className={s.intro}>{intro}</p>
         <div className={s.actions}>
           <a className={s.primary} href="#rechner">{button} <ArrowDown/></a>
           <button type="button" className={s.play} onClick={example}>
             <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" stroke="currentColor" fill="none"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg>
-            Beispiel testen
+            {en ? "Try an example" : "Beispiel testen"}
           </button>
         </div>
       </div>
@@ -51,12 +53,12 @@ export default function Start({kind,name,hero,intro,button}:Props) {
       <div className={s.topline}>
         <p className={s.tag}>01 / {name}</p>
         <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v3"/></svg>
-          {kind==="duplikate" ? "Ihre Dateien bleiben im Browser" : "Berechnung lokal im Browser"}
+          {en ? (kind==="duplikate" ? "Files stay in your browser" : "Calculated in your browser") : (kind==="duplikate" ? "Ihre Dateien bleiben im Browser" : "Berechnung lokal im Browser")}
         </span>
       </div>
-      <noscript>Bitte aktivieren Sie JavaScript, um das Tool zu verwenden.</noscript>
-      {kind==="duplikate" ? <Finder demo={demo}/> : <Calculator key={demo} mode={kind} demo={demo>0}/>}
-      <Review tool={kind}/>
+      <noscript>{en ? "Enable JavaScript to use this tool." : "Bitte aktivieren Sie JavaScript, um das Tool zu verwenden."}</noscript>
+      {kind==="duplikate" ? <Finder lang={lang} demo={demo}/> : <Calculator lang={lang} key={demo} mode={kind} demo={demo>0}/>}
+      <Review lang={lang} tool={kind}/>
     </section>
   </>;
 }

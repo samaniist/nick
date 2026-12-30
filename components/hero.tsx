@@ -1,3 +1,5 @@
+import LanguageSwitch from "./language-switch";
+import { localize, type Lang } from "@/lib/i18n";
 import StudioIntro from "./home/studio-intro";
 import Image from "next/image";
 import Link from "next/link";
@@ -17,13 +19,14 @@ const clients = [
   { name: "Atlantis Integrative Medicine & Psychiatry", src: "/clients/atlantis.png", width: 2992, height: 620, size: "h-9" },
 ];
 
-export default function Hero({ showClients = true }: { showClients?: boolean }) {
+export default function Hero({ showClients = true, lang="en" }: { showClients?: boolean; lang?: Lang }) {
+  const de = lang === "de";
   return (
     <>
-    <HeroFilm>
+    <HeroFilm lang={lang}>
 
-      <header className="relative z-10 flex flex-col items-stretch gap-4 px-6 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-10 sm:py-6 lg:px-14">
-        <Link href="/" aria-label="Nexlytic home" className="w-fit rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+      <header className="relative z-10 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 px-5 py-5 sm:px-8 sm:py-6 lg:px-14 lg:gap-x-8">
+        <Link href={localize("/",lang)} aria-label={de ? "Nexlytic Startseite" : "Nexlytic home"} className="w-fit rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
           <Image
             src="/nexlytic.svg"
             alt="Nexlytic"
@@ -34,40 +37,41 @@ export default function Hero({ showClients = true }: { showClients?: boolean }) 
           />
         </Link>
         <nav
-          aria-label="Primary navigation"
-          className="grid w-full grid-cols-[1fr_1fr_1.4fr_1fr] items-center gap-1.5 sm:flex sm:w-auto sm:gap-7"
+          aria-label={de ? "Hauptnavigation" : "Primary navigation"}
+          className="order-3 grid w-full grid-cols-[1fr_1fr_1.35fr_1fr] items-center gap-1.5 md:order-none md:ml-auto md:flex md:w-auto md:gap-6 lg:gap-8"
         >
           <Link
-            href="/services"
-            className="inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-[3px] border border-white/15 px-2 text-xs text-white transition-colors hover:border-white/35 hover:bg-white/[0.05] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:min-h-0 sm:rounded-none sm:border-0 sm:px-0 sm:text-[15px] sm:hover:bg-transparent sm:hover:text-zinc-300"
+            href={localize("/services",lang)}
+            className="inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-[3px] border border-white/15 px-1 text-[clamp(10px,2.85vw,12px)] text-white transition-colors hover:border-white/35 hover:bg-white/[0.05] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:min-h-0 sm:rounded-none sm:border-0 sm:px-0 sm:text-[15px] sm:hover:bg-transparent sm:hover:text-zinc-300"
           >
-            Services
+            {de ? "Leistungen" : "Services"}
           </Link>
           <Link
-            href="/case-studies"
-            className="inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-[3px] border border-white/15 px-2 text-xs text-white transition-colors hover:border-white/35 hover:bg-white/[0.05] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:min-h-0 sm:rounded-none sm:border-0 sm:px-0 sm:text-[15px] sm:hover:bg-transparent sm:hover:text-zinc-300"
+            href={localize("/case-studies",lang)}
+            className="inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-[3px] border border-white/15 px-1 text-[clamp(10px,2.85vw,12px)] text-white transition-colors hover:border-white/35 hover:bg-white/[0.05] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:min-h-0 sm:rounded-none sm:border-0 sm:px-0 sm:text-[15px] sm:hover:bg-transparent sm:hover:text-zinc-300"
           >
-            Our Work
+            {de ? "Referenzen" : "Our Work"}
           </Link>
           <Link
-            href="/contact"
-            className="inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-[3px] bg-white px-2 text-xs font-medium text-black transition-colors hover:bg-zinc-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-5 sm:text-[15px]"
+            href={localize("/contact",lang)}
+            className="inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-[3px] bg-white px-1 text-[clamp(10px,2.85vw,12px)] font-medium text-black transition-colors hover:bg-zinc-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-5 sm:text-[15px]"
           >
-            Book Free Call
+            {de ? "Erstgespräch" : "Book Free Call"}
           </Link>
           <Link
-            href="/contact"
-            className="inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-[3px] border border-white/15 px-2 text-xs text-white transition-colors hover:border-white/35 hover:bg-white/[0.05] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:min-h-0 sm:rounded-none sm:border-0 sm:px-0 sm:text-[15px] sm:hover:bg-transparent sm:hover:text-zinc-300"
+            href={localize("/contact",lang)}
+            className="inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-[3px] border border-white/15 px-1 text-[clamp(10px,2.85vw,12px)] text-white transition-colors hover:border-white/35 hover:bg-white/[0.05] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:min-h-0 sm:rounded-none sm:border-0 sm:px-0 sm:text-[15px] sm:hover:bg-transparent sm:hover:text-zinc-300"
           >
-            Contact
+            {de ? "Kontakt" : "Contact"}
           </Link>
         </nav>
+        <LanguageSwitch />
       </header>
 
-      <StudioIntro />
+      <StudioIntro lang={lang} />
     </HeroFilm>
       {showClients && <div id="hero-clients" className="hero-film-clients relative z-10 flex flex-col gap-y-4 px-6 pb-12 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-12 sm:gap-y-5 sm:px-10 lg:px-14">
-        <span className="text-[17px] font-semibold">Trusted By:</span>
+        <span className="text-[17px] font-semibold">{de ? "Unsere Kunden" : "Trusted By:"}</span>
 
         {/* mobile: one endless sliding row (same seamless two-copy marquee as
             the growth-partner strip), edges faded out with a mask */}

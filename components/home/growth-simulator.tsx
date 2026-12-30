@@ -1,11 +1,13 @@
 "use client";
 
+import type { Lang } from "@/lib/i18n";
+
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowUpRight } from "@/components/icons";
 import GrowthEngine from "./growth-simulator-engine";
 import { ChoiceIcon } from "./growth-simulator-icons";
 import {
-  BUSINESSES,
+  BUSINESSES, businessesDE, goalsDE, stagesDE, servicesDE,
   DEFAULT_INPUT,
   GOALS,
   SERVICES,
@@ -58,24 +60,29 @@ function sendToContact(topic: string, summary: string, budget: string) {
 }
 
 const budgets = ["Open for discussion","Under €5k","€5k–€15k","Over €15k"];
-const questions = ["Business type","Main goal","Current state","Project budget"];
+const questionsEN = ["Business type","Main goal","Current state","Project budget"];
 
-export default function GrowthSimulator() {
+export default function GrowthSimulator({ lang="en" }: {lang?: Lang}) {
+  const de = lang === "de";
+  const questions = de ? ["Unternehmen","Hauptziel","Aktuelle Situation","Projektbudget"] : questionsEN;
   const [input,setInput]=useState<Input>(DEFAULT_INPUT);
   const [budget,setBudget]=useState(budgets[0]);
   const [step,setStep]=useState(0);
   const [engineReady,setEngineReady]=useState(false);
-  const plan=useMemo(()=>buildPlan(input),[input]);
+  const plan=useMemo(()=>buildPlan(input,lang),[input,lang]);
   const focus=plan.services.slice(0,budget===budgets[1]?1:budget===budgets[2]?2:3);
-  const options:Choice<string>[][]=[BUSINESSES,GOALS,STAGES,budgets.map(value=>({value,label:value}))];
+  const options:Choice<string>[][]=[
+    de ? businessesDE : BUSINESSES, de ? goalsDE : GOALS, de ? stagesDE : STAGES,
+    budgets.map((value,i)=>({value,label:de ? ["Noch offen","Unter 5.000 €","5.000–15.000 €","Über 15.000 €"][i] : value})),
+  ];
   const values=[input.business,input.goal,input.stage,budget];
   const answers=values.map((value,i)=>options[i].find(o=>o.value===value)!.label);
   const panel=useRef<HTMLDivElement>(null);
   const paper=useRef<HTMLElement>(null);
   const moved=useRef(false);
   const result=step===4;
-  const services=focus.map(s=>SERVICES[s].name).join(" + ");
-  const summary=[plan.summary,"First phase: "+services].filter(Boolean).join("\n");
+  const services=focus.map(s=>(de ? servicesDE : SERVICES)[s].name).join(" + ");
+  const summary=[plan.summary,(de ? "Erste Phase: " : "First phase: ")+services].filter(Boolean).join("\n");
 
   useEffect(()=>{
     const observer = new IntersectionObserver(([entry])=>{
@@ -106,10 +113,10 @@ export default function GrowthSimulator() {
   return <section id="plan" className="gs" aria-labelledby="gs-title">
     <div className="gs-stage" ref={panel} tabIndex={-1}>
       <header>
-        <p className="gs-mono">07 / Growth simulator</p>
-        <h2 id="gs-title">What could your<br/>business <em>become?</em></h2>
+        <p className="gs-mono">{de ? "07 / Wachstumsplaner" : "07 / Growth simulator"}</p>
+        <h2 id="gs-title">{de ? <>Wie kann Ihr<br/>Betrieb <em>wachsen?</em></> : <>What could your<br/>business <em>become?</em></>}</h2>
       </header>
-      <GrowthEngine ready={engineReady} step={step} focus={focus} signal={plan.key+budget+step}/>
+      <GrowthEngine de={de} ready={engineReady} step={step} focus={focus} signal={plan.key+budget+step}/>
       {!result && <form className="gs-setup" onSubmit={e=>{e.preventDefault();go(step+1)}}>
         <div className="gs-progress" aria-hidden="true">{questions.map((q,i)=><i key={q} data-on={step>=i}/>)}</div>
         <fieldset key={step}>
@@ -123,35 +130,35 @@ export default function GrowthSimulator() {
           </div>
         </fieldset>
         <div className="gs-actions">
-          {step>0?<button type="button" onClick={()=>go(step-1)}>Back</button>:<span/>}
-          <button type="submit" className="gs-primary">{step===3?"Build my plan":"Next"}<ArrowUpRight/></button>
+          {step>0?<button type="button" onClick={()=>go(step-1)}>{de ? "Zurück" : "Back"}</button>:<span/>}
+          <button type="submit" className="gs-primary">{step===3?(de ? "Plan erstellen" : "Build my plan"):(de ? "Weiter" : "Next")}<ArrowUpRight/></button>
         </div>
       </form>}
       {result && <div className="gs-setup gs-review">
         <p>{answers.join(" · ")}</p>
-        <button onClick={()=>go(0)}>Edit answers</button>
+        <button onClick={()=>go(0)}>{de ? "Antworten ändern" : "Edit answers"}</button>
       </div>}
     </div>
     {result && <article className="gs-paper" ref={paper} tabIndex={-1} aria-labelledby="gs-plan-title">
       <header>
-        <p className="gs-mono">Prepared by Nexlytic</p>
-        <h3 id="gs-plan-title">Your growth plan<span>.</span></h3>
+        <p className="gs-mono">{de ? "Erstellt von Nexlytic" : "Prepared by Nexlytic"}</p>
+        <h3 id="gs-plan-title">{de ? "Ihr Wachstumsplan" : "Your growth plan"}<span>.</span></h3>
         <p>{answers.join(" · ")}</p>
       </header>
       <div className="gs-road">
-        <small className="gs-mono">First phase priorities</small>
+        <small className="gs-mono">{de ? "Prioritäten zum Start" : "First phase priorities"}</small>
         <h4>{services}</h4>
-        <p>{budget===budgets[0]?plan.why:"Start with these priorities and phase in the rest as your budget allows."}</p>
+        <p>{budget===budgets[0]?plan.why:(de ? "Beginnen Sie mit diesen Maßnahmen und ergänzen Sie weitere, sobald Ihr Budget es zulässt." : "Start with these priorities and phase in the rest as your budget allows.")}</p>
         <ol>{plan.phases.map((phase,i)=><li key={phase.when}>
           <small className="gs-mono">0{i+1} / {phase.when}</small>
           <strong>{phase.title}</strong><p>{phase.text}</p>
         </li>)}</ol>
-        <p><b>What to track</b> · {plan.metric}</p>
-        <p>{plan.outlook}. First signals may take {plan.signals}. This is an illustrative estimate.</p>
+        <p><b>{de ? "Wichtige Kennzahlen" : "What to track"}</b> · {plan.metric}</p>
+        <p>{plan.outlook}. {de ? `Erste Anzeichen sind nach ${plan.signals} möglich. Dieser Zeitraum ist eine grobe Schätzung.` : `First signals may take ${plan.signals}. This is an illustrative estimate.`}</p>
         <div className="gs-actions">
-          <button onClick={()=>go(0)}>Edit answers</button>
-          <button onClick={()=>window.print()}>Print / Save PDF</button>
-          <button className="gs-primary" onClick={()=>sendToContact(plan.topic,summary,budget)}>Let’s build it together <ArrowUpRight/></button>
+          <button onClick={()=>go(0)}>{de ? "Antworten ändern" : "Edit answers"}</button>
+          <button onClick={()=>window.print()}>{de ? "Drucken / PDF speichern" : "Print / Save PDF"}</button>
+          <button className="gs-primary" onClick={()=>sendToContact(plan.topic,summary,budget)}>{de ? "Plan besprechen" : "Let’s build it together"} <ArrowUpRight/></button>
         </div>
       </div>
     </article>}

@@ -1,5 +1,7 @@
 "use client";
 
+import { localize, type Lang } from "@/lib/i18n";
+
 import { ArrowUpRight, ArrowUp } from "./icons";
 import Image from "next/image";
 import Link from "next/link";
@@ -24,7 +26,8 @@ function MunichClock() {
   return <time>{time}</time>;
 }
 
-export default function StoryFooter() {
+export default function StoryFooter({ lang="en" }: {lang?: Lang}) {
+  const de = lang === "de";
   const root = useRef<HTMLElement>(null);
   const wordmark = useRef<HTMLDivElement>(null);
   const heading = useRef<HTMLElement>(null);
@@ -85,34 +88,34 @@ export default function StoryFooter() {
     <div className="footer-light" aria-hidden="true"/>
     <div className="footer-inner" id="contact">
       <header ref={heading} className="footer-opening">
-        <p className="footer-eyebrow"><span>08 / Founder &amp; contact</span><span>Munich · <MunichClock/></span></p>
-        <h2><span className="reveal-line"><span>Behind every pixel,</span></span><span className="reveal-line"><span><em>there’s a person.</em></span></span></h2>
+        <p className="footer-eyebrow"><span>08 / {de ? "Gründer & Kontakt" : "Founder & contact"}</span><span>{de ? "München" : "Munich"} · <MunichClock/></span></p>
+        <h2><span className="reveal-line"><span>{de ? "Hinter jedem Pixel" : "Behind every pixel,"}</span></span><span className="reveal-line"><span><em>{de ? "steht ein Mensch." : "there’s a person."}</em></span></span></h2>
       </header>
       <div className="footer-conversation">
-        <section className="footer-founder" id="about-saman" aria-label="Meet the founder">
+        <section className="footer-founder" id="about-saman" aria-label={de ? "Der Gründer" : "Meet the founder"}>
           <div className="footer-person">
             <div className="footer-portrait"><Image src="/founder-avatar.jpg" alt="Saman Pouryaghma" width={480} height={480} sizes="110px"/></div>
-            <div><p>Hi, I’m Saman.<br/><strong>Founder of Nexlytic.</strong></p><span>Munich, Germany · Working worldwide</span></div>
+            <div><p>{de ? "Hallo, ich bin Saman." : "Hi, I’m Saman."}<br/><strong>{de ? "Gründer von Nexlytic." : "Founder of Nexlytic."}</strong></p><span>{de ? "München · Weltweit tätig" : "Munich, Germany · Working worldwide"}</span></div>
           </div>
-          <p className="footer-personal-note">From the first sketch to launch, you’ll work directly with me and the team I bring together for your project.</p>
+          <p className="footer-personal-note">{de ? "Von der ersten Skizze bis zum Launch arbeiten Sie direkt mit mir und dem Team, das ich für Ihr Projekt zusammenstelle." : "From the first sketch to launch, you’ll work directly with me and the team I bring together for your project."}</p>
           <div className="footer-signature"><span className={signatureFont.className} aria-hidden="true">Saman Pouryaghma</span></div>
-          <div className="footer-direct"><a href="https://wa.me/4917670767725" target="_blank" rel="noopener noreferrer">Let’s talk on WhatsApp <span aria-hidden="true"><ArrowUpRight/></span></a><a href="mailto:hello@nexlytic.de">hello@nexlytic.de <span aria-hidden="true"><ArrowUpRight/></span></a></div>
+          <div className="footer-direct"><a href="https://wa.me/4917670767725" target="_blank" rel="noopener noreferrer">{de ? "Auf WhatsApp schreiben" : "Let’s talk on WhatsApp"} <span aria-hidden="true"><ArrowUpRight/></span></a><a href="mailto:hello@nexlytic.de">hello@nexlytic.de <span aria-hidden="true"><ArrowUpRight/></span></a></div>
         </section>
         <section className="footer-form" aria-labelledby="footer-form-title">
-          <div className="footer-form-heading"><span>New message</span><span>To / Saman Pouryaghma</span></div>
-          <h3 id="footer-form-title">Hey Saman,</h3>
-          <ContactForm idPrefix="home" letter/>
+          <div className="footer-form-heading"><span>{de ? "Neue Nachricht" : "New message"}</span><span>{de ? "An / Saman Pouryaghma" : "To / Saman Pouryaghma"}</span></div>
+          <h3 id="footer-form-title">{de ? "Hallo Saman," : "Hey Saman,"}</h3>
+          <ContactForm lang={lang} idPrefix="home" letter/>
         </section>
       </div>
       <div className="footer-directory">
-        <div className="footer-studio"><span className="footer-label">NEXLYTIC / CREATIVE DIGITAL STUDIO</span><p>We design.<br/>We engineer. We grow.</p></div>
-        <nav aria-label="Explore Nexlytic"><span className="footer-label">EXPLORE</span><Link href="/services">Services</Link><Link href="/case-studies">Our Work</Link><Link href="/tools/preisvergleich" hrefLang="de" prefetch={false}>Free price checker (DE) <ArrowUpRight/></Link><a href="#about-saman">Meet Saman</a><Link href="/services/white-label">For agencies</Link><Link href="/contact">Contact</Link></nav>
-        <div><span className="footer-label">GET IN TOUCH</span><a href="mailto:hello@nexlytic.de">hello@nexlytic.de</a><a href="tel:+4917670767725">+49 176 70767725</a><a href="https://wa.me/4917670767725" target="_blank" rel="noopener noreferrer">WhatsApp <ArrowUpRight/></a></div>
-        <div><span className="footer-label">FIND US</span><a href="https://maps.google.com/?q=M%C3%BCnchen%2C+Deutschland" target="_blank" rel="noopener noreferrer">Munich, Germany <ArrowUpRight/></a><span className="footer-location-note">Local understanding.<br/>International perspective.</span></div>
+        <div className="footer-studio"><span className="footer-label">{de ? "NEXLYTIC / DIGITALSTUDIO" : "NEXLYTIC / CREATIVE DIGITAL STUDIO"}</span><p>{de ? "Wir gestalten." : "We design."}<br/>{de ? "Wir entwickeln. Wir wachsen." : "We engineer. We grow."}</p></div>
+        <nav aria-label={de ? "Nexlytic entdecken" : "Explore Nexlytic"}><span className="footer-label">{de ? "ENTDECKEN" : "EXPLORE"}</span><Link href={localize("/services",lang)}>{de ? "Leistungen" : "Services"}</Link><Link href={localize("/services/web-design",lang)}>{de ? "Webdesign" : "Web design"}</Link><Link href={localize("/services/performance-marketing",lang)}>Performance Marketing</Link><Link href={localize("/case-studies",lang)}>{de ? "Referenzen" : "Our Work"}</Link><Link href={localize("/tools/preisvergleich",lang)} prefetch={false}>{de ? "Kostenloser Preisvergleich" : "Free price checker"} <ArrowUpRight/></Link><a href="#about-saman">{de ? "Saman kennenlernen" : "Meet Saman"}</a><Link href={localize("/services/white-label",lang)}>{de ? "Für Agenturen" : "For agencies"}</Link><Link href={localize("/contact",lang)}>{de ? "Kontakt" : "Contact"}</Link></nav>
+        <div><span className="footer-label">{de ? "KONTAKT" : "GET IN TOUCH"}</span><a href="mailto:hello@nexlytic.de">hello@nexlytic.de</a><a href="tel:+4917670767725">+49 176 70767725</a><a href="https://wa.me/4917670767725" target="_blank" rel="noopener noreferrer">WhatsApp <ArrowUpRight/></a></div>
+        <div><span className="footer-label">{de ? "STANDORT" : "FIND US"}</span><a href="https://maps.google.com/?q=M%C3%BCnchen%2C+Deutschland" target="_blank" rel="noopener noreferrer">{de ? "München, Deutschland" : "Munich, Germany"} <ArrowUpRight/></a><span className="footer-location-note">{de ? "Lokal verwurzelt." : "Local understanding."}<br/>{de ? "International vernetzt." : "International perspective."}</span></div>
       </div>
       <div ref={wordmark} className="footer-wordmark" role="img" aria-label="Nexlytic"><div/></div>
       <div aria-hidden="true" ref={portal} className="footer-portal"/>
-      <div className="footer-bottom"><p>© {new Date().getFullYear()} Nexlytic</p><button type="button" onClick={() => setPaused(p => !p)} aria-pressed={paused}>{paused ? "Play background" : "Pause background"}</button><nav aria-label="Legal information"><Link href="/datenschutz">Datenschutz</Link><Link href="/impressum">Impressum</Link><a href="#top" onClick={backToTop}>Back to top <ArrowUp/></a></nav></div>
+      <div className="footer-bottom"><p>© {new Date().getFullYear()} Nexlytic</p><button type="button" onClick={() => setPaused(p => !p)} aria-pressed={paused}>{paused ? (de ? "Animation starten" : "Play background") : (de ? "Animation anhalten" : "Pause background")}</button><nav aria-label={de ? "Rechtliches" : "Legal information"}><Link href={localize("/datenschutz",lang)}>{de ? "Datenschutz" : "Privacy"}</Link><Link href={localize("/impressum",lang)}>{de ? "Impressum" : "Legal notice"}</Link><a href="#top" onClick={backToTop}>{de ? "Nach oben" : "Back to top"} <ArrowUp/></a></nav></div>
     </div>
   </footer>;
 }

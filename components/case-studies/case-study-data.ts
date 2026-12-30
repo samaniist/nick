@@ -146,3 +146,46 @@ export const capabilities = [
   ["Amazon Growth", "e-commerce#amazon"],
   ["Performance Marketing", "performance-marketing"],
 ] as const;
+
+const germanTags: Record<string,string> = {
+  "Web Design": "Webdesign", "Digital Experience": "Digitaler Auftritt",
+  "Brand Presentation": "Markenauftritt", "Digital Product": "Digitales Produkt",
+  "Development": "Entwicklung", "Scroll Animation": "Scroll-Animation",
+  "Personal Brand": "Personenmarke", "Interactive Storytelling": "Interaktives Storytelling",
+  "Interactive Experience": "Interaktive Website", "Service Design": "Servicedesign",
+  "Concept Design": "Konzeption", "Creative Development": "Kreative Entwicklung",
+  "Motion & Interaction": "Animation & Interaktion", "User Experience": "Nutzererlebnis",
+  "Local Positioning": "Lokale Positionierung", "Healthcare": "Gesundheitswesen",
+  "Mission-driven Experience": "Digitale Projektpräsentation", "Web Development": "Webentwicklung",
+  "Conversion Optimization": "Conversion-Optimierung", "Growth Strategy": "Wachstumsstrategie",
+  "Amazon Growth": "Wachstum auf Amazon", "E-commerce Growth": "Wachstum im Onlinehandel",
+};
+
+export const germanTag = (tag:string) => germanTags[tag] ?? tag;
+
+const descriptionsDE: Record<ProjectPreview,string> = {
+  atlantis: "Die Website von Atlantis Wellness Centers ordnet das umfangreiche Wellnessangebot so, dass Besucher die Leistungen vergleichen und die passende Behandlung finden können.",
+  onelogy: "Im Onlineshop von Onelogy erfahren Kunden, wie die Hautpflegeprodukte wirken, und können das Sortiment erkunden.",
+  ali: "Beim Scrollen fährt ein Lexus durch die Stadt und stellt die Münchner Fahrschule von Ali Qaderi vor. Fahrschüler können auf Deutsch oder Persisch Führerscheinklassen vergleichen, den Fuhrpark ansehen und Preise prüfen.",
+  samaniist: "Saman Pouryaghmas persönliche Website verbindet seine Geschichte, kreative Arbeiten und öffentliche Beiträge durch markante Typografie und interaktives Storytelling.",
+  niksupports: "Dezente Animationen, eine persönliche Vorstellung und klar gegliederte Angebote helfen Besuchern, sich in Ruhe über die Unterstützung von Nik Supports zu informieren.",
+  mag: "Ein Landingpage-Konzept für einen Renovierungsbetrieb in Bordeaux. Beim Scrollen verwandelt sich der Raum wie im Film. Materialien lassen sich interaktiv erkunden.",
+  veenendaal: "Auf der Website der Zahnarztpraxis in Veenendaal finden Patienten Informationen zu Behandlungen und können einen Termin anfragen.",
+  haveneiland: "Die Website von Mondzorg Haveneiland stellt die Zahnarztpraxis vor und gibt neuen Patienten einen Überblick über die Behandlungsmöglichkeiten.",
+  sepehr: "Geschichten, Hintergründe und die Ziele von The Sepehr stehen im Mittelpunkt der Website.",
+  corridor: "Die Website von Tandarts Corridor führt von den Informationen zur Zahnbehandlung direkt zur passenden Versorgung und zur Terminbuchung.",
+};
+
+export const getGermanProjects = (): WebProject[] => webProjects.map(project => ({
+  ...project,
+  description: descriptionsDE[project.preview],
+  services: project.services.map(germanTag),
+  searchPerformance: project.searchPerformance && {
+    ...project.searchPerformance,
+    source: "Google Search Console · Websuche · 12-Monats-Ansicht · September 2026",
+    metrics: project.searchPerformance.metrics.map(({value},i) => ({
+      label: ["Organische Klicks","Impressionen","Mittlere Klickrate","Mittlere Position"][i],
+      value: value.replace(".",",").replace("K"," Tsd.").replace("%"," %"),
+    })),
+  },
+}));

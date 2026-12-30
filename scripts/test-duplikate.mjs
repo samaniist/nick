@@ -70,3 +70,12 @@ test("All 50,000 rows allowed, reject excess", () => {
   assert.equal(result.matches[49_999].last, true);
   assert.throws(() => parse(csv + "B"), /50.000/);
 });
+
+test("English duplicate export preserves commas, leading zeros and formula safety", () => {
+  const sheet = parse('SKU,Item\n001,"Mug, blue"\n001,Bowl\n002,=1+2');
+  const result = findDuplicates(sheet, [0], false, "en");
+  const csv = exportRows(sheet, result, "first", "en");
+  assert.ok(csv.startsWith('\uFEFF"SKU","Item"\r\n'));
+  assert.deepEqual(parse(csv).rows, [["001", "Mug, blue"], ["002", "'=1+2"]]);
+  assert.throws(() => findDuplicates(sheet, [], false, "en"), /Select at least one valid column/);
+});

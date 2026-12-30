@@ -1,5 +1,7 @@
 "use client";
 
+import type { Lang } from "@/lib/i18n";
+
 import { createScrollVideo } from "@/lib/scroll-video";
 import { createScrollVideoSource } from "@/lib/scroll-video-source";
 import { trackScrollSkew } from "@/lib/scroll-skew";
@@ -13,11 +15,14 @@ import Disciplines from "./home/disciplines";
 const FILM = "/media/hero/digital-engine-scroll.mp4";
 const JOIN = .43;
 const CHAPTERS = ["Digital engine", "Blueprint to browser", "What we do"];
+const GERMAN_CHAPTERS = ["Digitales Studio", "Vom Plan zur Website", "Leistungen"];
 const DURATION = 3.35;
 const clamp = (n: number) => Math.max(0, Math.min(1, n));
 const smooth = (n: number) => { const t = clamp(n); return t * t * (3 - 2 * t); };
 
-export default function HeroFilm({ children }: { children: ReactNode }) {
+export default function HeroFilm({ children, lang="en" }: { children: ReactNode; lang?:Lang }) {
+  const de = lang === "de";
+  const chapters = de ? GERMAN_CHAPTERS : CHAPTERS;
   const scene = useRef<HTMLElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const opening = useRef<HTMLDivElement>(null);
@@ -69,7 +74,7 @@ export default function HeroFilm({ children }: { children: ReactNode }) {
       }
       if (skip.current) {
         skip.current.href = stage === 3 ? "#process" : stage === 2 ? "#capabilities" : "#connected-growth";
-        skipLabel.current!.textContent = stage === 3 ? "How we build" : stage === 2 ? "What we do" : "Explore the studio";
+        skipLabel.current!.textContent = de ? (stage === 3 ? "Unser Ablauf" : stage === 2 ? "Leistungen" : "Studio entdecken") : stage === 3 ? "How we build" : stage === 2 ? "What we do" : "Explore the studio";
       }
     };
     const paint = () => {
@@ -123,7 +128,7 @@ export default function HeroFilm({ children }: { children: ReactNode }) {
         chapter.current.dataset.chapter = String(chapterIndex);
         chapter.current.style.setProperty("--chapter", String(chapterIndex));
         const label = chapterLabel.current!;
-        label.textContent = `/ ${CHAPTERS[chapterIndex]}`;
+        label.textContent = `/ ${chapters[chapterIndex]}`;
         // Restart the label's entry animation for the new chapter.
         label.style.animation = "none"; void label.offsetWidth; label.style.animation = "";
       }
@@ -269,10 +274,10 @@ export default function HeroFilm({ children }: { children: ReactNode }) {
       document.removeEventListener("visibilitychange", visibility);
       delete root.dataset.enhanced;
     };
-  }, []);
+  }, [chapters, de]);
 
   return (
-    <section ref={scene} className="hero-film engine" data-scroll-scene aria-label="The Nexlytic story">
+    <section ref={scene} className="hero-film engine" data-scroll-scene aria-label={de ? "Nexlytic kennenlernen" : "The Nexlytic story"}>
       <div className="hero-film-stage">
         <div className="hero-film-visual" aria-hidden="true">
           <Image src="/media/hero/digital-engine-poster.jpg" alt="" fill preload fetchPriority="high" sizes="100vw" className="hero-film-poster" />
@@ -296,13 +301,13 @@ export default function HeroFilm({ children }: { children: ReactNode }) {
           </div>
         </div>
         <div ref={opening} className="hero-film-opening">{children}</div>
-        <ConnectedGrowth sectionRef={connection} />
-        <Disciplines sectionRef={services}/>
+        <ConnectedGrowth lang={lang} sectionRef={connection} />
+        <Disciplines lang={lang} sectionRef={services}/>
         <div className="hero-film-timeline">
-          <span ref={chapter} className="hero-film-chapter" aria-hidden="true"><span className="hero-film-odometer"><span>{CHAPTERS.map((_, i) => <span key={i}>0{i + 1}</span>)}</span></span> <span ref={chapterLabel}>/ Digital engine</span></span>
+          <span ref={chapter} className="hero-film-chapter" aria-hidden="true"><span className="hero-film-odometer"><span>{chapters.map((_, i) => <span key={i}>0{i + 1}</span>)}</span></span> <span ref={chapterLabel}>/ {chapters[0]}</span></span>
           <div aria-hidden="true"><span ref={bar} /></div>
-          <span className="hero-film-instruction">Scroll to explore</span>
-          <a ref={skip} href="#connected-growth"><span ref={skipLabel}>Explore the studio</span><ArrowDown/></a>
+          <span className="hero-film-instruction">{de ? "Weiter scrollen" : "Scroll to explore"}</span>
+          <a ref={skip} href="#connected-growth"><span ref={skipLabel}>{de ? "Studio entdecken" : "Explore the studio"}</span><ArrowDown/></a>
         </div>
       </div>
     </section>

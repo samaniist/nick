@@ -1,11 +1,13 @@
 "use client";
 
+import type { Lang } from "@/lib/i18n";
+
 import { useEffect, useRef, useState } from "react";
 import { createScrollVideo } from "@/lib/scroll-video";
 import { createScrollVideoSource } from "@/lib/scroll-video-source";
 import s from "./performance.module.css";
 
-const features = [
+const featuresEn = [
   ["Fast", "Speed", "We size images for each screen, defer heavy media and test loading, responsiveness and layout stability with Core Web Vitals."],
   ["Visible", "Search", "Clear headings, direct answers and structured data help people, search engines and AI systems understand what you offer."],
   ["Focused", "Conversion", "We put the next step where visitors need it, whether that’s checking availability or requesting a quote."],
@@ -14,7 +16,16 @@ const features = [
 const stops = [.385, .51, .635, .76];
 const clamp = (x:number) => Math.min(1,Math.max(0,x));
 
-export default function Performance() {
+const featuresDe = [
+  ["Schnell", "Tempo", "Wir passen Bilder an die Bildschirmgröße an, laden große Dateien später und prüfen Ladezeit, Reaktionszeit und Layoutstabilität mit den Core Web Vitals."],
+  ["Sichtbar", "Suche", "Klare Überschriften, präzise Antworten und strukturierte Daten helfen Besuchern, Suchmaschinen und KI-Systemen, Ihr Angebot zu verstehen."],
+  ["Gezielt", "Anfragen", "Eine freie Zeit finden oder ein Angebot anfragen? Wir platzieren den nächsten Schritt dort, wo ihn Ihre Besucher erwarten."],
+  ["Offen", "Zugang", "Wir testen Tastaturbedienung, Kontraste und reduzierte Animationen, damit mehr Menschen Ihre Website selbstständig nutzen können."],
+];
+
+export default function Performance({lang}: {lang: Lang}) {
+  const de = lang === "de";
+  const features = de ? featuresDe : featuresEn;
   const section = useRef<HTMLElement>(null);
   const film = useRef<HTMLVideoElement>(null);
   const [step,setStep] = useState(-1);
@@ -95,44 +106,44 @@ export default function Performance() {
     const range=root.offsetHeight-(root.firstElementChild as HTMLElement).offsetHeight;
     window.scrollTo({top:scrollY+root.getBoundingClientRect().top+range*(stops[i]??1),behavior:"smooth"});
   }
-  return <section className={s.root} ref={section} aria-label="Website performance and business value">
+  return <section className={s.root} ref={section} aria-label={de ? "Leistung und Nutzen einer Website" : "Website performance and business value"}>
     <div className={s.stage}>
       <video ref={film} className={s.film} muted playsInline disablePictureInPicture aria-hidden="true" tabIndex={-1}/>
-      <div className={s.label}><i/>05 / Built for performance</div>
-      <h2 className={s.title}>More than a website.<br/><em>A business tool.</em></h2>
+      <div className={s.label}><i/>{de ? "05 / Leistung im Fokus" : "05 / Built for performance"}</div>
+      <h2 className={s.title}>{de ? "Ihre Website." : "More than a website."}<br/><em>{de ? "Ein Werkzeug." : "A business tool."}</em></h2>
       <div className={s.words}>
         {features.map(([word,,description],i)=><div key={word} data-current={step===i}>
           <h3>{word}<em>.</em></h3>
           <p>{description}</p>
         </div>)}
       </div>
-      <nav className={s.nav} aria-label="Performance topics" inert={step<0}>
-        {[...features.map(f=>f[1]),"Compare"].map((label,i)=><button type="button" key={label} onClick={()=>go(i)} aria-current={step===i?"step":undefined}>{label}</button>)}
+      <nav className={s.nav} aria-label={de ? "Themen zur Website-Qualität" : "Performance topics"} inert={step<0}>
+        {[...features.map(f=>f[1]),de ? "Vergleich" : "Compare"].map((label,i)=><button type="button" key={label} onClick={()=>go(i)} aria-current={step===i?"step":undefined}>{label}</button>)}
       </nav>
-      <div className={s.interactive} inert={step!==4}><Comparison/></div>
+      <div className={s.interactive} inert={step!==4}><Comparison de={de}/></div>
     </div>
-    <div className={s.static}><Comparison/></div>
+    <div className={s.static}><Comparison de={de}/></div>
   </section>;
 }
 
-function Comparison(){
+function Comparison({de}: {de: boolean}){
   const [split,setSplit]=useState(23);
   return <div className={s.compare}>
     <div className={s.caption}>
-      <small>Forma / Design study</small>
-      <h3>One page.<br/><em>Two paths.</em></h3>
-      <p>Slide to see how a clearer headline and a visible booking button give visitors a next step.</p>
+      <small>{de ? "Forma / Designstudie" : "Forma / Design study"}</small>
+      <h3>{de ? "Eine Seite." : "One page."}<br/><em>{de ? "Zwei Wege." : "Two paths."}</em></h3>
+      <p>{de ? "Verschieben Sie den Regler. So sehen Sie, wie eine klare Überschrift und ein sichtbarer Buchungslink die Entscheidung erleichtern." : "Slide to see how a clearer headline and a visible booking button give visitors a next step."}</p>
     </div>
     <div>
       <div className={s.switches}>
-        <button type="button" onClick={()=>setSplit(100)}>Before</button>
-        <button type="button" onClick={()=>setSplit(0)}>After</button>
+        <button type="button" onClick={()=>setSplit(100)}>{de ? "Vorher" : "Before"}</button>
+        <button type="button" onClick={()=>setSplit(0)}>{de ? "Nachher" : "After"}</button>
       </div>
       <div className={s.sample} style={{"--split":split+"%"} as React.CSSProperties}>
-        <div className={s.after} aria-hidden="true"><b>Forma</b><strong>Coastal homes,<br/>built to last.</strong><span>Book a consultation ↗︎</span></div>
-        <div className={s.before} aria-hidden="true"><b>Forma</b><strong>Welcome to our website</strong><span>Learn more</span></div>
+        <div className={s.after} aria-hidden="true"><b>Forma</b><strong>{de ? "Am Meer gebaut," : "Coastal homes,"}<br/>{de ? "fürs Leben." : "built to last."}</strong><span>{de ? "Beratung buchen ↗︎" : "Book a consultation ↗︎"}</span></div>
+        <div className={s.before} aria-hidden="true"><b>Forma</b><strong>{de ? "Herzlich willkommen" : "Welcome to our website"}</strong><span>{de ? "Mehr erfahren" : "Learn more"}</span></div>
         <div className={s.divider}><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M16 15l-5 5 5 5m8-10 5 5-5 5" fill="none" stroke="currentColor" strokeWidth="2"/></svg></div>
-        <input aria-label="Compare the original and revised Forma homepage" aria-valuetext={split+"% before, "+(100-split)+"% after"} type="range" min="0" max="100" value={split} onChange={e=>setSplit(Number(e.target.value))}/>
+        <input aria-label={de ? "Die ursprüngliche und die überarbeitete Forma-Startseite vergleichen" : "Compare the original and revised Forma homepage"} aria-valuetext={de ? split+" % vorher, "+(100-split)+" % nachher" : split+"% before, "+(100-split)+"% after"} type="range" min="0" max="100" value={split} onChange={e=>setSplit(Number(e.target.value))}/>
       </div>
     </div>
   </div>

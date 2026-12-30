@@ -1,9 +1,11 @@
 "use client";
 
+import { localize, type Lang } from "@/lib/i18n";
+
 import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState, type PointerEvent } from "react";
-import { webProjects } from "../case-studies/case-study-data";
+import { webProjects, germanTag } from "../case-studies/case-study-data";
 import { ArrowRight, ArrowUpRight } from "../icons";
 import "./project-canvas.css";
 import type { ReactNode, CSSProperties } from "react";
@@ -17,7 +19,8 @@ const route = [[0,0],[1,0],[1,1],[0,1]];
 const hues = ["#dabb72","#8fcfff","#b77aff","#68b5ff","#ff8b4b","#6af8ca","#63d1e8","#ffb483","#d3ff83","#8eaefa"];
 const longShots = new Set(["atlantis","veenendaal","haveneiland","onelogy","sepehr"]);
 
-export default function ProjectCanvas({layers,stop=0}: {layers?: ReactNode; stop?:number} = {}) {
+export default function ProjectCanvas({layers,stop=0,lang="en"}: {layers?: ReactNode; stop?:number;lang?:Lang} = {}) {
+  const de = lang === "de";
   const [offset,setOffset] = useState({x:0, y:0});
   if (stop < 0 && (offset.x || offset.y)) setOffset({x:0,y:0});
   const [colStart,rowStart] = route[Math.max(0,stop)];
@@ -100,18 +103,18 @@ export default function ProjectCanvas({layers,stop=0}: {layers?: ReactNode; stop
       </div>
     </div>
     <header>
-      <div><p>05 / Selected work</p><h2 id="selected-work-title">Infinite canvas<span>.</span></h2></div>
-      <Link href="/case-studies">View all work <ArrowUpRight/></Link>
+      <div><p>{de ? "05 / Referenzen" : "05 / Selected work"}</p><h2 id="selected-work-title">{de ? "Unsere Arbeit" : "Infinite canvas"}<span>.</span></h2></div>
+      <Link href={localize("/case-studies",lang)}>{de ? "Alle Projekte" : "View all work"} <ArrowUpRight/></Link>
     </header>
     <div className="pc-info">
       <div aria-live="polite">
-        <p>{String(active+1).padStart(2,"0")} / {String(projects.length).padStart(2,"0")} &nbsp; · &nbsp; {project.services.at(-1)}</p>
+        <p>{String(active+1).padStart(2,"0")} / {String(projects.length).padStart(2,"0")} &nbsp; · &nbsp; {de ? germanTag(project.services.at(-1) ?? "") : project.services.at(-1)}</p>
         <h3 key={active}>{project.name}</h3>
       </div>
       <div className="pc-controls">
-        <span>Drag to explore</span>
-        <button aria-label="Previous project" onClick={()=>move(-1,0)}><ArrowRight/></button>
-        <button aria-label="Next project" onClick={()=>move(1,0)}><ArrowRight/></button>
+        <span>{de ? "Zum Erkunden ziehen" : "Drag to explore"}</span>
+        <button aria-label={de ? "Vorheriges Projekt" : "Previous project"} onClick={()=>move(-1,0)}><ArrowRight/></button>
+        <button aria-label={de ? "Nächstes Projekt" : "Next project"} onClick={()=>move(1,0)}><ArrowRight/></button>
       </div>
     </div>
   </div></section>;

@@ -132,7 +132,7 @@ body:has(.hero-film[data-active="true"]) .scroll-cue { opacity: 0; pointer-event
 .engine-demo{display:inline-flex;align-items:center;gap:14px;font-size:15px;margin-top:3svh;border-bottom:1px solid #ffffff70;padding:8px 0}
 .engine-demo svg{width:17px;height:17px}
 .engine-demo:hover{color:#b9f2ff}
-.engine .hero-film-opening nav a:not(:nth-child(3)){color:white}
+.engine .hero-film-opening nav a:not(:nth-child(3)){color:white;text-shadow:0 1px 5px #000,0 1px 14px #000}
 @media(max-aspect-ratio:6/5){
   .hero-film.engine .hero-film-visual{width:130vw;inset:calc(18svh - var(--handoff)*14svh) auto 0 -29vw}
   .engine .connected-growth-heading{top:10%;right:12%}

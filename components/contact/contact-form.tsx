@@ -1,5 +1,7 @@
 "use client";
 
+import { localize, type Lang } from "@/lib/i18n";
+
 import { projectBrief } from "@/lib/web-design-brief";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -47,17 +49,20 @@ type Errors = Partial<Record<"name" | "email" | "message", string>>;
 
 type Status = "idle" | "sending" | "sent" | "fallback";
 
-export default function ContactForm({ idPrefix = "c", topics: choices, initialTopic, initialBrief, letter = false }: { initialBrief?: string; letter?: boolean; idPrefix?: string; topics?: string[]; initialTopic?: string }) {
+export default function ContactForm({ lang = "en", idPrefix = "c", topics: choices, initialTopic, initialBrief, letter = false }: { lang?: Lang; initialBrief?: string; letter?: boolean; idPrefix?: string; topics?: string[]; initialTopic?: string }) {
+  const de = lang === "de";
   const messageField = useRef<HTMLTextAreaElement>(null);
   const topicSelect = useRef<HTMLSelectElement>(null);
   useEffect(() => {
-    const topics: Record<string, string> = choices ? {
+    const topics: Record<string, string> = de ? (choices ? {
+      brand: "Kreation & Design", sales: "E-Commerce", systems: "KI & Automatisierung", leads: "Marketing & Wachstum",
+    } : {brand:"Branding", sales:"E-Commerce", systems:"Automatisierung & Workflows", leads:"Kundenanfragen & Termine"}) : choices ? {
       brand: "Creative & design", sales: "E-commerce", systems: "AI & automation", leads: "Marketing & growth",
     } : { brand: "Branding", sales: "E-Commerce", systems: "Automation & Workflows", leads: "Lead Generation & Appointments" };
     const params = new URLSearchParams(window.location.search);
-    const brief = projectBrief(params.get("studio"));
-    if (brief && window.location.pathname === "/contact" && topicSelect.current && messageField.current && !messageField.current.value) {
-      topicSelect.current.value = "Web Design & Development";
+    const brief = projectBrief(params.get("studio"), lang);
+    if (brief && window.location.pathname === localize("/contact",lang) && topicSelect.current && messageField.current && !messageField.current.value) {
+      topicSelect.current.value = de ? "Webdesign & Entwicklung" : "Web Design & Development";
       messageField.current.value = brief + "\n\n";
       return;
     }
@@ -67,18 +72,18 @@ export default function ContactForm({ idPrefix = "c", topics: choices, initialTo
     if (Array.from(topicSelect.current.options).some(option => option.value === value)) {
       topicSelect.current.value = value;
     }
-  }, [initialTopic, choices]);
+  }, [initialTopic, choices, lang, de]);
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<Status>("idle");
 
   const validateField = (name: string, value: string): string | undefined => {
-    if (name === "name" && !value.trim()) return "Please tell us your name.";
+    if (name === "name" && !value.trim()) return (de ? "Bitte geben Sie Ihren Namen ein." : "Please tell us your name.");
     if (name === "email") {
-      if (!value.trim()) return "We need your email to reply.";
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return "That email doesn't look right — check for typos.";
+      if (!value.trim()) return (de ? "Bitte geben Sie Ihre E-Mail-Adresse an, damit wir antworten können." : "We need your email to reply.");
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return (de ? "Bitte prüfen Sie Ihre E-Mail-Adresse." : "That email doesn't look right — check for typos.");
     }
     if (name === "message" && value.trim() && value.trim().length < 10)
-      return "Give us a sentence or two, or leave it blank.";
+      return (de ? "Bitte schreiben Sie mindestens zehn Zeichen oder lassen Sie das Feld leer." : "Give us a sentence or two, or leave it blank.");
     return undefined;
   };
 
@@ -96,8 +101,9 @@ export default function ContactForm({ idPrefix = "c", topics: choices, initialTo
     const topic = String(fd.get("topic") ?? "");
     const phone = String(fd.get("phone") ?? "");
     const details = String(fd.get("message") ?? "");
-    const budget = fd.get("budget");
-    const message = budget ? [details, "Budget: " + budget].filter(Boolean).join("\n") : details;
+    const budget = form.querySelector<HTMLSelectElement>('[name="budget"]');
+    const budgetText = budget?.value && budget.selectedOptions[0]?.text;
+    const message = budgetText ? [details, "Budget: " + budgetText].filter(Boolean).join("\n") : details;
 
     const next: Errors = {
       name: validateField("name", name),
@@ -126,7 +132,7 @@ export default function ContactForm({ idPrefix = "c", topics: choices, initialTo
     } catch {
       /* delivery API unavailable — fall back to a prefilled mail draft so
          the lead is never lost */
-      const subject = encodeURIComponent(`Project inquiry${topic ? ` — ${topic}` : ""} (${name})`);
+      const subject = encodeURIComponent(`${de ? "Projektanfrage" : "Project inquiry"}${topic ? ` — ${topic}` : ""} (${name})`);
       const body = encodeURIComponent(
         `${message}\n\n— ${name}\n${email}${phone ? `\n${phone}` : ""}`,
       );
@@ -156,17 +162,17 @@ export default function ContactForm({ idPrefix = "c", topics: choices, initialTo
           </svg>
         </span>}
         <p className="mt-5 text-xl font-medium text-white sm:text-2xl" role="status">
-          Message sent!
+          {de ? "Nachricht gesendet!" : "Message sent!"}
         </p>
         <p className="mt-2 max-w-sm text-[15px] leading-relaxed text-zinc-400">
-          Thanks for reaching out — we&apos;ll reply within one business day.
+          {de ? "Danke für Ihre Anfrage. Wir antworten innerhalb eines Werktags." : "Thanks for reaching out. We’ll reply within one business day."}
         </p>
         <button
           type="button"
           onClick={() => setStatus("idle")}
           className="mt-6 cursor-pointer text-sm text-zinc-500 underline-offset-4 transition-colors hover:text-white hover:underline"
         >
-          Send another message
+          {de ? "Weitere Nachricht senden" : "Send another message"}
         </button>
       </div>
     );
@@ -177,7 +183,7 @@ export default function ContactForm({ idPrefix = "c", topics: choices, initialTo
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor={`${p}-name`} className="mb-2 block text-sm text-zinc-300">
-            {letter ? "My name is" : "Name"} <span aria-hidden="true">*</span>
+            {letter ? (de ? "Ich heiße" : "My name is") : "Name"} <span aria-hidden="true">*</span>
           </label>
           <input
             id={`${p}-name`}
@@ -188,14 +194,14 @@ export default function ContactForm({ idPrefix = "c", topics: choices, initialTo
             onBlur={onBlur}
             aria-invalid={!!errors.name}
             aria-describedby={errors.name ? `${p}-name-err` : undefined}
-            placeholder="Jane Doe"
+            placeholder={de ? "Erika Muster" : "Jane Doe"}
             className={inputCls}
           />
           {errors.name && <FieldError id={`${p}-name-err`} msg={errors.name} />}
         </div>
         <div>
           <label htmlFor={`${p}-email`} className="mb-2 block text-sm text-zinc-300">
-            {letter ? "Reach me at" : "Email"} <span aria-hidden="true">*</span>
+            {letter ? (de ? "Meine E-Mail-Adresse" : "Reach me at") : (de ? "E-Mail" : "Email")} <span aria-hidden="true">*</span>
           </label>
           <input
             id={`${p}-email`}
@@ -206,7 +212,7 @@ export default function ContactForm({ idPrefix = "c", topics: choices, initialTo
             onBlur={onBlur}
             aria-invalid={!!errors.email}
             aria-describedby={errors.email ? `${p}-email-err` : undefined}
-            placeholder="jane@company.com"
+            placeholder={de ? "erika@firma.de" : "jane@company.com"}
             className={inputCls}
           />
           {errors.email && <FieldError id={`${p}-email-err`} msg={errors.email} />}
@@ -216,13 +222,17 @@ export default function ContactForm({ idPrefix = "c", topics: choices, initialTo
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor={`${p}-topic`} className="mb-2 block text-sm text-zinc-300">
-            {letter ? "I’m looking for" : "What do you need?"}
+            {letter ? (de ? "Ich interessiere mich für" : "I’m looking for") : (de ? "Was brauchen Sie?" : "What do you need?")}
           </label>
           <select ref={topicSelect} id={`${p}-topic`} name="topic" defaultValue={initialTopic ?? ""} className={`${inputCls} appearance-none`}>
             <option value="" className="bg-zinc-900">
-              {letter ? "Select a service" : "Choose a service (optional)"}
+              {letter ? (de ? "Leistung auswählen" : "Select a service") : (de ? "Leistung auswählen (optional)" : "Choose a service (optional)")}
             </option>
-            {(choices ?? [
+            {(choices ?? (de ? [
+              "Webdesign & Entwicklung", "SEO", "Performance Marketing", "E-Commerce",
+              "Branding", "Automatisierung & Workflows", "Kundenanfragen & Termine",
+              ...(letter ? ["White-Label-Partnerschaft"] : []), "Sonstiges",
+            ] : [
               "Web Design & Development",
               "SEO",
               "Performance Marketing",
@@ -232,7 +242,7 @@ export default function ContactForm({ idPrefix = "c", topics: choices, initialTo
               "Lead Generation & Appointments",
               ...(letter ? ["White-label partnership"] : []),
               "Something else",
-            ]).map((o) => (
+            ])).map((o) => (
               <option key={o} value={o} className="bg-zinc-900">
                 {o}
               </option>
@@ -240,15 +250,15 @@ export default function ContactForm({ idPrefix = "c", topics: choices, initialTo
           </select>
         </div>
         {letter && <div>
-          <label htmlFor={`${p}-budget`}>My budget is</label>
+          <label htmlFor={`${p}-budget`}>{de ? "Mein Budget" : "My budget is"}</label>
           <select id={`${p}-budget`} name="budget" defaultValue="" className={inputCls}>
-            <option value="">Open for discussion</option>
-            {["Under €5k","€5k–€15k","Over €15k"].map(range=><option key={range}>{range}</option>)}
+            <option value="">{de ? "Noch offen" : "Open for discussion"}</option>
+            {["Under €5k","€5k–€15k","Over €15k"].map((range,i)=><option key={range} value={range}>{de ? ["Unter 5.000 €","5.000–15.000 €","Über 15.000 €"][i] : range}</option>)}
           </select>
         </div>}
         <div>
           <label htmlFor={`${p}-phone`} className="mb-2 block text-sm text-zinc-300">
-            Phone <span className="text-zinc-500">(optional)</span>
+            {de ? "Telefon" : "Phone"} <span className="text-zinc-500">(optional)</span>
           </label>
           <input
             id={`${p}-phone`}
@@ -263,7 +273,7 @@ export default function ContactForm({ idPrefix = "c", topics: choices, initialTo
 
       <div>
         <label htmlFor={`${p}-message`} className="mb-2 block text-sm text-zinc-300">
-          {letter ? "Here’s what I have in mind" : "Your project"} <span className="text-zinc-500">(optional)</span>
+          {letter ? (de ? "Meine Idee" : "Here’s what I have in mind") : (de ? "Ihr Projekt" : "Your project")} <span className="text-zinc-500">(optional)</span>
         </label>
         <textarea
           ref={messageField}
@@ -275,7 +285,7 @@ export default function ContactForm({ idPrefix = "c", topics: choices, initialTo
           onBlur={onBlur}
           aria-invalid={!!errors.message}
           aria-describedby={errors.message ? `${p}-message-err` : undefined}
-          placeholder="What are you building, and what should it achieve?"
+          placeholder={de ? "Was planen Sie und welches Ziel möchten Sie erreichen?" : "What are you building, and what should it achieve?"}
           className={`${inputCls} resize-none`}
         />
         {errors.message && <FieldError id={`${p}-message-err`} msg={errors.message} />}
@@ -301,8 +311,7 @@ export default function ContactForm({ idPrefix = "c", topics: choices, initialTo
             <path d="m3 7 9 6 9-6" />
           </svg>
           <p className="text-sm leading-relaxed text-zinc-300">
-            We opened your email app with your message ready — just hit send
-            there. Nothing opened? Email us directly at{" "}
+            {de ? "Der Versand hat nicht geklappt. Bitte senden Sie den vorbereiteten Entwurf in Ihrem E-Mail-Programm ab oder schreiben Sie uns direkt an " : "We couldn’t send your message. Send the draft in your email app or write to us at "}
             <a href="mailto:hello@nexlytic.de" className="font-medium text-white underline underline-offset-4">
               hello@nexlytic.de
             </a>
@@ -314,21 +323,21 @@ export default function ContactForm({ idPrefix = "c", topics: choices, initialTo
       <div className="flex flex-col items-start gap-4 pt-1 sm:flex-row sm:items-center sm:justify-between">
         <SubmitButton disabled={status === "sending"}>
           {status === "sending" ? (
-            "Sending…"
+            (de ? "Wird gesendet…" : "Sending…")
           ) : (
             <>
-              {letter ? "Send to Saman" : "Send message"} <ArrowUpRight className="ml-1 h-4 w-4" />
+              {letter ? (de ? "An Saman senden" : "Send to Saman") : (de ? "Nachricht senden" : "Send message")} <ArrowUpRight className="ml-1 h-4 w-4" />
             </>
           )}
         </SubmitButton>
         <p className="text-[13px] text-zinc-500" role="status" aria-live="polite">
           {status === "sending"
-            ? "Sending your message…"
-            : "Goes straight to our inbox — we reply within one business day."}
+            ? (de ? "Ihre Nachricht wird gesendet…" : "Sending your message…")
+            : (de ? "Wir antworten innerhalb eines Werktags." : "Goes straight to our inbox — we reply within one business day.")}
         </p>
       </div>
       <p className="text-xs leading-5 text-zinc-500">
-        {initialBrief !== undefined ? <>We use your details to respond to your enquiry. Read our <Link className="text-zinc-300 underline" href="/datenschutz#kontakt">privacy policy</Link>.</> : <>
+        {!de ? <>We use your details to respond to your enquiry. Read our <Link className="text-zinc-300 underline" href="/en/privacy#kontakt">privacy policy</Link>.</> : <>
         Mit dem Absenden verarbeiten wir Ihre Angaben zur Bearbeitung Ihrer Anfrage.
         Weitere Informationen finden Sie in unserer{" "}
         <Link

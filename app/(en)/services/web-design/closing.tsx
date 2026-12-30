@@ -1,5 +1,7 @@
 "use client";
 
+import { localize, type Lang } from "@/lib/i18n";
+
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
@@ -11,7 +13,7 @@ import s from "./closing.module.css";
 
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
 
-function Signature() {
+function Signature({de}: {de: boolean}) {
   const section = useRef<HTMLDivElement>(null);
   const film = useRef<HTMLVideoElement>(null);
   useEffect(() => {
@@ -83,15 +85,16 @@ function Signature() {
         <video ref={film} muted playsInline disablePictureInPicture tabIndex={-1}/>
       </div>
       <div className={s.invite}>
-        <span className={s.label}>08 / Founder &amp; contact</span>
-        <h2>Your next<br/>chapter<br/><em>starts here.</em></h2>
-        <a href="#contact">Start a conversation <ArrowUpRight/></a>
+        <span className={s.label}>{de ? "08 / Gründer & Kontakt" : "08 / Founder & contact"}</span>
+        <h2>{de ? "Ihr nächstes" : "Your next"}<br/>{de ? "Kapitel" : "chapter"}<br/><em>{de ? "beginnt hier." : "starts here."}</em></h2>
+        <a href="#contact">{de ? "Kontakt aufnehmen" : "Start a conversation"} <ArrowUpRight/></a>
       </div>
     </div>
   </div>;
 }
 
-export default function Closing({brief}:{brief:string}) {
+export default function Closing({brief,lang}:{brief:string;lang:Lang}) {
+  const de = lang === "de";
   const veil=useRef<HTMLDivElement>(null);
   function restart(e:React.MouseEvent<HTMLAnchorElement>){
     const node=veil.current;
@@ -108,39 +111,39 @@ export default function Closing({brief}:{brief:string}) {
     };
   }
   return <div className={s.closing}>
-    <Signature/>
+    <Signature de={de}/>
     <section id="contact" className={s.contact} aria-labelledby="web-contact-heading">
       <div className={s.founder}>
         <div className={s.person}>
           <Image src="/founder-avatar.jpg" width={80} height={80} alt="Saman Pouryaghma"/>
-          <div>Saman Pouryaghma<small>Founder of Nexlytic · Munich</small></div>
+          <div>Saman Pouryaghma<small>{de ? "Gründer von Nexlytic · München" : "Founder of Nexlytic · Munich"}</small></div>
         </div>
-        <h2 id="web-contact-heading">Let’s build<br/><em>your website.</em></h2>
-        <p>Tell me what you’re building and what you want visitors to do. I’ll help you work out the scope, timing and budget.</p>
+        <h2 id="web-contact-heading">{de ? "Planen wir" : "Let’s build"}<br/><em>{de ? "Ihre Website." : "your website."}</em></h2>
+        <p>{de ? "Was planen Sie und was sollen Besucher auf Ihrer Website tun? Ich helfe Ihnen, Umfang, Zeitplan und Budget festzulegen." : "Tell me what you’re building and what you want visitors to do. I’ll help you work out the scope, timing and budget."}</p>
         <a href="mailto:hello@nexlytic.de">hello@nexlytic.de <ArrowUpRight/></a>
-        <a href="https://wa.me/4917670767725">Talk on WhatsApp <ArrowUpRight/></a>
+        <a href="https://wa.me/4917670767725">{de ? "Auf WhatsApp schreiben" : "Talk on WhatsApp"} <ArrowUpRight/></a>
       </div>
       <div className={s.form}>
-        <h3>Hey Saman,</h3>
-        <ContactForm idPrefix="atelier" letter initialTopic="Web Design & Development" initialBrief={brief}/>
+        <h3>{de ? "Hallo Saman," : "Hey Saman,"}</h3>
+        <ContactForm lang={lang} idPrefix="atelier" letter initialTopic={de ? "Webdesign & Entwicklung" : "Web Design & Development"} initialBrief={brief}/>
       </div>
     </section>
     <footer className={s.footer}>
       <div className={s.directory}>
-        <p>Based in Munich.<br/><em>Working worldwide.</em></p>
+        <p>{de ? "In München zu Hause." : "Based in Munich."}<br/><em>{de ? "Weltweit tätig." : "Working worldwide."}</em></p>
         <nav aria-label="Studio"><span className={s.label}>Studio</span>
-          <Link href="/services">Services</Link><Link href="/case-studies">Our Work</Link><a href="#faq">Web design FAQs</a>
+          <Link href={localize("/services", lang)}>{de ? "Leistungen" : "Services"}</Link><Link href={localize("/case-studies", lang)}>{de ? "Projekte" : "Our Work"}</Link><a href="#faq">{de ? "Fragen zum Webdesign" : "Web design FAQs"}</a>
         </nav>
         <nav aria-label="Expertise"><span className={s.label}>Expertise</span>
-          <Link href="/services/creative-design">Creative design</Link><Link href="/services/ai-automation">AI automation</Link><Link href="/services/white-label">White label</Link>
+          <Link href={localize("/services/creative-design", lang)}>{de ? "Kreation & Design" : "Creative design"}</Link><Link href={localize("/services/ai-automation", lang)}>{de ? "KI-Automatisierung" : "AI automation"}</Link><Link href={localize("/services/white-label", lang)}>{de ? "White-Label" : "White label"}</Link>
         </nav>
-        <nav aria-label="Legal"><span className={s.label}>Legal</span><Link href="/impressum">Impressum</Link><Link href="/datenschutz">Privacy</Link></nav>
+        <nav aria-label={de ? "Rechtliches" : "Legal"}><span className={s.label}>{de ? "Rechtliches" : "Legal"}</span><Link href={localize("/impressum", lang)}>{de ? "Impressum" : "Legal notice"}</Link><Link href={localize("/datenschutz", lang)}>{de ? "Datenschutz" : "Privacy"}</Link></nav>
       </div>
-      <Link href="/" aria-label="Nexlytic home" className={s.wordmark} onPointerMove={e=>{
+      <Link href={localize("/", lang)} aria-label={de ? "Nexlytic Startseite" : "Nexlytic home"} className={s.wordmark} onPointerMove={e=>{
         const rect=e.currentTarget.getBoundingClientRect();
         e.currentTarget.style.setProperty("--x",100*(e.clientX-rect.left)/rect.width+"%");
       }}/>
-      <div className={s.bottom}><span>© {new Date().getFullYear()} Nexlytic</span><a href="#top" onClick={restart}>Back to top <ArrowUp/></a></div>
+      <div className={s.bottom}><span>© {new Date().getFullYear()} Nexlytic</span><a href="#top" onClick={restart}>{de ? "Nach oben" : "Back to top"} <ArrowUp/></a></div>
     </footer>
     <div className={s.veil} ref={veil} aria-hidden="true"/>
   </div>;

@@ -9,6 +9,11 @@ const urls = [...read("sitemap.xml.body").matchAll(/<loc>(.*?)<\/loc>/g)].map(m 
 assert.equal(urls.length, new Set(urls).size, "Duplicate sitemap URL");
 assert.ok(read("robots.txt.body").includes("Sitemap: " + origin + "/sitemap.xml"));
 
+const alternatives = new Map();
+const sitemap = read("sitemap.xml.body").split("<url>").slice(1);
+const language = path => /^\/(?:de(?:\/|$)|tools\/|impressum$|datenschutz$)/.test(path) ? "de" : "en";
+const localized = text => Object.fromEntries([...text.matchAll(/<(?:xhtml:)?link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/gi)]
+  .map(([, lang, url]) => [lang, new URL(url).href]));
 const titles = new Set();
 const descriptions = new Set();
 const pages = new Map();
@@ -20,7 +25,19 @@ for (const url of urls) {
   const html = read((pathname === "/" ? "index" : pathname.slice(1)) + ".html");
   assert.deepEqual(canonical(html), [url], pathname);
   assert.doesNotMatch(html, /<meta name="(?:robots|googlebot)"[^>]*noindex/);
-  const lang = ["/impressum", "/datenschutz"].includes(pathname) || pathname.startsWith("/tools/") ? "de" : "en";
+  const lang = language(pathname);
+  const links = localized(html);
+  assert.deepEqual(Object.keys(links).sort(), ["de", "en", "x-default"], pathname);
+  assert.equal(links[lang], url);
+  assert.equal(links["x-default"], links.en);
+  assert.notEqual(links.en, links.de);
+  assert.deepEqual(links, localized(sitemap[urls.indexOf(url)]), pathname);
+  alternatives.set(url, links);
+  const other = lang === "en" ? "de" : "en";
+  const switchHref = new URL(links[other]).pathname;
+  assert.ok(html.includes('href="' + switchHref + '" hrefLang="' + other + '"'), "Missing switch on " + pathname);
+  assert.ok(html.includes('lang="' + lang + '" aria-current="true"'), "Missing active language on " + pathname);
+  assert.ok(html.includes('property="og:locale" content="' + (lang === "en" ? "en_GB" : "de_DE") + '"'), pathname);
   assert.ok(html.includes('<html lang="' + lang + '"'), pathname);
   const title = html.match(/<title>(.+?)<\/title>/)?.[1];
   assert.ok(title && !titles.has(title), pathname);
@@ -38,21 +55,34 @@ for (const url of urls) {
     .flatMap(m => { const data = JSON.parse(m[1]); return data["@graph"] ?? [data]; });
   const has = type => graph.some(node => node["@type"] === type);
   assert.ok(has("Organization") && has("WebSite"), pathname);
-  if (pathname.startsWith("/services/")) assert.ok(has("Service") && has("BreadcrumbList"), pathname);
-  if (pathname.startsWith("/tools/") && !pathname.includes("/ratgeber/")) {
+  if (/^\/(?:de\/)?services\//.test(pathname)) assert.ok(has("Service") && has("BreadcrumbList"), pathname);
+  if (/^\/(?:en\/)?tools\/[^/]+$/.test(pathname)) {
     assert.ok(has("WebApplication") && has("BreadcrumbList"), pathname);
-    assert.ok(html.includes('property="og:locale" content="de_DE"'));
+    assert.equal(graph.find(node => node["@type"] === "WebApplication").inLanguage?.slice(0,2), lang, pathname);
     assert.equal(graph.find(node => node["@type"] === "WebApplication").offers.price, 0);
   }
-  if (pathname.startsWith("/tools/preisvergleich/ratgeber/")) {
+  if (pathname.startsWith("/tools/preisvergleich/ratgeber/") || pathname.startsWith("/en/tools/price-comparison/guides/")) {
     assert.ok(has("Article") && has("BreadcrumbList"), pathname);
-    assert.ok(html.includes('property="og:locale" content="de_DE"'));
-    assert.ok(html.includes('href="/tools/preisvergleich#preischeck"'));
-    assert.ok(html.includes('href="/tools/preisvergleich#kontakt"'));
+    assert.equal(graph.find(node => node["@type"] === "Article").inLanguage?.slice(0,2), lang, pathname);
+    const price = lang === "en" ? "/en/tools/price-comparison" : "/tools/preisvergleich";
+    assert.ok(html.includes('href="'+price+'#preischeck"'));
+    assert.ok(html.includes('href="'+price+'#kontakt"'));
     assert.ok(html.includes("<table") && html.includes("<article"));
   }
-  if (pathname === "/case-studies") assert.ok(has("CollectionPage"));
+  if (pathname.endsWith("/case-studies")) assert.ok(has("CollectionPage"));
 }
+for (const [url, links] of alternatives) {
+  for (const other of [links.en, links.de]) {
+    assert.deepEqual(alternatives.get(other), links, "Reciprocal alternatives for " + url);
+  }
+}
+for (const [url, links] of alternatives) {
+  if (links.en !== url) continue;
+  const ids = canonical => [...pages.get(new URL(canonical).pathname).matchAll(/ id="([^"]+)"/g)].map(m=>m[1]).sort();
+  assert.deepEqual(ids(links.en), ids(links.de), "Switching language must keep fragment destinations: " + url);
+}
+assert.equal(alternatives.get(origin + "/").en, origin + "/");
+assert.equal(alternatives.get(origin + "/").de, origin + "/de");
 const tool = "/tools/preisvergleich";
 const guides = [...pages.keys()].filter(p => p.startsWith(tool+"/ratgeber/"));
 assert.equal(guides.length,10);
@@ -77,7 +107,9 @@ for (const guide of guides) {
 }
 for (const p of guides) assert.ok(pages.get(tool).includes('href="'+p+'"'),p);
 for (const p of ["/", "/services", "/services/e-commerce"]) {
-  assert.ok(pages.get(p).includes('href="'+tool+'"'),p);
+  assert.ok(pages.get(p).includes('href="/en/tools/price-comparison"'),p);
+  const de = new URL(alternatives.get(origin+p).de).pathname;
+  assert.ok(pages.get(de).includes('href="'+tool+'"'),de);
 }
 for (const file of readdirSync(root, { recursive: true })) {
   if (!file.endsWith(".html") || file.startsWith("_")) continue;
@@ -98,6 +130,9 @@ for (const [path, html] of pages) {
     if (target.origin !== origin || target.pathname === "/mag" || target.pathname.includes(".")) continue;
     const destination = pages.get(target.pathname);
     assert.ok(destination, path + " links to missing page " + href);
+    if (language(path) !== language(target.pathname)) {
+      assert.equal(target.href, alternatives.get(origin + path)[language(target.pathname)], "Wrong language: " + path + " → " + href);
+    }
     if (target.hash) {
       const id = decodeURIComponent(target.hash.slice(1));
       assert.ok(destination.includes(' id="' + id + '"'), path + " links to missing anchor " + href);

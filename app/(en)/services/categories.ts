@@ -1,4 +1,7 @@
-type Category = {
+import type { Lang } from "@/lib/i18n";
+import { germanCopy } from "./categories-de";
+
+export type Category = {
   slug: string;
   title: string;
   short: string;
@@ -125,3 +128,18 @@ export const categories: Category[] = [
     ],
   },
 ];
+
+const germanCategories = categories.map((source): Category => {
+  const de = germanCopy[source.slug];
+  if (!de || de.items.length !== source.items.length) {
+    throw new Error("Missing German service copy for " + source.slug);
+  }
+  return {
+    ...de,
+    slug: source.slug,
+    example: [de.example[0], source.example[1], source.example[2], de.example[1]],
+    items: de.items.map(([label, description], i) => [label, description, source.items[i][2]]),
+  };
+});
+
+export const getCategories = (lang: Lang) => lang === "de" ? germanCategories : categories;

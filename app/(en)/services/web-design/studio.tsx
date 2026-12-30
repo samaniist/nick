@@ -1,9 +1,11 @@
 "use client";
 
+import type { Lang } from "@/lib/i18n";
+
 import Closing from "./closing";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight } from "@/components/icons";
-import { controls, motions, packages, projectBrief } from "@/lib/web-design-brief";
+import { getControls, getMotions, getPackages, projectBrief as buildBrief } from "@/lib/web-design-brief";
 import { createScrollVideo } from "@/lib/scroll-video";
 import { createScrollVideoSource } from "@/lib/scroll-video-source";
 import Questions from "./questions";
@@ -11,7 +13,12 @@ import s from "./studio.module.css";
 
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
 
-function Packages({onBrief}: {onBrief:(brief:string)=>void}) {
+function Packages({onBrief,lang}: {onBrief:(brief:string)=>void;lang:Lang}) {
+  const de = lang === "de";
+  const controls = getControls(lang);
+  const motions = getMotions(lang);
+  const packages = getPackages(lang);
+  const projectBrief = (code:string) => buildBrief(code, lang);
   const [tier, setTier] = useState(1);
   const [configs, setConfigs] = useState(packages.map(item => item.values));
   const values = configs[tier];
@@ -22,33 +29,34 @@ function Packages({onBrief}: {onBrief:(brief:string)=>void}) {
       ? row.map((v, j) => j === field ? value : v) : row));
   }
   return <section className={s.packages} id="investment" aria-labelledby="investment-title">
-    <p className={s.label}>06 / Investment</p>
-    <h2 id="investment-title">The right scale<br/><em>for your ambition.</em></h2>
+    <p className={s.label}>{de ? "06 / Pakete" : "06 / Investment"}</p>
+    <h2 id="investment-title">{de ? "Der passende" : "The right scale"}<br/><em>{de ? "Umfang für Sie." : "for your ambition."}</em></h2>
     <div className={s.index}>
       {packages.map(({ name, use }, i) => <button key={name} type="button" aria-pressed={i===tier}
         onClick={()=>{setTier(i);onBrief(projectBrief([i,...configs[i]].join("-")))}}>
         <small>0{i+1}</small>{name}<span>{use}</span>
       </button>)}
     </div>
-    <div className={s.fields} role="group" aria-label={packages[tier].name+" project options"}>
+    <div className={s.fields} role="group" aria-label={packages[tier].name + (de ? " – Projektoptionen" : " project options")}>
       {controls.slice(0,2).map(({name,min,max},i)=><div key={name}>
         <span>{name}</span>
-        <button type="button" aria-label={"Decrease "+name} disabled={values[i]===min} onClick={()=>update(i,values[i]-1)}>−</button>
+        <button type="button" aria-label={de ? name + " verringern" : "Decrease "+name} disabled={values[i]===min} onClick={()=>update(i,values[i]-1)}>−</button>
         <output aria-label={name}>{values[i]}</output>
-        <button type="button" aria-label={"Increase "+name} disabled={values[i]===max} onClick={()=>update(i,values[i]+1)}>+</button>
+        <button type="button" aria-label={de ? name + " erhöhen" : "Increase "+name} disabled={values[i]===max} onClick={()=>update(i,values[i]+1)}>+</button>
       </div>)}
     </div>
-    <div className={s.motion} role="group" aria-label="Motion">
-      <span>Motion</span>
+    <div className={s.motion} role="group" aria-label={de ? "Animation" : "Motion"}>
+      <span>{de ? "Animation" : "Motion"}</span>
       {motions.map((name,i)=><button type="button" key={name} aria-pressed={values[2]===i} onClick={()=>update(2,i)}>{name}</button>)}
     </div>
-    <div className={s.quote}><span>Quote on request</span>
-      <a href="#contact" onClick={()=>onBrief(brief)}>Discuss my project <ArrowUpRight/></a>
+    <div className={s.quote}><span>{de ? "Preis auf Anfrage" : "Quote on request"}</span>
+      <a href="#contact" onClick={()=>onBrief(brief)}>{de ? "Projekt besprechen" : "Discuss my project"} <ArrowUpRight/></a>
     </div>
   </section>;
 }
 
-export default function Studio(){
+export default function Studio({lang}: {lang: Lang}){
+  const de = lang === "de";
   const [brief,setBrief]=useState("");
   const root=useRef<HTMLDivElement>(null);
   const film=useRef<HTMLVideoElement>(null);
@@ -117,12 +125,12 @@ export default function Studio(){
       <div className={s.media}>
         <video ref={film} muted playsInline disablePictureInPicture aria-hidden="true" tabIndex={-1}/>
       </div>
-      <Packages onBrief={setBrief}/>
+      <Packages lang={lang} onBrief={setBrief}/>
       <div className={s.archive} aria-hidden="true">
-        <p className={s.label}>07 / Knowledge archive</p>
-        <p>Good questions.<br/><em>Clear answers.</em></p>
+        <p className={s.label}>{de ? "07 / Häufige Fragen" : "07 / Knowledge archive"}</p>
+        <p>{de ? "Gute Fragen." : "Good questions."}<br/><em>{de ? "Klare Antworten." : "Clear answers."}</em></p>
       </div>
     </div>
-    <Questions/>
-  </div><Closing brief={brief}/></>;
+    <Questions lang={lang}/>
+  </div><Closing lang={lang} brief={brief}/></>;
 }

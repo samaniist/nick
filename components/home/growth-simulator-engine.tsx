@@ -1,7 +1,7 @@
 import { type CSSProperties } from "react";
-import { SERVICES, type Service } from "./growth-simulator-data";
+import { SERVICES, servicesDE, type Service } from "./growth-simulator-data";
 
-export default function GrowthEngine({ready,step,focus,signal}:{ready:boolean;step:number;focus:Service[];signal:string}){
+export default function GrowthEngine({de,ready,step,focus,signal}:{de:boolean;ready:boolean;step:number;focus:Service[];signal:string}){
   return <div className="axial" aria-hidden="true" style={{"--speed":(23-step*4-focus.length*.5)+"s","--power":.34+step*.16} as CSSProperties}>
     <svg viewBox="250 0 550 450" fill="none">
       {ready && <image href="/media/axial-drive.webp" width="800" height="450"/>}
@@ -28,7 +28,7 @@ export default function GrowthEngine({ready,step,focus,signal}:{ready:boolean;st
         {focus.map((service,i)=><g key={service} style={{animationDelay:i*.13+"s"}}>
           <path d={["M403 121V83L375 55H287","M658 98V72L685 45H762","M621 306V347L651 377H751"][i]} stroke="#a9ddeb" strokeWidth=".8"/>
           <circle cx={[403,658,621][i]} cy={[121,98,306][i]} r="3" fill="#dcf8ff"/>
-          <text x={[287,762,751][i]} y={[46,36,368][i]} fill="#bdeaff" textAnchor={i?"end":"start"}>{SERVICES[service].short}</text>
+          <text x={[287,762,751][i]} y={[46,36,368][i]} fill="#bdeaff" textAnchor={i?"end":"start"}>{(de ? servicesDE : SERVICES)[service].short}</text>
         </g>)}
       </g>
     </svg>

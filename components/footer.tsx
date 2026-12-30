@@ -1,5 +1,7 @@
 "use client";
 
+import { localize, type Lang } from "@/lib/i18n";
+
 import { Archivo_Black } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
@@ -32,11 +34,11 @@ function Rise({
 }
 
 /* Slowly spinning "start a project" badge; spins faster on hover. */
-function SpinBadge() {
+function SpinBadge({de}:{de:boolean}) {
   return (
     <a
       href="mailto:hello@nexlytic.de"
-      aria-label="Start a project"
+      aria-label={de ? "Projekt starten" : "Start a project"}
       className="group relative block h-40 w-40 sm:h-44 sm:w-44"
     >
       <svg
@@ -56,7 +58,7 @@ function SpinBadge() {
         >
           {/* textLength pins the text to the full circumference so the loop has no seam */}
           <textPath href="#badge-circle" textLength="389" lengthAdjust="spacingAndGlyphs">
-            Start a project • Start a project • Start a project •{" "}
+            {de ? "Projekt starten • Projekt starten • Projekt starten •" : "Start a project • Start a project • Start a project •"}{" "}
           </textPath>
         </text>
       </svg>
@@ -70,7 +72,8 @@ function SpinBadge() {
   );
 }
 
-export default function Footer({ showCta = true }: { showCta?: boolean }) {
+export default function Footer({ showCta = true, lang="en" }: { showCta?: boolean; lang?: Lang }) {
+  const de = lang === "de";
   const { ref, inView } = useInView<HTMLElement>();
 
   return (
@@ -81,16 +84,16 @@ export default function Footer({ showCta = true }: { showCta?: boolean }) {
         <div className="mx-auto grid max-w-7xl gap-12 px-6 pb-20 pt-24 sm:px-10 lg:grid-cols-[1fr_minmax(280px,380px)] lg:items-center lg:gap-8">
         <div>
           <Rise inView={inView} delay={0}>
-            <p className="text-base font-medium text-zinc-400">Ready for real growth?</p>
+            <p className="text-base font-medium text-zinc-400">{de ? "Bereit für den nächsten Schritt?" : "Ready for real growth?"}</p>
           </Rise>
           <Rise inView={inView} delay={80}>
             <h2
               className={`${archivoBlack.className} mt-4 text-4xl uppercase leading-[1.02] tracking-[-0.01em] text-transparent sm:text-6xl lg:text-7xl`}
               style={{ WebkitTextStroke: "2px #fafafa" }}
             >
-              Let&apos;s Work
+              {de ? "Arbeiten wir" : "Let’s Work"}
               <br />
-              Together
+              {de ? "zusammen." : "Together"}
             </h2>
           </Rise>
           <Rise inView={inView} delay={160}>
@@ -99,7 +102,7 @@ export default function Footer({ showCta = true }: { showCta?: boolean }) {
                 href="mailto:hello@nexlytic.de"
                 className="inline-block rounded-[3px] bg-white px-6 py-3 text-[15px] font-medium text-black transition-colors hover:bg-zinc-200"
               >
-                Get in touch now
+                {de ? "Kontakt aufnehmen" : "Get in touch now"}
               </a>
             </Magnetic>
           </Rise>
@@ -108,14 +111,12 @@ export default function Footer({ showCta = true }: { showCta?: boolean }) {
         <div className="flex flex-col gap-10 lg:items-end">
           <Rise inView={inView} delay={240}>
             <p className="max-w-sm text-base leading-relaxed text-zinc-400 sm:text-lg">
-              Nexlytic stands for data-driven marketing and strategic growth. We
-              combine creativity with measurable results – for your sustainable
-              success.
+              {de ? "Ob Website oder Kampagne, wir messen, welche Maßnahmen Ihrem Unternehmen Anfragen und Umsatz bringen." : "Nexlytic stands for data-driven marketing and strategic growth. We combine creativity with measurable results for lasting success."}
             </p>
           </Rise>
           <Rise inView={inView} delay={320}>
             <Magnetic strength={0.35}>
-              <SpinBadge />
+              <SpinBadge de={de} />
             </Magnetic>
           </Rise>
         </div>
@@ -134,7 +135,7 @@ export default function Footer({ showCta = true }: { showCta?: boolean }) {
               className="h-9 w-auto"
             />
             <p className="mt-6 max-w-xs text-[15px] leading-relaxed text-zinc-400">
-              Your digital agency for measurable growth and sustainable results.
+              {de ? "Ihre Digitalagentur in München für Webdesign, E-Commerce und Marketing." : "Your digital agency for measurable growth and sustainable results."}
             </p>
             <a
               href="mailto:hello@nexlytic.de"
@@ -162,7 +163,7 @@ export default function Footer({ showCta = true }: { showCta?: boolean }) {
               </span>
               <span>
                 <span className="block text-xs uppercase tracking-[0.18em] text-zinc-500">
-                  Call us
+                  {de ? "Telefon" : "Call us"}
                 </span>
                 <span className="mt-0.5 block text-[15px] text-zinc-200 transition-colors group-hover:text-white">
                   +49 176 70767725
@@ -195,10 +196,10 @@ export default function Footer({ showCta = true }: { showCta?: boolean }) {
               </span>
               <span>
                 <span className="block text-xs uppercase tracking-[0.18em] text-zinc-500">
-                  Location
+                  {de ? "Standort" : "Location"}
                 </span>
                 <span className="mt-0.5 block text-[15px] text-zinc-200 transition-colors group-hover:text-white">
-                  München, Deutschland
+                  {de ? "München, Deutschland" : "Munich, Germany"}
                 </span>
               </span>
             </a>
@@ -210,23 +211,23 @@ export default function Footer({ showCta = true }: { showCta?: boolean }) {
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col gap-5 px-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-10 sm:py-7">
           <p className="text-center text-sm text-zinc-500 sm:text-left">
-            Copyright © 2026 Nexlytic | All rights reserved
+            Copyright © 2026 Nexlytic | {de ? "Alle Rechte vorbehalten" : "All rights reserved"}
           </p>
           <nav
-            aria-label="Rechtliche Informationen"
+            aria-label={de ? "Rechtliche Informationen" : "Legal information"}
             className="flex items-center justify-center gap-2 sm:justify-end"
           >
             <Link
-              href="/impressum"
+              href={localize("/impressum",lang)}
               className="inline-flex min-h-11 items-center rounded-full px-4 text-sm text-zinc-400 transition-colors duration-200 hover:bg-white/[0.05] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              Impressum
+              {de ? "Impressum" : "Legal notice"}
             </Link>
             <Link
-              href="/datenschutz"
+              href={localize("/datenschutz",lang)}
               className="inline-flex min-h-11 items-center rounded-full px-4 text-sm text-zinc-400 transition-colors duration-200 hover:bg-white/[0.05] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              Datenschutz
+              {de ? "Datenschutz" : "Privacy"}
             </Link>
           </nav>
         </div>

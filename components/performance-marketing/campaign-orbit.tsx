@@ -1,5 +1,7 @@
 "use client";
 
+import type { Lang } from "@/lib/i18n";
+
 import { useEffect, useMemo, useRef, useState } from "react";
 
 const CHANNELS = {
@@ -19,11 +21,18 @@ function linePath(data: readonly number[]) {
 }
 
 /** Pointer-reactive campaign command core with real selectable channel views. */
-export default function CampaignOrbit() {
+export default function CampaignOrbit({lang}: {lang: Lang}) {
+  const de = lang === "de";
   const frameRef = useRef<HTMLDivElement | null>(null);
   const sceneRef = useRef<HTMLDivElement | null>(null);
   const [channel, setChannel] = useState<Channel>("google");
-  const selected = CHANNELS[channel];
+  const source = CHANNELS[channel];
+  const selected = de ? {
+    ...source,
+    roas: source.roas.replace(".", ","),
+    cpa: source.cpa.slice(1).replace(".", ",") + " €",
+    delta: source.delta.replace(".", ",").replace("%", " %"),
+  } : source;
   const path = useMemo(() => linePath(selected.data), [selected.data]);
 
   useEffect(() => {
@@ -89,15 +98,15 @@ export default function CampaignOrbit() {
 
         <div className="absolute inset-0 flex items-center justify-center [transform:translateZ(86px)]">
           <div className="text-center">
-            <p className="font-mono text-[9px] uppercase tracking-[0.24em] text-black/60 sm:text-[10px]">Active ROAS</p>
+            <p className="font-mono text-[9px] uppercase tracking-[0.24em] text-black/60 sm:text-[10px]">{de ? "ROAS aktuell" : "Active ROAS"}</p>
             <p key={selected.roas} className="pm-metric-swap mt-1 text-3xl font-semibold tracking-[-0.05em] text-black sm:text-5xl">{selected.roas}</p>
           </div>
         </div>
 
         <div className="pm-float-a absolute left-[2%] top-[19%] w-[37%] rounded-2xl border border-white/12 bg-black/75 p-3 shadow-2xl backdrop-blur-xl [transform:translateZ(115px)] sm:p-4">
-          <div className="flex items-center justify-between">
-            <span className="text-[9px] uppercase tracking-[0.18em] text-zinc-500 sm:text-[10px]">Signal quality</span>
-            <span className="flex items-center gap-1.5 text-[9px] text-[#b9ff2b]"><i className="h-1.5 w-1.5 rounded-full bg-[#b9ff2b] shadow-[0_0_8px_#b9ff2b]" /> LIVE</span>
+          <div className="flex flex-wrap items-center justify-between">
+            <span className="text-[8px] uppercase tracking-[0.09em] text-zinc-500 sm:tracking-[0.18em] sm:text-[10px]">{de ? "Signale" : "Signal quality"}</span>
+            <span className="flex items-center gap-1.5 text-[9px] text-[#b9ff2b]"><i className="h-1.5 w-1.5 rounded-full bg-[#b9ff2b] shadow-[0_0_8px_#b9ff2b]" /> {de ? "DEMO" : "LIVE"}</span>
           </div>
           <div className="mt-3 flex h-10 items-end gap-1">
             {[38, 58, 44, 70, 61, 84, 72, 93, 80, 100].map((height, index) => <span key={index} className="flex-1 rounded-t-sm bg-[#b9ff2b]" style={{ height: `${height}%`, opacity: 0.25 + index * 0.065 }} />)}
@@ -105,8 +114,8 @@ export default function CampaignOrbit() {
         </div>
 
         <div className="pm-float-b absolute bottom-[10%] right-[1%] w-[44%] rounded-2xl border border-white/12 bg-[#11120f]/85 p-3 shadow-2xl backdrop-blur-xl [transform:translateZ(135px)] sm:p-4">
-          <div className="flex items-end justify-between gap-2">
-            <div><p className="text-[9px] uppercase tracking-[0.18em] text-zinc-500 sm:text-[10px]">Cost / action</p><p key={selected.cpa} className="pm-metric-swap mt-1 text-lg font-medium sm:text-2xl">{selected.cpa}</p></div>
+          <div className="flex flex-wrap items-end justify-between gap-1">
+            <div><p className="text-[8px] uppercase tracking-[0.09em] text-zinc-500 sm:tracking-[0.18em] sm:text-[10px]">{de ? "Je Aktion" : "Cost / action"}</p><p key={selected.cpa} className="pm-metric-swap mt-1 text-xs font-medium min-[400px]:text-base sm:text-2xl">{selected.cpa}</p></div>
             <span className="text-[10px] font-medium text-[#b9ff2b]">{selected.delta}</span>
           </div>
           <svg viewBox="0 0 300 110" className="mt-2 h-auto w-full overflow-visible" aria-hidden="true">
@@ -116,19 +125,19 @@ export default function CampaignOrbit() {
         </div>
 
         {[
-          ["DATA", "right-[1%] top-[12%]"],
-          ["LEARN", "bottom-[19%] left-[7%]"],
-          ["SCALE", "right-[11%] top-[45%]"],
+          [de ? "DATEN" : "DATA", "right-[1%] top-[12%]"],
+          [de ? "LERNEN" : "LEARN", "bottom-[19%] left-[7%]"],
+          [de ? "AUSBAU" : "SCALE", "right-[11%] top-[45%]"],
         ].map(([label, position]) => <span key={label} className={`absolute ${position} font-mono text-[8px] tracking-[0.24em] text-[#b9ff2b]/60 [transform:translateZ(20px)] sm:text-[9px]`}>{label}</span>)}
       </div>
 
-      <div className="relative z-20 mx-auto -mt-3 flex w-fit gap-1 rounded-full border border-white/10 bg-black/70 p-1.5 backdrop-blur-xl" role="group" aria-label="Campaign view">
+      <div className="relative z-20 mx-auto -mt-3 flex w-fit gap-1 rounded-full border border-white/10 bg-black/70 p-1.5 backdrop-blur-xl" role="group" aria-label={de ? "Kampagnenansicht" : "Campaign view"}>
         {(Object.keys(CHANNELS) as Channel[]).map((key) => {
           const active = key === channel;
-          return <button key={key} type="button" onClick={() => setChannel(key)} aria-pressed={active} className={`min-h-10 cursor-pointer rounded-full px-4 text-xs font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b9ff2b] ${active ? "bg-[#b9ff2b] text-black" : "text-zinc-400 hover:bg-white/8 hover:text-white"}`}>{CHANNELS[key].label}</button>;
+          return <button key={key} type="button" onClick={() => setChannel(key)} aria-pressed={active} className={`min-h-10 cursor-pointer rounded-full px-4 text-xs font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#b9ff2b] ${active ? "bg-[#b9ff2b] text-black" : "text-zinc-400 hover:bg-white/8 hover:text-white"}`}>{de && key === "creative" ? "Motive" : CHANNELS[key].label}</button>;
         })}
       </div>
-      <p className="mt-3 text-center text-[10px] text-zinc-600">Interactive model · move your pointer and switch channels</p>
+      <p className="mt-3 text-center text-[10px] text-zinc-600">{de ? "Interaktives Beispiel · Bewegen Sie den Mauszeiger und wechseln Sie den Kanal." : "Interactive model · move your pointer and switch channels"}</p>
     </div>
   );
 }

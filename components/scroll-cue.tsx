@@ -1,5 +1,7 @@
 "use client";
 
+import type { Lang } from "@/lib/i18n";
+
 import { useEffect, useRef, useState } from "react";
 
 import "./scroll-cue.css";
@@ -17,7 +19,8 @@ import "./scroll-cue.css";
 
 const IDLE_MS = 1500;
 
-export default function ScrollCue() {
+export default function ScrollCue({ lang="en" }: {lang?: Lang}) {
+  const de = lang === "de";
   const [mode, setMode] = useState<"hidden" | "start" | "scene">("hidden");
   const barRef = useRef<HTMLDivElement | null>(null);
   const [touch, setTouch] = useState(false);
@@ -73,7 +76,7 @@ export default function ScrollCue() {
     };
   }, []);
 
-  const label = mode === "scene" ? "Keep scrolling" : touch ? "Swipe up to explore" : "Scroll to explore";
+  const label = de ? (mode === "scene" ? "Weiter scrollen" : touch ? "Nach oben wischen" : "Scrollen zum Entdecken") : mode === "scene" ? "Keep scrolling" : touch ? "Swipe up to explore" : "Scroll to explore";
 
   return (
     <>

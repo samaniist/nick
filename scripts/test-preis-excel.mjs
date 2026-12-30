@@ -36,4 +36,7 @@ await assert.rejects(readExcel(workbook(head + '<row r="50002"><c r="A50002"><v>
 await assert.rejects(readExcel(workbook(head + '<row r="1000"><c r="XFD1000"><v>1</v></c></row>')), /50.000/);
 await assert.rejects(readExcel(new ArrayBuffer(12)), /nicht gelesen/);
 await assert.rejects(readExcel(new ArrayBuffer(10 * 1024 * 1024 + 1)), /10 MB/);
+assert.deepEqual((await readExcel(test, "en")).headers, ["Artikelnummer", "EK", "Column 3", "Größe"]);
+await assert.rejects(readExcel(workbook(head), "en"), /first worksheet needs a header row/);
+await assert.rejects(readExcel(new ArrayBuffer(12), "en"), /Could not read the Excel file/);
 console.log("XLSX checks passed.");
