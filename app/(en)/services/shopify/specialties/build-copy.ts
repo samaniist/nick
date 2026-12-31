@@ -21,7 +21,7 @@ export const buildCopy = {
         ["Rehearse launch day", "We check key links, confirmations and fulfilment details with your team. You get a launch checklist and a walkthrough of routine edits."],
       ],
       faq: [
-        ["How much does a Shopify store build cost?", "The main factors are the number of distinct page layouts, the condition of your product data and any connections to other systems. We review a sample and quote the agreed work before development starts."],
+        ["How much does a Shopify store build cost?", "Launch starts at €1,290 for up to five products without variants. Signature starts at €3,490 and Custom at €6,490. All prices exclude applicable VAT. We review a sample and quote the agreed work before development starts."],
         ["Can you move an existing shop to Shopify?", "We can scope a migration after checking an export and your most important URLs. We agree which records to move and map redirects for pages that change address."],
         ["Do we need all the product photos to start?", "A complete example of each product type is enough for the prototype. We’ll list missing images, descriptions and option details before the full catalogue goes in."],
         ["Who manages the store after launch?", "Your team can edit products, collections and the agreed theme sections. We can also arrange ongoing maintenance if you want help with releases and fixes."],
@@ -47,7 +47,7 @@ export const buildCopy = {
         ["Shopstart vorbereiten", "Wir prüfen wichtige Links, Bestellbestätigungen und Versanddaten mit Ihrem Team. Sie erhalten eine Checkliste für den Start und eine Einführung in die Shop-Pflege."],
       ],
       faq: [
-        ["Was kostet es, einen Shopify-Shop erstellen zu lassen?", "Entscheidend sind die Anzahl unterschiedlicher Seitenvorlagen, der Zustand der Produktdaten und die benötigten Schnittstellen. Nach Sichtung Ihrer Beispieldaten erhalten Sie ein Angebot für den vereinbarten Umfang."],
+        ["Was kostet es, einen Shopify-Shop erstellen zu lassen?", "Launch startet bei 1.290 € für bis zu fünf Produkte ohne Varianten. Signature beginnt bei 3.490 €, Custom bei 6.490 €. Alle Preise sind Nettopreise. Nach Sichtung Ihrer Beispieldaten erhalten Sie ein Angebot für den vereinbarten Umfang."],
         ["Können Sie unseren bisherigen Shop zu Shopify umziehen?", "Anhand eines Datenexports und Ihrer wichtigsten URLs prüfen wir, was sich übernehmen lässt. Wir stimmen die zu übertragenden Daten mit Ihnen ab und planen Weiterleitungen für geänderte Adressen."],
         ["Brauchen Sie vorab alle Produktbilder?", "Für den Prototyp reicht ein vollständiges Beispiel je Produkttyp. Vor der Übernahme des Sortiments halten wir fest, welche Bilder, Beschreibungen und Angaben zu Varianten noch fehlen."],
         ["Wer pflegt den Shop nach dem Start?", "Ihr Team kann Produkte, Kollektionen und die vereinbarten Theme-Abschnitte selbst bearbeiten. Für Updates und Fehlerbehebungen können Sie eine laufende Betreuung vereinbaren."],
@@ -78,7 +78,7 @@ export const buildCopy = {
         ["Can you work with our current Shopify theme?", "Send the theme name, version and a product link. We’ll check the template and any apps that already control the area you want to change."],
         ["Can we reuse a section on other products?", "Yes, where the templates and product fields match. We agree which settings should be shared and which values need to vary by product."],
         ["Will a future theme update keep the custom code?", "That depends on the update. We document the files we change so you can compare versions and test the section in a preview before switching themes."],
-        ["How do you price a custom section?", "We quote based on the number of layouts, the product data involved and the behaviour of each control. A screenshot and a short description of the interaction help us scope the work."],
+        ["How do you price a custom section?", "One editable Liquid section starts at €590 excluding applicable VAT. We quote based on the number of layouts, the product data involved and the behaviour of each control. A screenshot and a short description of the interaction help us scope the work."],
       ],
       brief: "Send the page URL and describe what a shopper should be able to select, compare or change.",
     },
@@ -104,7 +104,7 @@ export const buildCopy = {
         ["Können Sie unser bestehendes Shopify-Theme anpassen?", "Schicken Sie uns den Namen und die Version des Themes sowie einen Produktlink. Wir prüfen die Vorlage und alle Apps, die bereits in den gewünschten Bereich eingreifen."],
         ["Können wir den Abschnitt für weitere Produkte verwenden?", "Ja, wenn die Vorlagen und Produktfelder zusammenpassen. Wir legen mit Ihnen fest, welche Einstellungen für alle Produkte gelten und welche Werte sich je Artikel unterscheiden."],
         ["Bleiben Anpassungen bei einem Theme-Update erhalten?", "Das hängt vom Update ab. Wir dokumentieren die geänderten Dateien, damit Sie die Versionen vergleichen und den Abschnitt vor dem Wechsel in einer Vorschau testen können."],
-        ["Was kostet ein individueller Liquid-Abschnitt?", "Der Aufwand hängt von den Layouts, den verwendeten Produktdaten und den Funktionen der Bedienelemente ab. Mit einem Screenshot und einer kurzen Beschreibung können wir die Anpassung kalkulieren."],
+        ["Was kostet ein individueller Liquid-Abschnitt?", "Ein editierbarer Liquid-Abschnitt kostet ab 590 € netto. Der Aufwand hängt von den Layouts, den verwendeten Produktdaten und den Funktionen der Bedienelemente ab. Mit einem Screenshot und einer kurzen Beschreibung können wir die Anpassung kalkulieren."],
       ],
       brief: "Schicken Sie uns die Seitenadresse und beschreiben Sie, was Kunden auswählen, vergleichen oder ändern sollen.",
     },
@@ -130,7 +130,7 @@ export const buildCopy = {
       ],
       faq: [
         ["Can I book a single fix?", "Yes. Send the affected URL and the steps that trigger the problem. We confirm the scope, fee and timing before we start."],
-        ["What does monthly maintenance cost?", "We price the plan around the volume of changes, the templates and apps involved and the response times you need. We agree how to handle extra requests before you sign up."],
+        ["What does monthly maintenance cost?", "Care costs €390 a month for up to three hours of work, excluding any applicable VAT. For a larger workload, compare Growth and Partnership. We agree how to handle extra requests before you sign up."],
         ["What access do you need?", "A public URL and a short recording often let us reproduce the problem. For implementation we request only the permissions needed for the agreed changes. Please keep passwords out of the form."],
         ["Can you cover a product launch or sale?", "Share the date and expected changes in advance. We’ll confirm availability, agree what to check before launch and name the person who can approve a fix."],
       ],
@@ -156,7 +156,7 @@ export const buildCopy = {
       ],
       faq: [
         ["Kann ich eine einzelne Fehlerbehebung beauftragen?", "Ja. Schicken Sie uns die betroffene URL und die Schritte, die zum Fehler führen. Vor Beginn stimmen wir Umfang, Preis und Termin mit Ihnen ab."],
-        ["Was kostet die monatliche Shopify-Wartung?", "Der Preis richtet sich nach dem Umfang der Änderungen, den betroffenen Vorlagen und Apps sowie den gewünschten Reaktionszeiten. Wie wir zusätzliche Aufgaben abrechnen, klären wir vor Vertragsbeginn."],
+        ["Was kostet die monatliche Shopify-Wartung?", "Care kostet 390 € netto pro Monat für bis zu drei Stunden. Für mehr Aufgaben stehen Growth und Partnership zur Wahl. Wie wir zusätzliche Aufgaben abrechnen, klären wir vor Vertragsbeginn."],
         ["Welche Zugriffsrechte benötigen Sie?", "Für die erste Prüfung reichen oft eine öffentliche URL und eine kurze Bildschirmaufnahme. Zur Umsetzung fragen wir gezielt die nötigen Rechte an. Bitte senden Sie keine Passwörter über das Formular."],
         ["Können Sie eine Verkaufsaktion oder Produkteinführung begleiten?", "Teilen Sie uns frühzeitig den Termin und die geplanten Änderungen mit. Wir prüfen unsere Kapazität und vereinbaren, welche Tests nötig sind und wer Korrekturen freigeben darf."],
       ],

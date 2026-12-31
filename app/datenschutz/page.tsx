@@ -23,6 +23,7 @@ const navItems = [
   { href: "#rechte", label: "Ihre Rechte" },
   { href: "#aufsicht", label: "Aufsichtsbehörde" },
   { href: "#sicherheit", label: "Sicherheit & Aktualisierung" },
+  { href: "#stripe", label: "Zahlungen über Stripe" },
 ];
 
 export default function DatenschutzPage() {
@@ -31,7 +32,7 @@ export default function DatenschutzPage() {
       eyebrow="Rechtliche Angaben / 02"
       title="Datenschutz"
       intro="Transparent erklärt: welche personenbezogenen Daten beim Besuch dieser Website und bei einer Kontaktaufnahme verarbeitet werden."
-      updated="30. Dezember 2026"
+      updated="31. Dezember 2026"
       navItems={navItems}
       siblingHref="/impressum"
       siblingLabel="Impressum"
@@ -253,6 +254,33 @@ export default function DatenschutzPage() {
           Wir passen diese Datenschutzerklärung an, wenn sich Funktionen, eingesetzte
           Dienstleister oder gesetzliche Anforderungen ändern. Es gilt die jeweils auf
           dieser Seite veröffentlichte Fassung.
+        </p>
+      </LegalSection>
+
+      <LegalSection id="stripe" index="12" title="Zahlungen über Stripe">
+        <p>
+          Wenn Sie einen Zahlungslink für ein Shopify-Audit öffnen, gelangen Sie auf
+          eine von Stripe bereitgestellte Zahlungsseite. Zur Betrugsprävention kann
+          Stripe Ihre IP-Adresse und Geräteinformationen verarbeiten. Zur Abwicklung
+          der Zahlung erhebt Stripe Angaben wie Ihren Namen, Ihre E-Mail-Adresse,
+          Ihre Rechnungsanschrift und Angaben zur Zahlungsart. Zudem fragen wir auf
+          der Zahlungsseite den Firmennamen, den Firmensitz und die öffentliche
+          Shop-URL ab.
+        </p>
+        <p>
+          Wir nutzen die von Stripe übermittelten Kontaktdaten, den Betrag und den
+          Zahlungsstatus, um die Zahlung Ihrem Auftrag zuzuordnen und das Audit
+          durchzuführen. Wie Stripe Ihre Daten verarbeitet und in andere Länder
+          übermittelt, erfahren Sie in der{" "}
+          <a
+            className={legalLinkClass}
+            href="https://stripe.com/de/privacy"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Datenschutzerklärung von Stripe
+          </a>
+          .
         </p>
       </LegalSection>
     </LegalPage>

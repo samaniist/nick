@@ -9,7 +9,11 @@ import s from "./review-form.module.css";
 import { services } from "./inquiry-types";
 
 type Stage = "ready" | "sending" | "sent" | "error";
-type Errors = Partial<Record<"name" | "email" | "store" | "message", string>>;
+type Errors = Partial<Record<"name" | "email" | "company" | "billingCountry" | "store" | "message", string>>;
+
+function isAudit(service: string) {
+  return service === "audit" || service === "speed-audit" || service === "cro-audit";
+}
 
 function isStoreUrl(value: string) {
   try {
@@ -24,6 +28,11 @@ function isStoreUrl(value: string) {
 export default function ReviewForm({ lang, initialTopic = "review" }: { lang: Lang; initialTopic?: typeof services[number][0] }) {
   const de = lang === "de";
   const [service, setService] = useState<string>(initialTopic);
+  const [intent, setIntent] = useState<"invoice" | "question">("invoice");
+  const audit = isAudit(service);
+  const invoice = audit && intent === "invoice";
+  const storeRequired = invoice || service === "review";
+  const build = service === "build" || service === "launch" || service === "signature" || service === "custom";
   const [stage, setStage] = useState<Stage>("ready");
   const [errors, setErrors] = useState<Errors>({});
   const selector = useRef<HTMLSelectElement>(null);
@@ -35,6 +44,7 @@ export default function ReviewForm({ lang, initialTopic = "review" }: { lang: La
       const choice = services.find(([slug]) => hash === "#contact-" + slug);
       if (!choice && hash !== "#contact") return;
       setService(choice?.[0] ?? initialTopic);
+      setIntent("invoice");
       setErrors({});
       setStage(current => current === "sent" ? "ready" : current);
       if (choice) {
@@ -69,13 +79,16 @@ export default function ReviewForm({ lang, initialTopic = "review" }: { lang: La
     const field = (key: string) => String(data.get(key) || "").trim();
     const name = field("name"), email = field("email"), store = field("store");
     const detail = field("message"), budget = field("budget");
+    const company = field("company"), billingCountry = field("billingCountry");
     const next: Errors = {};
     if (!name || name.length > 200) next.name = de ? "Bitte geben Sie Ihren Namen ein." : "Please enter your name.";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 320)
       next.email = de ? "Bitte prüfen Sie Ihre E-Mail-Adresse." : "Please check your email address.";
-    if ((service === "review" || store) && !isStoreUrl(store))
+    if (invoice && !company) next.company = de ? "Bitte geben Sie den Firmennamen ein." : "Enter your company name.";
+    if (invoice && !billingCountry) next.billingCountry = de ? "Bitte geben Sie das Rechnungsland ein." : "Enter your billing country.";
+    if ((storeRequired || store) && !isStoreUrl(store))
       next.store = de ? "Geben Sie eine öffentliche Shop-Adresse ein." : "Enter a public store URL.";
-    if (!detail) next.message = de ? "Was möchten Sie ändern?" : "What would you like to change?";
+    if (!invoice && !detail) next.message = de ? "Bitte schreiben Sie uns eine kurze Nachricht." : "Please enter a short message.";
     setErrors(next);
     const first = Object.keys(next)[0];
     if (first) {
@@ -83,8 +96,15 @@ export default function ReviewForm({ lang, initialTopic = "review" }: { lang: La
       return;
     }
 
-    const topic = `Shopify · ${selector.current?.selectedOptions[0].text} · ${lang.toUpperCase()}`;
-    const message = [detail, store && "Shop · " + store, budget && "Budget · " + budget]
+    const purpose = invoice ? (de ? "Rechnungsanfrage" : "Invoice request") : (de ? "Frage" : "Question");
+    const selected = services.find(([key]) => key === service);
+    const subject = (selected?.[de ? 2 : 1] ?? "") + (audit ? " · " + purpose : "");
+    const topic = `Shopify · ${subject} · ${lang.toUpperCase()}`;
+    const message = [
+      invoice && (de ? "Firma · " : "Company · ") + company,
+      invoice && (de ? "Rechnungsland · " : "Billing country · ") + billingCountry,
+      detail, store && "Shop · " + store, budget && "Budget · " + budget,
+    ]
       .filter(Boolean).join("\n\n");
     setStage("sending");
     try {
@@ -104,9 +124,12 @@ export default function ReviewForm({ lang, initialTopic = "review" }: { lang: La
     return <div ref={confirmation} className={s.success} tabIndex={-1} role="status">
       <Check />
       <h3>{de ? "Vielen Dank für Ihre Anfrage." : "Thanks for your enquiry."}</h3>
-      <p>{de ? "Wir melden uns per E-Mail bei Ihnen." : "We’ll follow up by email."}</p>
+      <p>{invoice
+        ? (de ? "Wir prüfen die Umsatzsteuer und melden uns per E-Mail. Es wurde keine Zahlung ausgelöst." : "We’ll check the VAT treatment and reply by email. No payment has been taken.")
+        : (de ? "Wir melden uns per E-Mail bei Ihnen." : "We’ll follow up by email.")}</p>
       <button type="button" onClick={() => {
         setStage("ready");
+        setIntent("invoice");
         requestAnimationFrame(() => selector.current?.focus());
       }}>{de ? "Neue Anfrage stellen" : "Send another enquiry"}</button>
     </div>;
@@ -136,11 +159,39 @@ export default function ReviewForm({ lang, initialTopic = "review" }: { lang: La
         <label htmlFor="shop-service">{de ? "Wobei können wir helfen?" : "How can we help?"}</label>
         <div className={s.select}>
           <select ref={selector} id="shop-service" name="service" value={service}
-            onChange={event => { setService(event.target.value); setErrors(prev => ({ ...prev, store: undefined })); }}>
-            {services.map(([slug, en, german]) => <option key={slug} value={slug}>{de ? german : en}</option>)}
+            onChange={event => {
+              const next = event.target.value;
+              setService(next);
+              if (!isAudit(next)) setIntent("invoice");
+              setErrors(prev => ({ name: prev.name, email: prev.email }));
+              // Keep a manually chosen package when switching languages or sharing this URL.
+              window.history.replaceState(null, "", "#contact-" + next);
+            }}>
+            {services.map(([slug, en, german]) => <option key={slug} value={slug}>
+              {de ? german : en}
+            </option>)}
           </select>
         </div>
       </div>
+      {audit && <div className={s.full}>
+        <label htmlFor="shop-intent">{de ? "Ihr Anliegen" : "How would you like to proceed?"}</label>
+        <div className={s.select}>
+          <select id="shop-intent" name="intent" value={intent} aria-describedby="shop-intent-note"
+            onChange={event => {
+              setIntent(event.target.value === "question" ? "question" : "invoice");
+              setErrors(prev => ({ name: prev.name, email: prev.email }));
+            }}>
+            <option value="invoice">{de ? "Rechnung anfragen" : "Request an invoice"}</option>
+            <option value="question">{de ? "Frage zum Audit stellen" : "Ask about the audit"}</option>
+          </select>
+        </div>
+        <p id="shop-intent-note" aria-live="polite" style={{ fontSize: 14, lineHeight: 1.5, marginTop: 10, color: "#b7bfba" }}>
+          {invoice && (de
+            ? "Unternehmen außerhalb Deutschlands können hier eine Rechnung anfragen. Wir prüfen die Umsatzsteuer und antworten per E-Mail. "
+            : "If your business is outside Germany, request an invoice here. We’ll check the VAT treatment and reply by email. ")}
+          {de ? "Hier erfolgt keine Zahlung. Bitte geben Sie keine Zahlungsdaten ein." : "This form takes no payment. Please leave out payment details."}
+        </p>
+      </div>}
       <div>
         <label htmlFor="shop-name">Name</label>
         <input {...attributes("name")} required autoComplete="name" maxLength={200}
@@ -153,21 +204,44 @@ export default function ReviewForm({ lang, initialTopic = "review" }: { lang: La
           placeholder={de ? "name@firma.de" : "name@company.com"} />
         {error("email")}
       </div>
-      <div>
-        <label htmlFor="shop-store">{de ? "Shop-URL" : "Store URL"} {service !== "review" && <span>(optional)</span>}</label>
-        <input {...attributes("store")} required={service === "review"} inputMode="url" autoCapitalize="none" spellCheck={false}
+      {invoice && <>
+        <div>
+          <label htmlFor="shop-company">{de ? "Firmenname" : "Company name"}</label>
+          <input {...attributes("company")} required autoComplete="organization" maxLength={200}
+            placeholder={de ? "Firma laut Rechnung" : "Name for the invoice"} />
+          {error("company")}
+        </div>
+        <div>
+          <label htmlFor="shop-billingCountry">{de ? "Rechnungsland" : "Billing country"}</label>
+          <input {...attributes("billingCountry")} required autoComplete="billing country-name" maxLength={100}
+            placeholder={de ? "z. B. Österreich" : "e.g. United Kingdom"} />
+          {error("billingCountry")}
+        </div>
+      </>}
+      <div className={audit ? s.full : undefined}>
+        <label htmlFor="shop-store">{audit ? (de ? "Öffentliche Shop-URL" : "Public store URL") : (de ? "Shop-URL" : "Store URL")} {!storeRequired && <span>(optional)</span>}</label>
+        <input {...attributes("store")} required={storeRequired} inputMode="url" autoCapitalize="none" spellCheck={false}
           placeholder={de ? "meinshop.de" : "yourstore.com"} maxLength={700} />
         {error("store")}
       </div>
-      <div>
+      <div hidden={audit}>
         <label htmlFor="shop-budget">Budget <span>(optional)</span></label>
-        <input id="shop-budget" name="budget" maxLength={80}
+        <input id="shop-budget" name="budget" maxLength={80} disabled={audit}
           placeholder={de ? "Betrag oder Spanne" : "Amount or range"} />
       </div>
       <div className={s.full}>
-        <label htmlFor="shop-message">{de ? "Was haben Sie vor?" : "What would you like to change?"}</label>
-        <textarea {...attributes("message")} rows={2} maxLength={3500} required
-          placeholder={de ? "Beschreiben Sie kurz Ihr Ziel oder das Problem." : "A sentence or two about your goal or the issue."} />
+        <label htmlFor="shop-message">{invoice
+          ? <>{de ? "Hinweise zum Audit" : "Notes for the audit"} <span>(optional)</span></>
+          : audit ? (de ? "Ihre Frage zum Audit" : "Your question about the audit")
+          : (de ? "Was haben Sie vor?" : "What do you have in mind?")}</label>
+        <textarea {...attributes("message")} rows={2} maxLength={3500} required={!invoice}
+          placeholder={invoice
+            ? (de ? "Welche Seite sollen wir besonders beachten?" : "Is there a page you’d like us to focus on?")
+            : audit
+            ? (de ? "Was möchten Sie vor der Buchung wissen?" : "What would you like to know before booking?")
+            : build
+              ? (de ? "Wie viele Produkte, Varianten und Sprachen planen Sie?" : "How many products, variants and languages do you have in mind?")
+              : (de ? "Beschreiben Sie kurz Ihr Ziel oder das Problem." : "A sentence or two about your goal or the issue.")} />
         {error("message")}
       </div>
     </fieldset>
@@ -179,6 +253,9 @@ export default function ReviewForm({ lang, initialTopic = "review" }: { lang: La
       <button type="submit" disabled={sending}>
         {sending ? (de ? "Wird gesendet…" : "Sending…") : service === "review"
           ? (de ? "Gratis-Check anfragen" : "Request free review")
+          : invoice ? (de ? "Rechnung anfragen" : "Request an invoice")
+          : audit ? (de ? "Frage senden" : "Send question")
+          : build ? (de ? "Angebot anfragen" : "Request a quote")
           : (de ? "Anfrage senden" : "Send enquiry")}
         <ArrowUpRight />
       </button>

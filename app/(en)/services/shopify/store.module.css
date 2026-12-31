@@ -14,7 +14,7 @@
 .header nav a,.lineLink,.cta,.footer a {gap:.55em;min-height:44px}
 .header nav a:last-child,.lineLink {color:var(--glow)}
 .header a:hover,.lineLink:hover,.footer a:hover {color:#fff;text-decoration:underline;text-underline-offset:.32em}
-.hero,.match,.split,.work,.jobs,.plans {position:relative;padding:clamp(85px,8.5vw,160px) var(--rail);border-bottom:1px solid var(--line)}
+.hero,.match,.split,.work,.plans {position:relative;padding:clamp(85px,8.5vw,160px) var(--rail);border-bottom:1px solid var(--line)}
 .hero {
   display:grid;grid-template-columns:52% 48%;align-items:center;
   min-height:min(86svh,940px);padding-block:clamp(14px,2.1vw,56px) clamp(30px,3vw,55px);
@@ -52,8 +52,8 @@
 .sceneOptions button[aria-pressed=true] i {background:var(--glow);border-color:var(--glow);box-shadow:0 0 10px #5fe39688}
 .root h2 {font-size:clamp(44px,5.1vw,88px);margin:24px 0}
 .body {color:var(--muted);max-width:49ch;line-height:1.6;font-size:clamp(16px,1.2vw,21px);text-wrap:pretty}
-.root h3,.jobs strong {font-weight:500;letter-spacing:-.04em;font-size:clamp(23px,2vw,36px);line-height:1.16}
-.match,.jobs {--line:#121b1735;--muted:#47534d;--glow:#206440;background:#eff3ef;color:#09140f}
+.root h3 {font-weight:500;letter-spacing:-.04em;font-size:clamp(23px,2vw,36px);line-height:1.16}
+.match {--line:#121b1735;--muted:#47534d;--glow:#206440;background:#eff3ef;color:#09140f}
 .picker,.split,.cases {display:grid;grid-template-columns:44% 49%;justify-content:space-between}
 .picker {align-items:center;margin-top:clamp(39px,4.7vw,79px)}
 .picker button {width:100%;padding:clamp(16px,1.45vw,27px) 3px;border-top:1px solid var(--line);font-size:clamp(22px,1.86vw,32px);letter-spacing:-.04em;display:flex;align-items:center;gap:24px;text-align:left;color:#53645c;line-height:1.26}
@@ -71,7 +71,7 @@
 .split>div:first-of-type .body {max-width:39ch}
 .details details,.toolList>a {border-top:1px solid var(--line)}
 .details details:last-child,.toolList>a:last-child {border-bottom:1px solid var(--line)}
-.details summary,.toolList h3,.cases h3,.jobs strong {display:flex;align-items:center;justify-content:space-between;gap:22px}
+.details summary,.toolList h3,.cases h3 {display:flex;align-items:center;justify-content:space-between;gap:22px}
 .details summary {list-style:none;padding:22px 0;font-weight:450;font-size:clamp(21px,1.84vw,34px);line-height:1.2;letter-spacing:-.036em}
 .details summary::-webkit-details-marker{display:none}
 .details summary i {width:18px;height:18px;position:relative;flex-shrink:0}
@@ -84,7 +84,7 @@
 .work {background:linear-gradient(118deg,#111e1a,#0c1012 80%)}
 .work h2 {font-size:clamp(74px,8.8vw,156px);letter-spacing:-.07em}
 .work h2 span,.cases h3 svg {color:var(--glow)}
-.work>.body,.jobs>.body {max-width:62ch}
+.work>.body {max-width:62ch}
 .cases {grid-template-columns:1fr 1fr;gap:clamp(24px,3vw,70px);margin-top:50px}
 .cases article{min-width:0;container-type:inline-size}
 .cases a {display:block}
@@ -105,11 +105,9 @@
 .cases a:hover .photo img{transform:scale(1.055)}
 .toolList>a {display:block;padding:24px 0}
 .toolList h3 {margin-bottom:9px}
-.toolList svg,.jobs svg {width:.86em;height:.86em;color:var(--glow)}
-.jobs>div,.plans>div{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(35px,4vw,82px);gap:0 3vw}
-.jobs>div>a,.plans article {border-top:1px solid var(--line);padding:28px 0 36px}
-.jobs a:hover strong {color:#297248}
-.jobs a span {display:block;max-width:36ch;color:var(--muted);margin-top:12px;font-size:clamp(16px,1.1vw,19px);line-height:1.55}
+.toolList svg {width:.86em;height:.86em;color:var(--glow)}
+.plans>div{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(35px,4vw,82px);gap:0 3vw}
+.plans article {border-top:1px solid var(--line);padding:28px 0 36px}
 .plans {background:var(--mid)}
 .plans article{display:flex;align-items:flex-start;flex-direction:column;padding-bottom:0}
 .plans strong {font-weight:500;font-size:clamp(18px,1.48vw,25px);line-height:1.3;letter-spacing:-.035em;margin:28px 0 9px}
@@ -126,12 +124,12 @@
   .actions{gap:16px}
   .cta{font-size:14px;padding:13px 18px;gap:10px}
   .advice{padding-left:8%}
-  .plans>div,.jobs>div{gap:0 2.3vw}
+  .plans>div{gap:0 2.3vw}
 }
 @media(max-width:800px){
   .root {--rail:6vw}
   .hero,.split,.picker,.cases {grid-template-columns:100%}
-  .match,.split,.work,.plans,.jobs{padding-block:70px}
+  .match,.split,.work,.plans{padding-block:70px}
   .hero{padding-block:52px 25px;background:radial-gradient(ellipse 84% 39% at 50% 75%,#154c3d66,transparent 100%)}
   .lead h1{font-size:min(12.4vw,87px);line-height:1;margin:20px 0}
   .root:lang(de) .lead h1{font-size:min(11vw,79px)}
@@ -148,7 +146,6 @@
   .work h2{font-size:clamp(65px,12vw,95px)}
   .cases{gap:45px;margin-top:32px}
   .split {gap:40px}
-  .jobs>div{grid-template-columns:repeat(2,1fr);gap:0 30px}
   .plans>div {grid-template-columns:100%;gap:30px}
   .plans strong {margin-top:18px}
   .plans .lineLink {margin-top:12px}
@@ -161,8 +158,6 @@
   .cta,.lineLink {font-size:14px}
   .cta {min-height:48px;padding:12px 16px}
   .actions .lineLink {gap:5px;font-weight:450}
-  .jobs>div {grid-template-columns:100%}
-  .jobs>div>a {padding:22px 0}
   .picker button{gap:16px}
   .work h3 {font-size:24px}
   .footer {gap:0 17px}
@@ -177,3 +172,12 @@
   .sceneOptions {gap:12px}
 }
 @media(prefers-reduced-motion:reduce){.sceneOptions .pause{display:none}.root *{transition:none!important}}
+
+.priceNav {display:grid;grid-template-columns:repeat(4,1fr);gap:10px 3vw;margin:0 var(--rail);padding-top:32px}
+.priceNav a {display:flex;align-items:center;justify-content:space-between;font-size:clamp(15px,1.3vw,21px);line-height:1.28;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.priceNav svg {color:var(--glow);width:1em;height:1em}
+.priceNav a:hover {color:var(--glow);border-color:currentColor}
+@media(max-width:780px){
+  .priceNav {grid-template-columns:1fr 1fr;column-gap:5vw}
+  .header nav a[href="#scope"],.header nav a[href="#faq"],.header nav a[href="#work"] {display:none}
+}

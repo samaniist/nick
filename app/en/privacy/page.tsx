@@ -22,6 +22,7 @@ const navItems = [
   { href: "#rechte", label: "Your rights" },
   { href: "#aufsicht", label: "Supervisory authority" },
   { href: "#sicherheit", label: "Security and updates" },
+  { href: "#stripe", label: "Payments via Stripe" },
 ];
 
 export default function PrivacyPage() {
@@ -31,7 +32,7 @@ export default function PrivacyPage() {
       eyebrow="Legal information / 02"
       title="Privacy notice"
       intro="This notice explains which personal data we process when you visit our website or contact us."
-      updated="30 December 2026"
+      updated="31 December 2026"
       navItems={navItems}
       siblingHref="/en/legal-notice"
       siblingLabel="Legal notice"
@@ -248,6 +249,30 @@ export default function PrivacyPage() {
         <p>
           We update this privacy notice when features, service providers or legal
           requirements change. The version published on this page applies.
+        </p>
+      </LegalSection>
+
+      <LegalSection id="stripe" index="12" title="Payments via Stripe">
+        <p>
+          When you open a payment link for a Shopify audit, you go to a checkout page
+          hosted by Stripe. Stripe may process your IP address and device information
+          to prevent fraud. To process your payment, Stripe collects details such as
+          your name, email address, billing address and payment method. We also ask
+          for your business name, business location and public store URL at checkout.
+        </p>
+        <p>
+          We use the contact details, amount and payment status we receive from Stripe
+          to match the payment to your order and carry out the audit. For details of
+          how Stripe handles your data, including international transfers, see{" "}
+          <a
+            className={legalLinkClass}
+            href="https://stripe.com/en-de/privacy"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Stripe’s privacy policy
+          </a>
+          .
         </p>
       </LegalSection>
     </LegalPage>

@@ -8,6 +8,10 @@ import {localize, type Lang} from "@/lib/i18n";
 import {pageMetadata, siteUrl} from "@/lib/site";
 import ObjectViewer from "../object-viewer";
 import ReviewForm from "../review-form";
+import {services as topics} from "../inquiry-types";
+import BuildPrices from "../build-prices";
+import AuditOffers from "../audit-offers";
+import ServiceRates from "../service-rates";
 import s from "../store.module.css";
 import d from "./detail.module.css";
 import Directory from "./directory";
@@ -46,7 +50,7 @@ export function Detail({slug,lang}:{slug:string;lang:Lang}) {
       <Link href={l("/")} aria-label={c("Nexlytic home","Nexlytic Startseite")}><Image priority src="/nexlytic.svg" alt="Nexlytic" width={147} height={33}/></Link>
       <nav aria-label={c("Main navigation","Hauptnavigation")}>
         <Link href={fromHub}>Shopify</Link>
-        <a href="#scope">{c("Scope","Leistungen")}</a>
+        <a href="#pricing">{c("Pricing","Preise")}</a>
         <a href="#faq">FAQ</a>
         <a href="#contact">{c("Contact","Kontakt")} <ArrowUpRight/></a>
       </nav>
@@ -63,7 +67,7 @@ export function Detail({slug,lang}:{slug:string;lang:Lang}) {
           <p>{copy.intro}</p>
           <div className={s.actions}>
             <a className={s.cta} href="#contact">{c("Request a quote","Angebot anfragen")} <ArrowUpRight/></a>
-            <a href="#example" className={s.lineLink}>{c("Try the example","Demo testen")} <ArrowDown/></a>
+            <a href="#pricing" className={s.lineLink}>{c("View pricing","Preise ansehen")} <ArrowDown/></a>
           </div>
         </div>
         <ObjectViewer key={slug} specialty={slug} lang={lang}/>
@@ -73,7 +77,7 @@ export function Detail({slug,lang}:{slug:string;lang:Lang}) {
         <div>
           <p className={s.eyebrow}>01 / {c("Scope","Leistungsumfang")}</p>
           <h2>{copy.scopeTitle}</h2>
-          <a className={s.lineLink} href="#process">{c("How it works","Zum Ablauf")} <ArrowDown/></a>
+          <a className={s.lineLink} href="#example">{c("Try the example","Demo testen")} <ArrowDown/></a>
         </div>
         <div className={d.deliverables}>{copy.scope.map(([name,body],i)=>
           <article key={name}>
@@ -98,6 +102,12 @@ export function Detail({slug,lang}:{slug:string;lang:Lang}) {
         </div>
       </section>
 
+      <div id="pricing">
+        {slug==="development"&&<BuildPrices lang={lang}/>}
+        <AuditOffers lang={lang} slug={slug}/>
+        <ServiceRates lang={lang} slug={slug}/>
+      </div>
+
       <section className={s.plans+" "+d.process} id="process">
         <p className={s.eyebrow}>03 / {c("Process","Ablauf")}</p>
         <h2>{c("How we work.","So gehen wir vor.")}</h2>
@@ -120,9 +130,10 @@ export function Detail({slug,lang}:{slug:string;lang:Lang}) {
       </section>
       <Directory lang={lang} current={slug}/>
       <section className={s.split+" "+d.contact} id="contact">
+        {topics.map(([key])=><span className={s.anchor} id={"contact-"+key} key={key} aria-hidden="true"/>)}
         <div>
           <p className={s.eyebrow}>05 / {c("Your project","Ihr Projekt")}</p>
-          <h2>{c("Request a quote.","Angebot anfragen.")}</h2>
+          <h2>{c("Questions or a quote?","Frage oder Angebot?")}</h2>
           <p className={s.body}>{copy.brief}</p>
           <a className={s.lineLink} href="mailto:hello@nexlytic.de">hello@nexlytic.de <ArrowUpRight/></a>
         </div>

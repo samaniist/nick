@@ -9,6 +9,9 @@ import ObjectViewer from "./object-viewer";
 import Directory from "./specialties/directory";
 import ProjectPicker from "./project-picker";
 import ReviewForm from "./review-form";
+import BuildPrices from "./build-prices";
+import AuditOffers from "./audit-offers";
+import ServiceRates from "./service-rates";
 import { services as topics } from "./inquiry-types";
 import s from "./store.module.css";
 
@@ -42,20 +45,6 @@ const tools=[
   ["/tools/verkaufspreisrechner","Set a selling price","Verkaufspreis berechnen","Work backwards from a target gross margin.","Vom Margenziel zum Verkaufspreis rechnen."],
   ["/tools/csv-duplikate-finden","Find duplicate SKUs","Doppelte SKUs finden","Identify repeated product codes in a CSV file.","Mehrfach vorkommende Artikelnummern in einer CSV finden."],
 ];
-const jobs=[
-  ["fix","Theme bug fix","Theme-Fehler","A reproducible issue, a preview and a list of changes.","Ein reproduzierbarer Fehler, eine Vorschau und eine Änderungsliste."],
-  ["speed","Speed review","Ladezeit prüfen","A before-and-after check of an agreed template.","Vorher-Nachher-Messung einer vereinbarten Vorlage."],
-  ["data","Catalogue cleanup","Produktdaten bereinigen","A cleaned file and a separate list of uncertain matches.","Bereinigte Datei mit separater Liste unklarer Zuordnungen."],
-  ["liquid","Liquid section","Liquid-Abschnitt","An editable section tested on mobile and desktop.","Ein editierbarer Abschnitt, mobil und am Desktop geprüft."],
-  ["tracking","Tracking setup","Tracking einrichten","An event map and a purchase test with an order ID.","Ereignisplan und Kaufprüfung anhand einer Bestellnummer."],
-  ["audit","Full SEO audit","SEO-Audit","A prioritised list of fixes with example URLs and checks.","Priorisierte Maßnahmen mit Beispiel-URLs und Prüfschritten."],
-];
-const plans=[
-  ["care","Care","Keep an existing store running.","Für den laufenden Betrieb.","Theme maintenance, bug fixes and release checks.","Theme-Pflege, Fehlerbehebung und Tests vor Veröffentlichung."],
-  ["monthly-growth","Growth","Improve the buying journey.","Für die Optimierung des Kaufprozesses.","Care plus search visibility, product page tests and reporting.","Care plus SEO, Tests auf Produktseiten und Auswertung."],
-  ["partnership","Partnership","Run store and campaigns together.","Für Shop und Kampagnen aus einer Hand.","Development, campaign management and monthly planning. Ad spend is separate.","Entwicklung, Kampagnenbetreuung und Monatsplanung. Werbebudget separat."],
-];
-
 export default function Shop({lang}:{lang:Lang}){
   const de=lang==="de";
   const l=(path:string)=>localize(path,lang);
@@ -65,8 +54,8 @@ export default function Shop({lang}:{lang:Lang}){
     <header className={s.header}>
       <Link href={l("/")} aria-label={c("Nexlytic home","Nexlytic Startseite")}><Image src="/nexlytic.svg" alt="Nexlytic" width={147} height={33} priority/></Link>
       <nav aria-label={c("Main navigation","Hauptnavigation")}>
-        <Link href={l("/services")}>{c("Services","Leistungen")}</Link>
-        <a href="#work">{c("Our work","Projekte")}</a>
+        <a href="#specialties">{c("Services","Leistungen")}</a>
+        <a href="#pricing">{c("Pricing","Preise")}</a>
         <a href="#contact">{c("Contact","Kontakt")} <ArrowUpRight/></a>
       </nav>
       <LanguageSwitch/>
@@ -79,7 +68,7 @@ export default function Shop({lang}:{lang:Lang}){
           <p>{c("We design Shopify stores, build custom themes and test the path from the first product view to a tracked order.","Wir gestalten Shopify-Shops, entwickeln eigene Themes und testen den Kaufweg von der Produktseite bis zum Bestelltracking.")}</p>
           <div className={s.actions}>
             <a href="#contact-review" className={s.cta}>{c("Get a free store review","Kostenloser Shop-Check")}<ArrowUpRight/></a>
-            <a href="#specialties" className={s.lineLink}>{c("Explore services","Leistungen")}<ArrowDown/></a>
+            <a href="#pricing" className={s.lineLink}>{c("View pricing","Preise ansehen")}<ArrowDown/></a>
           </div>
         </div>
         <ObjectViewer lang={lang}/>
@@ -96,6 +85,7 @@ export default function Shop({lang}:{lang:Lang}){
         <div><p className={s.eyebrow}>02 / {c("Shopify services","Shopify-Leistungen")}</p>
           <h2>{c("Inside the store.","Im Shop.")}</h2>
           <p className={s.body}>{c("A new storefront needs a working catalogue behind it. Choose a service to see what we check and what we build.","Hinter der Oberfläche muss der Produktkatalog funktionieren. Wählen Sie eine Leistung, um die einzelnen Schritte zu sehen.")}</p>
+          <a href="#work" className={s.lineLink}>{c("Our Shopify work","Shopify-Referenzen")} <ArrowDown/></a>
         </div>
         <div className={s.details}>{services.map(([slug,en,ger,body,bodyDE],i)=><details key={en} open={i===0}>
           <summary>{c(en,ger)}<i aria-hidden="true"/></summary>
@@ -135,30 +125,23 @@ export default function Shop({lang}:{lang:Lang}){
         </Link>)}</div>
       </section>
 
-      <section className={s.jobs} id="projects">
-        <p className={s.eyebrow}>05 / {c("One-off projects","Einzelprojekte")}</p>
-        <h2>{c("One task at a time.","Eine konkrete Aufgabe.")}</h2>
-        <p className={s.body}>{c("Pick the job you need. We confirm the deliverables, timing and price by email before any paid work starts.","Wählen Sie eine Aufgabe. Umfang, Termin und Preis stimmen wir vor dem kostenpflichtigen Auftrag per E-Mail ab.")}</p>
-        <div>{jobs.map(item=><a href={"#contact-"+item[0]} key={item[0]}>
-          <strong>{item[e]} <ArrowUpRight/></strong><span>{item[e+2]}</span>
-        </a>)}</div>
-      </section>
-
-      <section className={s.plans} id="support">
-        <p className={s.eyebrow}>06 / {c("Monthly support","Monatliche Betreuung")}</p>
-        <h2>{c("After launch.","Nach dem Start.")}</h2>
-        <div>{plans.map(([slug,name,intro,introDE,copy,copyDE])=><article key={slug}>
-          <h3>{name}</h3><strong>{c(intro,introDE)}</strong>
-          <p className={s.body}>{c(copy,copyDE)}</p>
-          <a href={"#contact-"+slug} className={s.lineLink}>{de?name+" anfragen":"Discuss "+name} <ArrowUpRight/></a>
-        </article>)}</div>
-      </section>
+      <div id="pricing">
+        <nav className={s.priceNav} aria-label={c("Shopify pricing","Shopify-Preise")}>
+          <a href="#build-pricing">{c("New stores","Neue Shops")} <ArrowDown/></a>
+          <a href="#audits">Audits <ArrowDown/></a>
+          <a href="#projects">{c("One-off projects","Einzelprojekte")} <ArrowDown/></a>
+          <a href="#support">{c("Monthly support","Betreuung")} <ArrowDown/></a>
+        </nav>
+        <BuildPrices lang={lang}/>
+        <AuditOffers lang={lang}/>
+        <ServiceRates lang={lang}/>
+      </div>
 
       <section className={s.split+" "+s.contact} id="contact">
         {topics.map(([key])=><span className={s.anchor} id={"contact-"+key} key={key} aria-hidden="true"/>)}
         <div><p className={s.eyebrow}>07 / {c("Contact","Kontakt")}</p>
-          <h2>{c("A second look at your store.","Ein frischer Blick auf Ihren Shop.")}</h2>
-          <p className={s.body}>{c("For a free review, share a public store URL and one concern. We’ll email three observations about the mobile buying experience. No admin access needed.","Für den kostenlosen Check reichen die öffentliche Shop-URL und eine Frage. Sie erhalten per E-Mail drei Hinweise zum mobilen Einkauf. Wir brauchen keinen Adminzugang.")}</p>
+          <h2>{c("Tell us about your store.","Was planen Sie für Ihren Shop?")}</h2>
+          <p className={s.body}>{c("Ask about an audit or request a project quote. For a free review, send a public store URL and one concern. We’ll email three observations about the mobile buying experience.","Fragen Sie uns zu einem Audit oder fordern Sie ein Projektangebot an. Für den kostenlosen Check reichen die öffentliche Shop-URL und eine Frage. Sie erhalten per E-Mail drei Hinweise zum mobilen Einkauf.")}</p>
           <a href="mailto:hello@nexlytic.de" className={s.lineLink}>hello@nexlytic.de <ArrowUpRight/></a>
         </div>
         <ReviewForm lang={lang}/>
@@ -166,6 +149,7 @@ export default function Shop({lang}:{lang:Lang}){
     </main>
     <footer className={s.footer}>
       <Link href={l("/")}>© Nexlytic</Link>
+      <Link href={l("/services")}>{c("Services","Leistungen")}</Link>
       <Link href={l("/services/e-commerce")}>E-Commerce</Link>
       <Link href={l("/services/amazon")}>Amazon</Link>
       <Link href={l("/impressum")}>{c("Legal notice","Impressum")}</Link>
