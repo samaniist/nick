@@ -2,8 +2,8 @@ import { pageMetadata } from "@/lib/site";
 import Services from "./services";
 
 export const metadata = pageMetadata(
-  "/services", "Web Design, Development & Marketing Services",
-  "Explore web design, development, AI automation, SEO, paid media and e-commerce services from Munich. Choose a project or a white-label partnership.",
+  "/services", "Digital Agency Services in Munich",
+  "Compare Nexlytic’s services for web design, development, SEO, paid ads, online shops, Amazon and automation. Explore project scopes and white-label options.",
 );
 
 export default function ServicesPage() {

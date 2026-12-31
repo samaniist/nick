@@ -74,7 +74,7 @@
 }
 @media (prefers-reduced-motion:reduce){.gs *{animation:none!important;transition:none!important}}
 @media print {
- body:has(.gs-paper) :is(#top > :not(.gs),.gs-stage,.gs-actions,nav,nextjs-portal){display:none!important}
+ body:has(.gs-paper) :is(#top > :not(main),#top > main > :not(.gs),.gs-stage,.gs-actions,nav,nextjs-portal){display:none!important}
  .gs,.gs-paper,.gs-paper header {background:white!important;color:black!important;overflow:visible;margin:0;width:100%;border:0;animation:none}
  .gs-paper * {color:black!important}
  .gs-paper header,.gs-road {padding:12pt}

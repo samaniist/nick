@@ -11,7 +11,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/", "/contact", "/case-studies", "/services",
     ...guides.map(({ slug }) => guidePath(slug)),
     ...categories.map(({ slug }) => `/services/${slug}`),
-    "/services/web-design", "/services/performance-marketing", ...keys.map(key => tools[key].path), "/impressum", "/datenschutz",
+    "/services/web-design", "/services/seo", "/services/amazon", "/services/performance-marketing",
+    ...keys.map(key => tools[key].path), "/impressum", "/datenschutz",
   ].flatMap(path => [localize(path, "en"), localize(path, "de")])
     .map(path => ({ url: siteUrl(path), alternates: { languages: languageUrls(path) } }));
 }

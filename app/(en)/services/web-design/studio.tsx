@@ -28,8 +28,8 @@ function Packages({onBrief,lang}: {onBrief:(brief:string)=>void;lang:Lang}) {
     setConfigs(old => old.map((row, i) => i === tier
       ? row.map((v, j) => j === field ? value : v) : row));
   }
-  return <section className={s.packages} id="investment" aria-labelledby="investment-title">
-    <p className={s.label}>{de ? "06 / Pakete" : "06 / Investment"}</p>
+  return <section className={s.packages} aria-labelledby="investment-title">
+    <p className={s.label}>{de ? "06 / Pakete" : "06 / Website packages"}</p>
     <h2 id="investment-title">{de ? "Der passende" : "The right scale"}<br/><em>{de ? "Umfang für Sie." : "for your ambition."}</em></h2>
     <div className={s.index}>
       {packages.map(({ name, use }, i) => <button key={name} type="button" aria-pressed={i===tier}
@@ -60,9 +60,11 @@ export default function Studio({lang}: {lang: Lang}){
   const [brief,setBrief]=useState("");
   const root=useRef<HTMLDivElement>(null);
   const film=useRef<HTMLVideoElement>(null);
+  const stageRef=useRef<HTMLDivElement>(null);
+  const skipTarget=useRef<HTMLSpanElement>(null);
   useEffect(()=>{
     const scene=root.current!;
-    const stage=scene.firstElementChild as HTMLElement;
+    const stage=stageRef.current!;
     const video=film.current!;
     const reduced=matchMedia("(prefers-reduced-motion: reduce)");
     const portrait=matchMedia("(max-aspect-ratio: 1/1)");
@@ -106,11 +108,18 @@ export default function Studio({lang}: {lang: Lang}){
       if(!frame)frame=requestAnimationFrame(draw);
     }
     reset();
+    // A direct URL can be opened before the cinematic intro has its full height.
+    // Re-align once the preceding scenes have hydrated, also after a locale switch.
+    const restore = requestAnimationFrame(() => {
+      if (location.hash === "#investment") skipTarget.current?.scrollIntoView({block:"start",behavior:"instant"});
+      if (location.hash === "#contact") document.getElementById("contact")?.scrollIntoView({block:"start",behavior:"instant"});
+    });
     window.addEventListener("scroll",measure,{passive:true});
     window.addEventListener("resize",measure);
     document.addEventListener("visibilitychange",measure);
     for(const q of [portrait,reduced])q.addEventListener("change",reset);
     return ()=>{
+      cancelAnimationFrame(restore);
       cancelAnimationFrame(frame);
       window.removeEventListener("scroll",measure);
       window.removeEventListener("resize",measure);
@@ -121,7 +130,9 @@ export default function Studio({lang}: {lang: Lang}){
   },[]);
 
   return <><div ref={root} className={s.root}>
-    <div className={s.stage}>
+    {/* A sticky child would jump to the beginning of its fade, while still inert. */}
+    <span ref={skipTarget} className={s.skipTarget} id="investment" />
+    <div className={s.stage} ref={stageRef}>
       <div className={s.media}>
         <video ref={film} muted playsInline disablePictureInPicture aria-hidden="true" tabIndex={-1}/>
       </div>

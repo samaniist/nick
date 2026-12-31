@@ -9,13 +9,21 @@ type Translation = Omit<Category,"slug" | "example" | "items"> & {
 export const germanCopy: Record<string,Translation> = {
   "creative-design": {
     short: "Design", title: "Kreation & Design",
-    searchTitle: "Branding und Webdesign in München",
-    heading: "Branding & Webdesign",
-    sectionTitle: "Marke, UX und Motion Design",
-    description: "Nexlytic entwickelt in München Markenauftritte und responsive Websites. Vom ersten Entwurf bis zur Animation stimmen wir Gestaltung und Bedienung aufeinander ab.",
-    overview: "Was sollen Ihre Besucher auf der Website erreichen? Bei einem Dienstleister könnte das zum Beispiel die Terminbuchung sein. Wir testen den Weg dorthin zuerst am Prototyp. Anschließend setzen wir Animationen gezielt dort ein, wo sie die Orientierung erleichtern.",
+    searchTitle: "Branding und Corporate Design in München",
+    heading: "Branding & Corporate Design",
+    sectionTitle: "Vom Logo zum Designsystem",
+    description: "Planen Sie mit unserem Münchner Studio Ihren Markenauftritt. Erfahren Sie, wann ein neues Logo sinnvoll ist und welche Gestaltungsdateien Sie brauchen.",
+    overview: "Ein Logo muss am Ladeneingang ebenso funktionieren wie oben auf der mobilen Website und im kleinen Profilbild. Wir prüfen die Wirkung in diesen Formaten, bevor wir Schriften, Farben und Bildsprache festlegen.",
     imageAlt: "Persönliche Website von Samaniist mit markanter Typografie",
-    intro: "Wir gestalten Websites, auf denen Ihre Marke erkennbar bleibt. Bildsprache, Layout und Animation stimmen wir auf die jeweilige Bildschirmgröße ab.",
+    intro: "Wir entwickeln einen Markenauftritt, den Ihre Kunden auf der Website, in Kampagnen und auf Drucksachen wiedererkennen.",
+    buyingGuide: {
+      question: "Wie viel Veränderung braucht Ihre Marke?",
+      steps: [
+        ["Vertrautes bewahren", "Zeigen Sie uns Ihre Logodateien, eine aktuelle Kampagne und eine Seite, die aus der Reihe fällt. Wir vergleichen Schriften, Farben und Abstände und machen Brüche im Auftritt sichtbar."],
+        ["Entwürfe vergleichen", "Oft reichen eine neue Schrifthierarchie und ein einheitlicher Bildstil. Wenn Sie eine neue Zielgruppe ansprechen, können Sie verschiedene Gestaltungsrichtungen auf derselben Produktseite vergleichen."],
+        ["Übergabe festlegen", "Für eine Überarbeitung können Vektordateien des Logos, Farbwerte, Angaben zu Schriftlizenzen und ein Musterlayout ausreichen. Für mehrere Redaktionsteams bieten sich zusätzlich wiederverwendbare Elemente und Gestaltungsregeln an."],
+      ],
+    },
     example: ["Samaniist", "Persönliche Marke und interaktive Erzählung"],
     items: [
       ["Markenstrategie & Identität", "Wen wollen Sie erreichen und was macht Ihr Angebot aus? Gemeinsam bestimmen wir Positionierung und Tonalität. Sie erhalten Logo-Varianten, Farben, Schriften und Gestaltungsregeln für Web und Print."],
@@ -35,6 +43,14 @@ export const germanCopy: Record<string,Translation> = {
     overview: "WordPress eignet sich für Teams, die ihre Inhalte in einem vertrauten Redaktionssystem pflegen möchten. Für eine individuelle Oberfläche setzen wir Next.js ein und binden Ihr CMS, Buchungssystem oder CRM an.",
     imageAlt: "Entwurf einer Landingpage für den Renovierungsbetrieb MAG Rénovation in Bordeaux",
     intro: "Wir entwickeln schnelle, zugängliche Websites. Dazu gehören interaktive Landingpages, individuelle Next.js-Projekte und der Relaunch bestehender WordPress-Seiten.",
+    buyingGuide: {
+      question: "Was muss beim Relaunch erhalten bleiben?",
+      steps: [
+        ["Wichtige Adressen erfassen", "Schicken Sie uns die bisherige Website und eine Übersicht Ihrer Schnittstellen und Redaktionsabläufe. Wir ordnen Seiten, Downloads und Links aus laufenden Kampagnen den neuen Zieladressen zu."],
+        ["Die Redaktion einbeziehen", "Lassen Sie einen Redakteur in der Vorschau eine Leistung ändern, ein Foto ersetzen und die Seite veröffentlichen. So lässt sich beurteilen, ob eine WordPress-Vorlage oder eine individuelle Next.js-Lösung besser zum Alltag passt."],
+        ["Die Übergabe testen", "Wir verfolgen eine Testanfrage vom Smartphone bis zum richtigen Postfach oder CRM-Eintrag. Gemeinsam prüfen wir die Weiterleitungen und offenen Punkte und entscheiden, wann die neue Website online gehen kann."],
+      ],
+    },
     example: ["MAG Rénovation", "Webentwicklung und Scrollanimation für ein Renovierungskonzept"],
     items: [
       ["Kreative Webentwicklung", "Wir lassen Videos, Schrift und 3D-Elemente auf die Eingaben Ihrer Besucher reagieren. Wir testen die Touchbedienung und entwickeln schlankere Varianten für kleinere Geräte."],
@@ -54,6 +70,14 @@ export const germanCopy: Record<string,Translation> = {
     overview: "Bei einer Terminbuchung kann das System nach einem bestehenden Kontakt suchen und eine Aufgabe zum Nachfassen anlegen. Ein KI-Agent erstellt aus freigegebenen Unterlagen einen Antwortentwurf. Unsichere Fälle gibt er an Ihr Team weiter.",
     imageAlt: "",
     intro: "Wir verbinden Anfragen mit Ihrem CRM und planen die nächsten Schritte. Gemeinsam klären wir, welche Aufgaben sich wiederholen und wo eine persönliche Entscheidung nötig ist.",
+    buyingGuide: {
+      question: "Welche Aufgaben eignen sich für einen KI-Agenten?",
+      steps: [
+        ["Eine Entscheidung auswählen", "Zeigen Sie uns anonymisierte Anfragen und die bisherigen Antworten Ihres Teams. Für die Weiterleitung nach einer ausgewählten Leistung genügt eine feste Regel. Bei Freitext kann KI das Anliegen einordnen oder eine Antwort entwerfen."],
+        ["Ausnahmen klären", "Wer übernimmt, wenn Kontaktdaten fehlen, eine Anfrage unklar ist oder der Kalender ausfällt? Wir können dafür eine Prüfliste einrichten, die den ursprünglichen Vorgang und den nächsten Schritt zeigt."],
+        ["Den Ablauf erproben", "Spielen Sie bekannte Fälle durch. Welche Datensätze ändern sich? Wo greifen Mitarbeiter ein? Entsteht ein doppelter Eintrag, wenn ein Schritt wiederholt wird? Danach entscheiden Sie, welche Abläufe Sie freigeben."],
+      ],
+    },
     example: ["Von der Anfrage zum Termin", "Ein Formular gleicht den Kontakt mit dem CRM ab, legt eine Aufgabe an und bietet einen Buchungslink an. Unklare Anfragen gehen zur Prüfung an Ihr Team."],
     items: [
       ["KI-Agenten & Chatbots", "Wir können einen Assistenten auf Basis Ihrer freigegebenen Dokumente planen, mit echten Kundenfragen testen und festlegen, wann er an Ihr Team übergibt."],
@@ -65,13 +89,21 @@ export const germanCopy: Record<string,Translation> = {
   },
   "marketing-growth": {
     short: "Marketing", title: "Marketing & Wachstum",
-    searchTitle: "SEO und Online-Marketing in München",
-    heading: "SEO & Marketing",
-    sectionTitle: "Lokale Suche und Anfragen",
-    description: "Unsere Münchner Agentur prüft das technische SEO Ihrer Website, verbessert die lokale Auffindbarkeit und misst, welche Suchanfragen zu Kontakten und Verkäufen führen.",
-    overview: "Wir prüfen, welche Seiten in den Suchergebnissen erscheinen und an welcher Stelle Besucher abspringen. Bei einer Praxis verfolgen wir zum Beispiel den Weg von der Suche nach einer Behandlung über die Leistungsseite bis zur Terminanfrage.",
+    searchTitle: "Online-Marketing-Agentur in München",
+    heading: "Online-Marketing",
+    sectionTitle: "Vom ersten Besuch zum Abschluss",
+    description: "Nexlytic plant Ihr Online-Marketing in München. Wir vergleichen Kanäle, prüfen das Tracking und optimieren den Weg zur qualifizierten Anfrage oder Bestellung.",
+    overview: "Eine Zahnarztpraxis kann viele Formularanfragen erhalten und trotzdem freie Termine haben. Wir prüfen den Weg vom ersten Besuch bis zur Buchung. So sehen Sie, ob sich die nächste Investition eher für die Suche, Anzeigen, die Website oder die Rückmeldung an Patienten lohnt.",
     imageAlt: "Startseite der Zahnarztpraxis Mondzorgpraktijk Veenendaal",
-    intro: "Wir kombinieren lokale Suchmaschinenoptimierung, bezahlte Anzeigen und Tests auf Landingpages. So sehen Sie, welche Kanäle passende Anfragen und Verkäufe bringen.",
+    intro: "Wir vergleichen SEO, Anzeigen und Verbesserungen an der Website anhand der Anfragen und Bestellungen, die für Sie zählen.",
+    buyingGuide: {
+      question: "Wo lohnt sich der nächste Euro im Marketing?",
+      steps: [
+        ["Gemeinsames Ziel festlegen", "Was zählt als passende Anfrage, gebuchter Termin oder abgeschlossene Bestellung? Wir gleichen eine Stichprobe der gemessenen Conversions mit den tatsächlich eingegangenen Anfragen oder Verkäufen ab."],
+        ["Abbrüche untersuchen", "Bei wenigen passenden Besuchern lohnt sich ein Blick auf Suchbegriffe und Kampagnen. Steigen viele erst im Buchungsformular aus, prüfen wir zuerst die Eingabefelder auf dem Smartphone, verfügbare Termine und Fehlermeldungen."],
+        ["Einen Test planen", "Wir halten fest, wer was ändert und woran Sie die Wirkung erkennen. Bei einem Formulartest vergleichen wir Buchungen und Qualität der Anfragen pro Kanal in vergleichbaren Zeiträumen, bevor Sie das Budget neu verteilen."],
+      ],
+    },
     example: ["Mondzorgpraktijk Veenendaal", "Lokale Sichtbarkeit und Online-Terminweg für eine Zahnarztpraxis"],
     items: [
       ["SEO & lokale Suche", "Wir prüfen Indexierung und Ladezeiten, recherchieren lokale Suchbegriffe und gleichen die Angaben Ihrer Leistungsseiten mit Ihrem Google-Unternehmensprofil ab."],
@@ -84,13 +116,21 @@ export const germanCopy: Record<string,Translation> = {
   },
   "e-commerce": {
     short: "E-Commerce", title: "E-Commerce",
-    searchTitle: "Shopify, WooCommerce und Amazon in München",
-    heading: "E-Commerce",
-    sectionTitle: "Onlineshops und Marktplätze",
-    description: "Nexlytic aus München entwickelt Shops mit Shopify, WooCommerce oder Shopware und betreut Amazon-Listings, Werbung und die Optimierung des mobilen Checkouts.",
-    overview: "Im eigenen Shop prüfen wir Produktseiten, Zahlungsarten und den Kaufabschluss auf dem Smartphone. Auf Amazon analysieren wir für jedes Produkt die Suchbegriffe, die Inhalte des Listings und die Werbeausgaben.",
+    searchTitle: "E-Commerce-Agentur für Onlineshops in München",
+    heading: "Onlineshops",
+    sectionTitle: "Shopify, WooCommerce oder Shopware?",
+    description: "Unser Münchner Team entwickelt und migriert Onlineshops. Vergleichen Sie Shopify, WooCommerce und Shopware für Ihr Sortiment, Ihre Warenwirtschaft und den Checkout.",
+    overview: "Wir beginnen mit dem Artikel, der die meisten Fragen aufwirft. Ein Produkt mit Varianten, mehreren Lagerorten und eigenen Versandregeln verrät mehr über das passende Shopsystem als die reine Artikelzahl.",
     imageAlt: "Onlineshop und Produktpräsentation der Hautpflegemarke Onelogy",
-    intro: "Wir gestalten Onlineshops und betreuen Angebote auf Marktplätzen. Dabei betrachten wir den gesamten Einkauf vom ersten Produktbild bis zum mobilen Checkout.",
+    intro: "Wir bauen Ihren Onlineshop, binden die Warenwirtschaft an und betreuen Ihre Angebote auf Amazon.",
+    buyingGuide: {
+      question: "Was bestimmt den Aufwand für einen Shopwechsel?",
+      steps: [
+        ["Artikeldaten prüfen", "Nehmen Sie einen Artikel mit Varianten, ein Auslaufmodell und eine Preisänderung in die Beispieldatei auf. Wir ordnen Artikelnummern, Bilder und Bestandsfelder zu und klären, welches System die Werte aktualisiert."],
+        ["Shopsystem auswählen", "Für einen Standardkatalog prüfen wir ein Shopify-Theme, für bestehende WordPress-Redaktionen WooCommerce und für getrennte Verkaufskanäle Shopware. Entscheidend sind Ihre Schnittstellen und die tägliche Arbeit am Sortiment."],
+        ["Bestellung durchspielen", "Mit einer Testbestellung prüfen wir Rabatt, Versand, Zahlungsstatus und die Bestandsänderung in der Warenwirtschaft. Ein anschließendes Storno zeigt, ob Lagerbestand und Auftragsdaten wieder zusammenpassen."],
+      ],
+    },
     example: ["Onelogy", "Produktpräsentation und Webdesign für eine Hautpflegemarke"],
     items: [
       ["Shopify", "Wir gestalten Ihren Shop, richten Zahlungsarten und Versand ein und testen den mobilen Checkout. Bei bestehenden Shops schauen wir zuerst, an welchen Stellen Käufer abspringen."],
@@ -109,6 +149,14 @@ export const germanCopy: Record<string,Translation> = {
     overview: "Schicken Sie uns Ihr Briefing oder einen freigegebenen Entwurf. Wir vereinbaren Lieferumfang und Abnahmetermine, stellen Ihrem Team eine Vorschau bereit und übergeben die Quelldateien für Ihre Präsentation.",
     imageAlt: "",
     intro: "Sie führen das Kundengespräch. Unser Münchner Team übernimmt im Hintergrund Gestaltung, Entwicklung und Kampagnen unter Ihrem Namen.",
+    buyingGuide: {
+      question: "Wie läuft die Übergabe im White Label ab?",
+      steps: [
+        ["Verantwortung abgrenzen", "Schicken Sie uns ein anonymisiertes Briefing, die gewünschten Ergebnisse und Ihre Prüftermine. Wir vereinbaren, wer mit dem Kunden spricht, wer die Arbeit abnimmt und ob wir Design, Entwicklung oder beides übernehmen."],
+        ["Im eigenen Namen prüfen", "Ihre Projektleitung sammelt Rückmeldungen zur Vorschau vor dem Kundentermin. In einer gemeinsamen Änderungsliste halten wir fest, welche Korrekturen zum Auftrag gehören und welche Wünsche eine neue Kalkulation erfordern."],
+        ["Übergabe vorbereiten", "Klären Sie bei einer Website vorab Quelldateien, Zuständigkeit für das Hosting, Fremdlizenzen und die Dauer der Betreuung. Wir können die Änderungen für die Kundenpräsentation und spätere Pflege dokumentieren."],
+      ],
+    },
     example: ["Ein Projekt unter Ihrer Marke", "Sie liefern das freigegebene Briefing. Wir entwerfen die Landingpage, setzen sie in einer Testumgebung um und übergeben Ihnen die geprüfte Seite für Ihre Kundenpräsentation."],
     items: [
       ["Designpartner", "Senden Sie uns das Briefing und Ihre Markendateien. Wir liefern Konzepte, responsive Entwürfe und geordnete Quelldateien für die Präsentation durch Ihr Team."],

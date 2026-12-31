@@ -72,7 +72,7 @@
   .nav {font-size:clamp(9px,2.4vw,14px);letter-spacing:0;bottom:max(5svh,42px)}
 }
 @media(max-height:650px){.label{top:3svh}.caption small{display:none}.switches{margin-top:0}.nav{bottom:2svh}.words p{font-size:14px}}
-@media(prefers-reduced-motion:reduce) {
+@media(prefers-reduced-motion:reduce),(scripting:none) {
   .root,.stage {height:auto;margin:0;position:relative;opacity:1;background:#eef2f6;pointer-events:auto;--word:0}
   .stage {display:block;padding-block:8svh}
   .stage .label,.title,.words>div {display:block;position:static;opacity:1;transform:none;margin:0 0 6svh}
@@ -89,7 +89,7 @@
   .nav {bottom:max(5svh,50px)}
 }
 @media(max-aspect-ratio:1/1) and (max-height:680px){.nav {padding-left:36px;bottom:2svh;font-size:8px}}
-@media(prefers-reduced-motion:reduce){.root .stage{background:#eef2f6}}
+@media(prefers-reduced-motion:reduce),(scripting:none){.root .stage{background:#eef2f6}}
 @media(prefers-reduced-motion:no-preference){
   .root:not([data-loaded]) .interactive {display:none}
 }

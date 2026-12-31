@@ -109,6 +109,11 @@ export function GuideArticle({ slug, lang }: { slug: string; lang: Lang }) {
                 {en ? tools[match].name : tools[match].name + " öffnen"} <ArrowUpRight/>
               </Link>}
             </section>
+            {guide.slug === "verkaufspreise-automatisch-berechnen" && <div className={s.sources}>
+              <h2 className={s.eyebrow}>{en ? "Selling on Amazon" : "Verkauf auf Amazon"}</h2>
+              <p>{en ? "How much of your margin is left for advertising after product costs, returns and marketplace fees?" : "Wie viel Spielraum bleibt nach Wareneinsatz, Retouren und Verkaufsgebühren für Werbung?"}</p>
+              <Link href={localize("/services/amazon#example",lang)}>{en ? "Calculate your break-even ACoS" : "Break-even-ACoS für Amazon berechnen"} <ArrowUpRight/></Link>
+            </div>}
             {guide.sources && <div className={s.sources}>
               <h2 className={s.eyebrow}>{en ? "Official documentation" : "Offizielle Dokumentation"}</h2>
               {guide.sources.map(source => <a key={source.url} href={source.url} target="_blank" rel="noopener noreferrer">{source.label} <ArrowUpRight/></a>)}

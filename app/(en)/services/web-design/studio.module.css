@@ -3,6 +3,8 @@
   margin-top:-100svh;position:relative;pointer-events:none;color:#101319;
   font-family:var(--font-geist-sans),sans-serif
 }
+/* 30% of the 2.7-viewport timeline, where the package picker is fully visible. */
+.skipTarget {position:absolute;top:81svh;left:var(--pad);width:1px;height:1px}
 .stage {
   height:100svh;position:sticky;top:0;overflow:clip;display:flex;align-items:center;
   padding-inline:var(--pad);background:var(--paper);opacity:var(--enter,0)
@@ -47,6 +49,10 @@
 .archive p:last-child {font-size:min(4.65vw,8svh)}
 .faq {position:relative;margin:180svh var(--pad) 0 auto;width:46vw;min-height:100svh;padding-bottom:14svh}
 .faq h2 {font-size:clamp(25px,2.4vw,48px);letter-spacing:-.055em;margin-bottom:3svh}
+.example {border-bottom:1px solid var(--rule);padding-bottom:5svh;margin-bottom:6svh}
+.example p:not(.label) {color:#3b4b5c;line-height:1.55;font-size:clamp(16px,1.25vw,22px);max-width:52ch}
+.example a {display:inline-flex;min-height:44px;align-items:center;gap:12px;margin-top:1.5svh;color:var(--blue)}
+.answer a,.example a:hover {color:var(--blue);text-decoration:underline;text-underline-offset:.2em}
 .search {gap:14px;padding:0 20px;background:#ffffffa8;border:1px solid #c8d3de;border-radius:40px}
 .search:focus-within {outline:2px solid var(--blue)}
 .search input {flex:1;min-width:0;height:54px;font-size:16px;outline:none}
@@ -103,7 +109,8 @@
   .packages h2 {font-size:6svh}.fields button {height:28px}.motion button {padding-block:5px}
   .index button {padding:1svh 0}.quote a {padding:8px 12px}
 }
-@media(prefers-reduced-motion:reduce){
+@media(prefers-reduced-motion:reduce),(scripting:none){
+  .skipTarget {top:0}
   .root {margin:0;background:var(--paper);--heading:1;--copy:1;--enter:1}
   .root *,.root *:before,.root *:after {transition:none!important}
   .stage {position:relative;height:auto;display:block;padding-block:9svh 0}

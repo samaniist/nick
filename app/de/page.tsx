@@ -7,15 +7,17 @@ import LiveBuild from "@/components/home/live-build";
 
 export const metadata = pageMetadata(
   "/de", "Nexlytic – Webdesign & Digitalagentur in München",
-  "Webdesign, Onlineshops, SEO und Automatisierung aus München. Entdecken Sie unsere Projekte und planen Sie Ihre Website oder Kampagne mit Nexlytic.", "de_DE",
+  "Nexlytic ist Ihre Digitalagentur in München für Webdesign, SEO, Google Ads, Onlineshops und Amazon. Sehen Sie unsere Referenzen und besprechen Sie Ihr Projekt.", "de_DE",
 );
 
 export default function Home() {
   return <div id="top" tabIndex={-1} className="bg-black outline-none">
     <ScrollCue lang="de" />
-    <Hero lang="de" showClients={false}/>
-    <LiveBuild lang="de" />
-    <GrowthSimulator lang="de" />
+    <main>
+      <Hero lang="de" showClients={false}/>
+      <LiveBuild lang="de" />
+      <GrowthSimulator lang="de" />
+    </main>
     <StoryFooter lang="de" />
   </div>;
 }

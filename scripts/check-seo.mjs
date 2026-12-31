@@ -55,7 +55,17 @@ for (const url of urls) {
     .flatMap(m => { const data = JSON.parse(m[1]); return data["@graph"] ?? [data]; });
   const has = type => graph.some(node => node["@type"] === type);
   assert.ok(has("Organization") && has("WebSite"), pathname);
-  if (/^\/(?:de\/)?services\//.test(pathname)) assert.ok(has("Service") && has("BreadcrumbList"), pathname);
+  if (/^\/(?:de\/)?services\//.test(pathname)) {
+    const page = graph.find(node => node["@type"] === "WebPage");
+    const service = graph.find(node => node["@type"] === "Service");
+    const trail = graph.find(node => node["@type"] === "BreadcrumbList");
+    assert.ok(page && service && trail, pathname);
+    assert.equal(page.url, url);
+    assert.equal(page.inLanguage, lang);
+    assert.equal(page.mainEntity["@id"], service["@id"]);
+    assert.equal(page.breadcrumb["@id"], trail["@id"]);
+    assert.equal(trail.itemListElement.at(-1).item, url);
+  }
   if (/^\/(?:en\/)?tools\/[^/]+$/.test(pathname)) {
     assert.ok(has("WebApplication") && has("BreadcrumbList"), pathname);
     assert.equal(graph.find(node => node["@type"] === "WebApplication").inLanguage?.slice(0,2), lang, pathname);
@@ -123,6 +133,9 @@ for (const file of readdirSync(root, { recursive: true })) {
 }
 console.log("SEO checks passed for " + urls.length + " public URLs and excluded pages.");
 
+// Inspect anchors in the rendered document, without using the sitemap or
+// language switch to bridge gaps in the public navigation of either site.
+const edges = new Map([...pages.keys()].map(path => [path, new Set()]));
 // Check the HTML that a crawler receives, including fragment destinations.
 for (const [path, html] of pages) {
   for (const [, href] of html.matchAll(/<a\b[^>]*?\shref="([^"]+)"/g)) {
@@ -130,6 +143,7 @@ for (const [path, html] of pages) {
     if (target.origin !== origin || target.pathname === "/mag" || target.pathname.includes(".")) continue;
     const destination = pages.get(target.pathname);
     assert.ok(destination, path + " links to missing page " + href);
+    if (path !== target.pathname && language(path) === language(target.pathname)) edges.get(path).add(target.pathname);
     if (language(path) !== language(target.pathname)) {
       assert.equal(target.href, alternatives.get(origin + path)[language(target.pathname)], "Wrong language: " + path + " → " + href);
     }
@@ -139,4 +153,23 @@ for (const [path, html] of pages) {
     }
   }
 }
-console.log("On-page checks passed for headings, descriptions and internal page links.");
+for (const home of ["/", "/de"]) {
+  const local = suffix => (home === "/" ? "" : home) + suffix;
+  const visited = new Set([home]);
+  for (const path of visited) for (const to of edges.get(path)) visited.add(to);
+  for (const path of pages.keys()) if (language(path) === language(home)) {
+    assert.ok(visited.has(path), "No internal path from " + home + " to " + path);
+  }
+  for (const [service, parent] of [["seo","marketing-growth"],["amazon","e-commerce"]]) {
+    const path = local("/services/" + service);
+    for (const from of [home, local("/services"), local("/services/" + parent), local("/case-studies")]) {
+      assert.ok(edges.get(from).has(path), from + " must link directly to " + path);
+    }
+    const topic = service === "seo" ? "SEO" : "Amazon";
+    assert.match(pages.get(path), new RegExp('<option[^>]*value="' + topic + '"[^>]*selected=""'), path);
+  }
+  for (const slug of ["web-design", "performance-marketing", "e-commerce", "marketing-growth"]) {
+    assert.ok(edges.get(home).has(local("/services/" + slug)), "Missing home link: " + slug);
+  }
+}
+console.log("Both languages pass the navigation, service graph, topic and internal link checks.");

@@ -111,3 +111,11 @@
   :global(html[lang=de]) .title {font-size:min(12.6vw,8.5svh)}
   :global(html[lang=de]) .actions {gap:2vw;flex-wrap:wrap}
 }
+
+.description a {
+  text-decoration:underline;
+  text-decoration-color:#c3e3ed75;
+  text-decoration-thickness:1px;
+  text-underline-offset:.2em;
+}
+.description a:is(:hover,:focus-visible) {color:var(--accent);text-decoration-color:currentColor}

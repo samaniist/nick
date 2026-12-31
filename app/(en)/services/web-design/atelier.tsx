@@ -13,7 +13,7 @@ import Gallery, { projectCount } from "./gallery";
 import s from "./atelier.module.css";
 
 const shotsEn = [
-  { label: "Material", lines: ["The web", "deserves", "better than"], accent: "ordinary." },
+  { label: "Material", lines: ["Web design", "in Munich."], accent: "Made to fit." },
   { label: "Composition", lines: ["A frame", "for your"], accent: "story." },
   { label: "Layers", lines: ["Every layer", "has a"], accent: "purpose." },
 ];
@@ -37,7 +37,7 @@ const cuts = [.31, .69, 1.04, 1.55, 1.84, 2.12, 2.4, 2.68, 3.04, 3.32, 3.64, 3.9
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
 
 const shotsDe = [
-  { label: "Material", lines: ["Das Web", "verdient", "mehr als"], accent: "Standard." },
+  { label: "Material", lines: ["Webdesign", "in München."], accent: "Nach Maß." },
   { label: "Komposition", lines: ["Ein Rahmen", "für Ihre"], accent: "Geschichte." },
   { label: "Ebenen", lines: ["Jede Ebene", "hat ihren"], accent: "Sinn." },
 ];
@@ -129,7 +129,7 @@ export default function Atelier({lang}: {lang: Lang}) {
       blueprint.style.opacity = String(clamp((progress - 3) / .055));
       glass.style.opacity = String(clamp((progress - .99) / .06));
       if (!failed && !reduced.matches) {
-        if (target > 0 && video.preload !== "auto") video.preload = "auto";
+        if (target > 0 && target < 1.1 && video.preload !== "auto") video.preload = "auto";
         if (!glassRequested && target >= .14 && target < 3.5) {
           glassRequested = true;
           void extra.load("/media/atelier/glass-" + (portrait.matches ? "portrait" : "wide") + ".mp4");
@@ -265,16 +265,18 @@ export default function Atelier({lang}: {lang: Lang}) {
         </nav>
       </header>
       <div className={s.copy}>
-        <p className={s.kicker}><i/>{chapter >= 9 ? (de ? "03 / Ablauf" : "03 / Our process") + (chapter > 9 ? "   ·   0" + (chapter - 9) : "") : chapter < 3 ? (de ? "Webdesign  /  München" : "Web design  /  Munich") : chapter === 3 ? (de ? "Wie eine Website entsteht" : "The anatomy of a website") : (de ? "Ebene 0" : "Layer 0") + (chapter - 3) + "  /  05"}</p>
+        <p className={s.kicker}><i/>{chapter >= 9 ? (de ? "03 / Ablauf" : "03 / Our process") + (chapter > 9 ? "   ·   0" + (chapter - 9) : "") : chapter < 3 ? (de ? "Nexlytic  /  Digitalstudio" : "Nexlytic  /  Digital studio") : chapter === 3 ? (de ? "Wie eine Website entsteht" : "The anatomy of a website") : (de ? "Ebene 0" : "Layer 0") + (chapter - 3) + "  /  05"}</p>
         <div className={s.headlines}>
           {shots.map(({lines,accent}, i) => {
             const Heading = i === 0 ? "h1" : "h2";
             return <Heading key={accent} data-title="" aria-hidden={i !== chapter}>
-              {i === 0 && <span className="sr-only">{de ? "Webdesign in München von Nexlytic." : "Web design in Munich by Nexlytic."} </span>}
               {lines.map(line => <span key={line}>{line} </span>)}<em>{accent}</em>
             </Heading>;
           })}
         </div>
+        <a href="#investment" className={s.shortcut} data-visible={chapter === 0}>
+          {de ? "Webdesign-Pakete ansehen" : "Compare web design packages"} <ArrowDown/>
+        </a>
       <section className={s.anatomy} aria-label={de ? "Individuelles Webdesign in München" : "Custom web design in Munich"}>
         <h2 data-title="" aria-hidden={chapter !== 3}>{de ? "Schön allein" : "Beautiful"}<br/><em>{de ? "reicht nicht." : "is not enough."}</em></h2>
         {layers.map(([name, description], i) =>

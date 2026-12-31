@@ -7,7 +7,7 @@ import { getCategories } from "./categories";
 
 export default function ServicesFooter({topic,lang}: {topic?: string;lang: Lang}) {
   const de = lang === "de";
-  const choices = [...getCategories(lang).map(c=>c.title), de ? "Sonstiges" : "Something else"];
+  const choices = [...getCategories(lang).map(c=>c.title), "SEO", "Amazon", de ? "Sonstiges" : "Something else"];
   return (
       <footer id="contact" className={s.footer}>
         <div className={s.contact}>

@@ -2,8 +2,8 @@ import Services from "@/app/(en)/services/services";
 import { pageMetadata } from "@/lib/site";
 
 export const metadata = pageMetadata(
-  "/de/services", "Webdesign, Entwicklung und Marketing in München",
-  "Entdecken Sie Webdesign, Entwicklung, KI, SEO, Anzeigen und E-Commerce von Nexlytic aus München. Wir betreuen eigene Projekte und arbeiten für Agenturen im White Label.",
+  "/de/services", "Leistungen unserer Digitalagentur in München",
+  "Webdesign, Entwicklung, SEO, Anzeigen, Onlineshops, Amazon und Automatisierung. Vergleichen Sie Leistungen und White-Label-Angebote von Nexlytic.",
   "de_DE",
 );
 

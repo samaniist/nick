@@ -169,7 +169,7 @@ export default function Work({lang="en"}:{lang?:Lang}) {
               <h2 className="mt-5 text-4xl font-medium leading-[0.98] tracking-[-0.045em] sm:text-6xl">{de ? "Mehr Umsatz auf Amazon." : "Amazon sales growth."}</h2>
             </div>
             <p className="max-w-xl text-base leading-7 text-zinc-600 lg:justify-self-end">
-              {de ? "Fiberglas Discount wollte den Umsatz auf Amazon steigern. Wir kombinierten eine" : "Fiberglas Discount wanted to grow sales on Amazon. Our work combined"} <Link href={localize("/services/e-commerce#amazon",lang)}>{de ? "Wachstumsstrategie für Amazon" : "Amazon growth strategy"}</Link> {de ? "mit bezahlten Kampagnen und gezielter Conversion-Optimierung." : "with paid campaigns and conversion optimisation."}
+              {de ? "Fiberglas Discount wollte den Umsatz auf Amazon steigern. Wir kombinierten eine" : "Fiberglas Discount wanted to grow sales on Amazon. Our work combined"} <Link href={localize("/services/amazon",lang)}>{de ? "Wachstumsstrategie für Amazon" : "Amazon growth strategy"}</Link> {de ? "mit bezahlten Kampagnen und gezielter Conversion-Optimierung." : "with paid campaigns and conversion optimisation."}
             </p>
           </div>
 
@@ -342,6 +342,9 @@ export default function Work({lang="en"}:{lang?:Lang}) {
                             ))}
                           </dl>
                           <p className="mt-5 border-t border-white/10 pt-4 text-[11px] leading-5 text-zinc-400">{project.searchPerformance.source}</p>
+                          <Link href={localize("/services/seo",lang)} className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm text-[#b9ff2b] hover:underline">
+                            {de ? "Wie wir lokale SEO auswerten" : "How we measure local SEO"} <Arrow className="h-4 w-4"/>
+                          </Link>
                         </div>
                       )}
                     </div>

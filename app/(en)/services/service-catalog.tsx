@@ -4,20 +4,31 @@ import { ArrowUpRight } from "@/components/icons";
 import { localize, type Lang } from "@/lib/i18n";
 import Badge from "./badge";
 import s from "./catalog.module.css";
-import { categories, getCategories } from "./categories";
+import { getCategories } from "./categories";
+
+// Keep fragment ids independent of the display language. A service with its
+// own page goes there directly, otherwise the index opens its full chapter.
+const specialists: Partial<Record<string,string>> = {
+  ux: "web-design", seo: "seo", ads: "performance-marketing", amazon: "amazon",
+};
 
 const related: Partial<Record<string, [path:string, en:string, de:string]>> = {
-  "Brand strategy & identity": ["/services/web-design", "Custom web design in Munich", "Webdesign in München"],
-  "UI & UX design": ["/services/development", "Web development", "Webentwicklung"],
-  "Interactive storytelling": ["/case-studies#samaniist", "See Samaniist", "Samaniist ansehen"],
-  "Creative web development": ["/case-studies#mag", "See the MAG concept", "MAG-Konzept ansehen"],
-  "API & system integration": ["/services/ai-automation", "CRM automation", "CRM automatisieren"],
-  "Lead generation & booking": ["/services/marketing-growth", "SEO and lead generation", "Kunden über SEO gewinnen"],
-  "SEO & local search": ["/case-studies#veenendaal", "Dental search data", "Suchdaten der Zahnarztpraxis"],
-  "Google & Meta Ads": ["/services/performance-marketing", "Performance marketing", "Performance-Marketing"],
-  Amazon: ["/case-studies#selected-work", "Amazon case study", "Amazon-Fallstudie"],
-  "Design partner": ["/services/web-design", "Web design services", "Webdesign"],
-  "Development partner": ["/services/development", "Development services", "Webentwicklung"],
+  identity: ["/case-studies#samaniist", "See the Samaniist identity", "Markenauftritt von Samaniist"],
+  ux: ["/services/web-design", "Custom web design", "Individuelles Webdesign"],
+  motion: ["/services/development#creative-development", "Interactive development", "Interaktive Entwicklung"],
+  "creative-development": ["/case-studies#mag", "See the MAG concept", "MAG-Konzept ansehen"],
+  wordpress: ["/services/seo", "SEO for a relaunch", "SEO beim Relaunch"],
+  integrations: ["/services/ai-automation#crm", "CRM automation", "CRM automatisieren"],
+  booking: ["/services/marketing-growth#conversion", "Conversion optimisation", "Conversion-Optimierung"],
+  seo: ["/services/seo", "SEO audits and local search", "SEO-Audits und lokale Suche"],
+  ads: ["/services/performance-marketing", "Performance marketing", "Performance-Marketing"],
+  tracking: ["/case-studies#veenendaal", "Dental practice search data", "Suchdaten der Zahnarztpraxis"],
+  shopify: ["/tools/preisvergleich/ratgeber/shopify-preise-automatisch-aktualisieren", "Updating Shopify prices", "Shopify-Preise aktualisieren"],
+  amazon: ["/services/amazon", "Amazon listings and PPC", "Amazon-Listings und PPC"],
+  woocommerce: ["/tools/preisvergleich/ratgeber/woocommerce-preise-aktualisieren", "Updating WooCommerce prices", "WooCommerce-Preise aktualisieren"],
+  marketplaces: ["/case-studies#selected-work", "Amazon case study", "Amazon-Fallstudie"],
+  "design-partner": ["/services/web-design", "Web design services", "Webdesign"],
+  "development-partner": ["/services/development", "Development services", "Webentwicklung"],
 };
 
 export function Chapter({index, full = false, lang}: {index: number; full?: boolean; lang: Lang}) {
@@ -37,10 +48,19 @@ export function Chapter({index, full = false, lang}: {index: number; full?: bool
           transform={`translate(${(i-17.5)*5} 0) rotate(${i*(4+index)})`} />)}
       </svg>
     </div>
-    <div>{items.map(([name, copy, custom],i)=>{
-      const key = categories[index].items[i][0];
+    {!full ? <ul className={s.directory}>
+      {items.map(([key, name], i) => {
+        const specialist = specialists[key];
+        const destination = specialist ? `/services/${specialist}` : `/services/${slug}#${key}`;
+        return <li id={key} key={key}>
+          <Link href={localize(destination, lang)}>
+            <small>0{i+1}</small><span>{name}</span><ArrowUpRight/>
+          </Link>
+        </li>;
+      })}
+    </ul> : <div>{items.map(([key, name, copy, custom],i)=>{
       const link = related[key];
-      return <details id={key === "Amazon" ? "amazon" : key === "Conversion optimisation" ? "conversion" : undefined} key={key} open={full || i===0}>
+      return <details id={key} key={key} open>
         <summary><small>0{i+1}</small>{name}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h20M12 2v20"/></svg></summary>
         <p>{custom && <strong className={s.custom}>{de ? "Auf Anfrage" : "By enquiry"}</strong>}{copy}</p>
         {link ? (
@@ -49,7 +69,7 @@ export function Chapter({index, full = false, lang}: {index: number; full?: bool
           <a href="#contact">{custom ? (de ? "Machbarkeit klären" : "Check feasibility") : (de ? "Projekt besprechen" : "Discuss a project")} <ArrowUpRight/></a>
         )}
       </details>;
-    })}</div>
+    })}</div>}
   </section>
 }
 
@@ -71,7 +91,11 @@ export default function ServiceCatalog({lang}: {lang: Lang}){
           <li>{de ? "Wir planen ein einzelnes Projekt oder eine laufende Zusammenarbeit." : "Agree on a single project or ongoing capacity."}</li>
           <li>{de ? "Sie prüfen das Ergebnis und präsentieren es unter Ihrem Namen." : "Review the work and deliver it under your name."}</li>
         </ol>
-        <p className={s.body}>{list[5].items.map(([name])=>name).join(" · ")}</p>
+        <ul className={s.partners}>
+          {list[5].items.map(([key,name]) => <li key={key} id={key}>
+            <Link href={localize(`/services/white-label#${key}`,lang)}>{name}</Link>
+          </li>)}
+        </ul>
         <Link className={s.cta} href={localize("/services/white-label",lang)}>{de ? "White-Label-Angebot ansehen" : "Explore white-label services"} <ArrowUpRight/></Link>
         <a className={s.direct} href={de ? "mailto:hello@nexlytic.de?subject=White-Label-Partnerschaft" : "mailto:hello@nexlytic.de?subject=White-label%20partnership"}>{de ? "Partnerschaft anfragen" : "Talk partnerships"} <ArrowUpRight/></a>
       </div>

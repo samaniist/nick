@@ -1,6 +1,6 @@
 "use client";
 
-import type { Lang } from "@/lib/i18n";
+import { localize, type Lang } from "@/lib/i18n";
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -73,6 +73,14 @@ export default function Questions({lang}: {lang: Lang}){
     history.replaceState(history.state,"",url);
   }
   return <section className={s.faq} id="faq" aria-labelledby="faq-title">
+    <div className={s.example}>
+      <p className={s.label}>{de ? "Webdesign in München" : "Web design in Munich"}</p>
+      <h2>{de ? "Eine Fahrschule, zwei Sprachen." : "One driving school, two languages."}</h2>
+      <p>{de
+        ? "Bei der Fahrschule Ali Qaderi in München fährt ein Lexus beim Scrollen durch die Stadt. Wer schon weiß, welchen Führerschein er machen möchte, kann Preise und Fahrzeuge auf Deutsch oder Persisch vergleichen."
+        : "On the website we built for Ali Qaderi’s driving school in Munich, a Lexus moves through the city as you scroll. Learners can compare licence options, explore the cars and check prices in German or Persian."}</p>
+      <Link href={localize("/case-studies#ali",lang)}>{de ? "Website der Fahrschule ansehen" : "View the driving school project"} <span aria-hidden="true">→</span></Link>
+    </div>
     <h2 id="faq-title">{de ? "Fragen zum Webdesign" : "Web design FAQs"}</h2>
     <div className={s.search}>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" width="21" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/></svg>
@@ -87,7 +95,11 @@ export default function Questions({lang}: {lang: Lang}){
         <small>{String(i+1).padStart(2,"0")}</small>{question}<i aria-hidden="true"/>
       </button></h3>
       <div className={s.answer} id={id+"-answer"} aria-hidden={opened!==id} inert={opened!==id}>
-        <div><p>{answer}</p></div>
+        <div><p>{answer}
+          {id === "technical-seo" && <>{" "}<Link href={localize("/services/seo",lang)}>{de ? "Unsere SEO-Leistungen" : "Explore our SEO services"}</Link></>}
+          {id === "maintenance" && <>{" "}<Link href={localize("/services/marketing-growth",lang)}>{de ? "Online-Marketing nach dem Relaunch" : "Digital marketing after launch"}</Link></>}
+          {id === "package-scope" && <>{" "}<a href="#investment">{de ? "Pakete vergleichen" : "Compare website packages"}</a></>}
+        </p></div>
       </div>
     </article>)}
     {!count && <div className={s.empty}>{de ? "Keine Fragen zu dieser Auswahl." : "No questions match this filter."} <button onClick={()=>{setGroup(groups[0]);setQuery("");search.current?.focus()}}>{de ? "Suche zurücksetzen" : "Reset search"}</button></div>}

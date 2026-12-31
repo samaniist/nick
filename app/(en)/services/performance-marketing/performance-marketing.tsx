@@ -12,44 +12,45 @@ import Magnetic from "@/components/magnetic";
 import TiltHover from "@/components/tilt-hover";
 import { ArrowDown, ArrowRight } from "@/components/icons";
 
-const descriptionEn = "Plan Google Ads and Meta campaigns with Nexlytic in Munich. Connect ad spend to enquiries and sales through conversion tracking and landing page tests.";
+const descriptionEn = "Our Munich performance marketing team manages Google Search, Shopping and Meta Ads. Get a campaign review covering lead quality, conversion tracking and spend.";
 function content(lang: Lang) {
   const de = lang === "de";
   return {
     path: localize("/services/performance-marketing", lang),
     name: de ? "Performance-Marketing-Agentur in München" : "Performance Marketing Agency in Munich",
-    description: de ? "Nexlytic betreut Google Ads und Meta Ads in München. Mit Conversion-Tracking und Landingpage-Tests sehen Sie, was eine Anfrage oder ein Verkauf kostet." : descriptionEn,
+    title: de ? "Agentur für Google Ads und Meta Ads in München" : "Google Ads & Meta Ads Agency in Munich",
+    description: de ? "Performance-Marketing aus München für Google Ads, Shopping und Meta Ads. Lassen Sie Kampagnen, Conversion-Tracking und Kosten pro Anfrage prüfen." : descriptionEn,
   };
 }
 
 export function performanceMetadata(lang: Lang) {
-  const {path, name, description} = content(lang);
-  return pageMetadata(path, name, description, lang === "de" ? "de_DE" : "en_GB");
+  const {path, title, description} = content(lang);
+  return pageMetadata(path, title, description, lang === "de" ? "de_DE" : "en_GB");
 }
 
 const capabilitiesEn = [
   {
     number: "01",
-    title: "Paid search",
-    text: "Group Google Ads by search intent and set bids around the margin on each product or service.",
+    title: "Google Search & Shopping",
+    text: "We group keywords by the service people need and exclude irrelevant searches. For online shops, we check product feeds and prioritise items with room in the margin for advertising.",
     tags: ["Google Ads", "Search", "Shopping"],
   },
   {
     number: "02",
-    title: "Paid social",
-    text: "Compare ad concepts on Instagram and Facebook to see which messages bring qualified leads.",
+    title: "Instagram & Facebook",
+    text: "We test different openings, images and offers on Instagram and Facebook. Your team’s feedback on enquiries helps us decide which ads to keep running.",
     tags: ["Meta Ads", "Creative testing", "Retargeting"],
   },
   {
     number: "03",
-    title: "Measurement",
-    text: "Check each form submission or purchase is counted once and credited to the right campaign.",
+    title: "Conversion tracking",
+    text: "We test forms and orders, check for duplicate events in Google Tag Manager and GA4, and compare the totals with your booking or shop records.",
     tags: ["GA4", "GTM", "Attribution"],
   },
   {
     number: "04",
-    title: "Conversion",
-    text: "Test landing page headlines, forms and checkout steps to see where visitors drop out.",
+    title: "Landing pages",
+    text: "We follow the ad to the landing page on a phone. If the offer is hard to find or the form asks too much, we test a shorter route to the enquiry or checkout.",
     tags: ["Landing pages", "CRO", "A/B testing"],
   },
 ];
@@ -57,26 +58,26 @@ const capabilitiesEn = [
 const capabilitiesDe = [
   {
     number: "01",
-    title: "Suchanzeigen",
-    text: "Wir gruppieren Google Ads nach der Absicht hinter der Suche. Die Gebote richten wir nach der Marge Ihrer Produkte oder Leistungen aus.",
+    title: "Google-Suche & Shopping",
+    text: "Wir ordnen Suchbegriffe den passenden Leistungen zu und schließen irrelevante Anfragen aus. Bei Shops prüfen wir Produktdaten und priorisieren Artikel, deren Marge Werbung zulässt.",
     tags: ["Google Ads", "Suche", "Shopping"],
   },
   {
     number: "02",
-    title: "Social Ads",
-    text: "Wir vergleichen Anzeigen auf Instagram und Facebook. Welche Motive und Botschaften bringen Ihnen qualifizierte Anfragen?",
+    title: "Instagram & Facebook",
+    text: "Wir testen unterschiedliche Einstiege, Bilder und Angebote auf Instagram und Facebook. Ihr Team meldet zurück, welche Anfragen passen. Danach entscheiden wir, welche Anzeigen weiterlaufen.",
     tags: ["Meta Ads", "Motivtests", "Retargeting"],
   },
   {
     number: "03",
-    title: "Messung",
-    text: "Wir prüfen, ob jede Anfrage und jeder Kauf genau einmal erfasst und der richtigen Kampagne zugeordnet wird.",
+    title: "Conversion-Tracking",
+    text: "Wir testen Formulare und Bestellungen, prüfen Google Tag Manager und GA4 auf doppelte Ereignisse und vergleichen die Zahlen mit den Daten aus Ihrer Buchungssoftware oder Ihrem Shop.",
     tags: ["GA4", "GTM", "Attribution"],
   },
   {
     number: "04",
-    title: "Conversion",
-    text: "Wir testen Überschriften auf Landingpages, Formulare und einzelne Schritte im Checkout, um zu erkennen, wo Besucher abspringen.",
+    title: "Landingpages",
+    text: "Wir öffnen die Anzeige auf dem Smartphone. Ist das Angebot auf der Zielseite schwer zu finden oder das Formular zu lang, testen wir kürzere Wege zur Anfrage oder zur Kasse.",
     tags: ["Landingpages", "CRO", "A/B-Tests"],
   },
 ];
@@ -136,7 +137,7 @@ function TrendVisual({de}: {de: boolean}) {
         </div>
         <span className="flex items-center gap-2 rounded-full border border-[#b9ff2b]/25 bg-[#b9ff2b]/8 px-3 py-1.5 text-[11px] font-medium text-[#d8ff83]">
           <span className="h-1.5 w-1.5 rounded-full bg-[#b9ff2b] shadow-[0_0_12px_#b9ff2b]" />
-          {de ? "BEISPIEL" : "LIVE MODEL"}
+          {de ? "BEISPIEL" : "EXAMPLE"}
         </span>
       </div>
 
@@ -180,7 +181,7 @@ function TrendVisual({de}: {de: boolean}) {
         </svg>
         <p className="sr-only">{de ? "Die Zahlen sind fiktive Beispiele und zeigen keine Ergebnisse aus Kundenprojekten." : "The dashboard values are illustrative and not a client performance claim."}</p>
       </div>
-      <p className="relative mt-3 text-right text-[10px] text-zinc-600">{de ? "Beispielwerte · keine Kundendaten" : "Illustrative model · not client results"}</p>
+      <p className="relative mt-3 text-right text-[11px] text-zinc-400">{de ? "Beispielwerte · keine Kundendaten" : "Illustrative model · not client results"}</p>
     </div>
   );
 }
@@ -215,18 +216,18 @@ export default function PerformanceMarketingPage({lang}: {lang: Lang}) {
               <span className="h-1.5 w-1.5 rounded-full bg-[#b9ff2b] shadow-[0_0_10px_#b9ff2b]" />
               {de ? "Performance-Marketing" : "Performance marketing"}
             </div>
-            <h1 className="pm-reveal pm-delay-1 mt-7 max-w-3xl text-[clamp(3.2rem,7vw,6.8rem)] font-medium leading-[0.9] tracking-[-0.055em]">
-              {de ? "Jeder Klick" : "Make every"}
-              <span className="block text-zinc-500">{de ? "soll sich" : "click earn"}</span>
-              {de ? "lohnen." : "its place."}
+            <h1 className="pm-reveal pm-delay-1 mt-7 max-w-3xl text-[clamp(2.6rem,6.2vw,5.75rem)] font-medium leading-[0.9] tracking-[-0.055em]">
+              Google Ads{" "}
+              <span className="block text-zinc-400">&amp; Meta Ads </span>
+              {de ? "in München." : "in Munich."}
             </h1>
             <p className="pm-reveal pm-delay-2 mt-7 max-w-xl text-base leading-7 text-zinc-400 sm:text-lg sm:leading-8">
-              {de ? "Unser Team in München betreut Ihre Google Ads und Meta-Kampagnen. Wir messen, was nach dem Klick passiert, von der ersten Anfrage bis zu den Kosten pro Neukunde." : "Our Munich team manages Google Ads and Meta campaigns. We track what happens after the click, from the first enquiry to the cost of winning a customer."}
+              {de ? "Welche Anzeigen bringen Termine oder Bestellungen? Wir betreuen Ihre Kampagnen von der ersten Suchanfrage bis zum Abschluss und prüfen, was Sie ein Neukunde kostet." : "Which ads bring bookings or orders? We manage your campaigns, trace enquiries through to sales and check how much you spend to win a new customer."}
             </p>
             <div className="pm-reveal pm-delay-3 mt-9 flex flex-col gap-3 sm:flex-row">
               <Magnetic strength={0.18}>
                 <Link href={localize("/contact", lang)} className="inline-flex min-h-12 items-center justify-center gap-3 rounded-full bg-[#b9ff2b] px-6 text-[15px] font-semibold text-black transition-all duration-200 hover:bg-[#d1ff72] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b9ff2b]">
-                  {de ? "Analyse anfragen" : "Get your growth audit"} <Arrow className="h-4 w-4" />
+                  {de ? "Kampagnen prüfen lassen" : "Request a campaign review"} <Arrow className="h-4 w-4" />
                 </Link>
               </Magnetic>
               <a href="#capabilities" className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/15 px-6 text-[15px] font-medium text-white transition-colors duration-200 hover:border-white/35 hover:bg-white/[0.05] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
@@ -266,8 +267,8 @@ export default function PerformanceMarketingPage({lang}: {lang: Lang}) {
         <div className="mx-auto max-w-7xl">
           <div className="grid gap-8 lg:grid-cols-2 lg:items-end">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#65733e]">{de ? "Zwei Kanäle, ein Ziel" : "One connected system"}</p>
-              <h2 className="mt-5 max-w-3xl text-4xl font-medium leading-[1.02] tracking-[-0.04em] sm:text-6xl">{de ? "Google Ads und Meta Ads." : "Google Ads and Meta Ads."}</h2>
+              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#65733e]">{de ? "Zwei Kanäle, ein Ziel" : "Campaign management"}</p>
+              <h2 className="mt-5 max-w-3xl text-4xl font-medium leading-[1.02] tracking-[-0.04em] sm:text-6xl">{de ? "Welcher Kanal passt zu Ihrem Angebot?" : "Where will buyers find you?"}</h2>
             </div>
             <p className="max-w-xl text-base leading-7 text-zinc-600 lg:justify-self-end">{de ? "Suchanzeigen erreichen Menschen, die bereits nach einer Lösung suchen. Auf Social Media lernen neue Zielgruppen Ihr Angebot kennen. Wir vergleichen die Kosten pro Anfrage oder Verkauf." : "Search ads reach people looking for a solution. Paid social introduces your offer to new audiences. We compare both by cost per lead or sale."}</p>
           </div>
@@ -281,7 +282,7 @@ export default function PerformanceMarketingPage({lang}: {lang: Lang}) {
                     <Arrow className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1" />
                   </div>
                   <CapabilityVisual number={item.number} de={de}/>
-                  <h3 className="mt-8 text-3xl font-medium tracking-[-0.03em]">{item.title}</h3>
+                  <h3 className="mt-8 text-[clamp(1.45rem,2.4vw,2rem)] font-medium tracking-[-0.03em] [overflow-wrap:anywhere]">{item.title}</h3>
                   <p className="mt-4 max-w-md text-base leading-7 text-zinc-600">{item.text}</p>
                   <ul className="mt-8 flex flex-wrap gap-2" aria-label={de ? `Leistungen für ${item.title}` : `${item.title} services`}>
                     {item.tags.map((tag) => <li key={tag} className="rounded-full border border-black/15 px-3 py-1.5 text-xs text-zinc-600">{tag}</li>)}
@@ -298,7 +299,7 @@ export default function PerformanceMarketingPage({lang}: {lang: Lang}) {
         <div className="relative mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-20">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#b9ff2b]">{de ? "Kampagnenberichte" : "Campaign reporting"}</p>
-            <h2 className="mt-5 text-4xl font-medium leading-[1.03] tracking-[-0.04em] sm:text-6xl">{de ? "Was kostet" : "See the signal."}<br /><span className="text-zinc-500">{de ? "ein Kunde?" : "Cut the noise."}</span></h2>
+            <h2 className="mt-5 text-4xl font-medium leading-[1.03] tracking-[-0.04em] sm:text-6xl">{de ? "Was kostet" : "What does a"}<br /><span className="text-zinc-500">{de ? "ein Kunde?" : "customer cost?"}</span></h2>
             <p className="mt-6 max-w-md text-base leading-7 text-zinc-400">{de ? "Welche Kampagnen bringen zahlende Kunden? Vergleichen Sie Ausgaben, Anfragen und Umsatz nach Kanal." : "Which campaigns bring paying customers? Compare spend, leads and revenue by channel."}</p>
             <div className="mt-9 flex flex-wrap gap-2">
               {[
@@ -311,6 +312,11 @@ export default function PerformanceMarketingPage({lang}: {lang: Lang}) {
                 </span>
               ))}
             </div>
+            <p className="mt-7 max-w-md text-sm leading-6 text-zinc-300">
+              {de
+                ? "Bei lokalen Dienstleistern prüfen wir, aus welchen Anfragen Termine werden. Im Shop vergleichen wir die Werbekosten pro Bestellung mit der Marge nach Versand und Retouren."
+                : "For local services, we check which enquiries turn into bookings. For shops, we compare ad spend per order with the margin left after shipping and returns."}
+            </p>
           </div>
           <TiltHover max={5} glare glareClass="rounded-[28px]" className="w-full">
             <TrendVisual de={de}/>
@@ -320,12 +326,29 @@ export default function PerformanceMarketingPage({lang}: {lang: Lang}) {
 
       <ScrollFunnel lang={lang}/>
 
+      <section className="mx-auto grid max-w-7xl gap-7 px-6 pb-24 pt-10 sm:px-10 lg:grid-cols-2 lg:gap-16 lg:px-14 lg:pb-32">
+        <h2 className="text-4xl font-medium leading-[1.05] tracking-[-0.04em] sm:text-5xl">
+          {de ? "Was sollten Sie zuerst prüfen?" : "What should you check first?"}
+        </h2>
+        <div className="space-y-5 text-base leading-7 text-zinc-300 [&_a]:text-[#b9ff2b] [&_a]:underline [&_a]:underline-offset-4">
+          <p>{de ? "Viele Klicks, wenige Anfragen? Vergleichen Sie die Aussage der Anzeige mit dem ersten Bildschirm auf dem Smartphone. Unsere " : "Plenty of clicks but few enquiries? Compare the promise in the ad with the first screen on mobile. Our "}
+            <Link href={localize("/services/web-design#investment",lang)}>{de ? "Webdesign-Pakete" : "web design packages"}</Link>
+            {de ? " umfassen auch einzelne Landingpages." : " also cover standalone landing pages."}
+          </p>
+          <p>{de ? "Wenn dieselben Fragen immer wieder in Ihren Suchanfragen auftauchen, prüfen wir mit einem " : "When the same questions recur in your search terms, an "}
+            <Link href={localize("/services/seo",lang)}>{de ? "SEO-Audit" : "SEO audit"}</Link>
+            {de ? ", welche davon Ihre Website bereits beantwortet. So verbinden wir Anzeigen und organische Suche in einer " : " shows which ones your site already answers. We bring paid and organic search together in one "}
+            <Link href={localize("/services/marketing-growth",lang)}>{de ? "Online-Marketing-Strategie" : "digital marketing plan"}</Link>.
+          </p>
+        </div>
+      </section>
+
       <section className="px-6 pb-6 sm:px-10 sm:pb-10 lg:px-14 lg:pb-14">
         <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[32px] bg-[#b9ff2b] px-6 py-16 text-black sm:px-12 sm:py-20 lg:px-16 lg:py-24">
           <div className="absolute -right-16 -top-28 text-[260px] font-semibold leading-none text-black/[0.05]" aria-hidden="true">+</div>
           <p className="relative text-xs font-semibold uppercase tracking-[0.22em]">{de ? "Der nächste Schritt" : "Your next growth move"}</p>
           <div className="relative mt-6 grid gap-8 lg:grid-cols-[1fr_auto] lg:items-end">
-            <h2 className="max-w-4xl text-4xl font-medium leading-[0.98] tracking-[-0.045em] sm:text-6xl lg:text-7xl">{de ? "Wo bringt Ihr Werbebudget mehr Umsatz?" : "Let's find where your ad spend can work harder."}</h2>
+            <h2 className="max-w-4xl text-4xl font-medium leading-[0.98] tracking-[-0.045em] sm:text-6xl lg:text-7xl">{de ? "Wie setzen Sie Ihr Werbebudget sinnvoll ein?" : "Where should you spend your next euro?"}</h2>
             <Magnetic strength={0.18}>
               <Link href={localize("/contact", lang)} className="inline-flex min-h-14 w-fit items-center gap-3 rounded-full bg-black px-7 text-[15px] font-semibold text-white transition-colors duration-200 hover:bg-zinc-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-black">
                 {de ? "Kostenloses Gespräch buchen" : "Book a free call"} <Arrow className="h-4 w-4" />
@@ -340,6 +363,8 @@ export default function PerformanceMarketingPage({lang}: {lang: Lang}) {
         <div className="flex flex-wrap gap-x-6 gap-y-3">
           <a href="mailto:hello@nexlytic.de" className="transition-colors hover:text-white">hello@nexlytic.de</a>
           <Link href={localize("/contact", lang)} className="transition-colors hover:text-white">{de ? "Kontakt" : "Contact"}</Link>
+          <Link href={localize("/impressum", lang)} className="transition-colors hover:text-white">{de ? "Impressum" : "Legal notice"}</Link>
+          <Link href={localize("/datenschutz", lang)} className="transition-colors hover:text-white">{de ? "Datenschutz" : "Privacy"}</Link>
           <span>© 2026 Nexlytic</span>
         </div>
       </footer>

@@ -68,7 +68,7 @@ export default function ContactForm({ lang = "en", idPrefix = "c", topics: choic
     }
     const goal = params.get("goal");
     if (!goal || !topicSelect.current || initialTopic) return;
-    const value = topics[goal];
+    const value = goal === "seo" ? "SEO" : goal === "amazon" ? "Amazon" : topics[goal];
     if (Array.from(topicSelect.current.options).some(option => option.value === value)) {
       topicSelect.current.value = value;
     }
@@ -229,14 +229,14 @@ export default function ContactForm({ lang = "en", idPrefix = "c", topics: choic
               {letter ? (de ? "Leistung auswählen" : "Select a service") : (de ? "Leistung auswählen (optional)" : "Choose a service (optional)")}
             </option>
             {(choices ?? (de ? [
-              "Webdesign & Entwicklung", "SEO", "Performance Marketing", "E-Commerce",
+              "Webdesign & Entwicklung", "SEO", "Performance Marketing", "E-Commerce", "Amazon",
               "Branding", "Automatisierung & Workflows", "Kundenanfragen & Termine",
               ...(letter ? ["White-Label-Partnerschaft"] : []), "Sonstiges",
             ] : [
               "Web Design & Development",
               "SEO",
               "Performance Marketing",
-              "E-Commerce",
+              "E-Commerce", "Amazon",
               "Branding",
               "Automation & Workflows",
               "Lead Generation & Appointments",

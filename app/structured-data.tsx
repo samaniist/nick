@@ -39,11 +39,18 @@ export function ServiceData({ path, name, description }: {
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "WebPage", "@id": url + "#webpage", url, name, description,
+        inLanguage: path.startsWith("/de/") ? "de" : "en",
+        isPartOf: { "@id": websiteId }, mainEntity: { "@id": url + "#service" },
+        breadcrumb: { "@id": url + "#breadcrumbs" },
+      },
+      {
         "@type": "Service", "@id": url + "#service", url, name, description,
+        serviceType: name,
         provider: { "@id": organizationId },
       },
       {
-        "@type": "BreadcrumbList",
+        "@type": "BreadcrumbList", "@id": url + "#breadcrumbs",
         itemListElement: trail.map(([label, href], i) => ({
           "@type": "ListItem", position: i + 1, name: label, item: siteUrl(href),
         })),

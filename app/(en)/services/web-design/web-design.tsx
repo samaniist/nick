@@ -5,15 +5,15 @@ import Atelier from "./atelier";
 import Performance from "./performance";
 import Studio from "./studio";
 
-const descriptionEn = "Custom web design and development in Munich. Explore Nexlytic’s work, compare website packages and request a quote for a responsive, search-friendly site.";
+const descriptionEn = "Plan a new website or a redesign with our Munich team. See bilingual client work, choose pages and languages, and request a web design quote.";
 
 function content(lang: Lang) {
   const de = lang === "de";
   return {
     path: localize("/services/web-design", lang),
     name: de ? "Webdesign in München" : "Web design in Munich",
-    title: de ? "Webdesign & Webentwicklung in München" : "Custom Web Design & Development in Munich",
-    description: de ? "Webdesign aus München für responsive, suchmaschinenfreundliche Websites. Entdecken Sie unsere Projekte, vergleichen Sie Pakete und fragen Sie Ihr Angebot an." : descriptionEn,
+    title: de ? "Webdesign München – Websites & Relaunch" : "Munich Web Design Agency – Websites & Redesigns",
+    description: de ? "Neue Website oder Relaunch? Entdecken Sie unser Webdesign für eine Münchner Fahrschule, vergleichen Sie Pakete und fragen Sie ein Angebot an." : descriptionEn,
   };
 }
 

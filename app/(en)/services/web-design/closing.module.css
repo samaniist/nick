@@ -80,7 +80,7 @@
   .directory nav {font-size:14px}
   .person small {font-size:12px}
 }
-@media(prefers-reduced-motion:reduce){
+@media(prefers-reduced-motion:reduce),(scripting:none){
   .closing .scene {height:100svh;--title:1!important;--appear:1!important;--light:0!important;--finish:1!important}
   .stage {position:relative}
   .mark video {display:none}
@@ -97,7 +97,7 @@
 @media(max-aspect-ratio:1/1){
   .mark {width:min(100vw,53svh);transform:translate(-50%,calc(-50% - 46% * var(--title)));mask-image:linear-gradient(transparent,black 10%,black 80%,transparent)}
 }
-@media(prefers-reduced-motion:reduce){
+@media(prefers-reduced-motion:reduce),(scripting:none){
   .scene:after {display:none}
   .closing:before {display:block;content:"";height:24svh;background:linear-gradient(#eef2f6,black)}
 }

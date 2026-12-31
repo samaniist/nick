@@ -32,6 +32,7 @@ export default function Category({slug,lang}: {slug:string;lang:Lang}) {
   const de = lang === "de";
   const {category, index, next} = resolveCategory(slug, lang);
   const [name, file, href, caption] = category.example;
+  const {question, steps: decisions} = category.buyingGuide;
   const steps = de
     ? ["Anfrage erfassen", "Kontakt im CRM abgleichen", "Rückmeldung zuweisen", "Termin bestätigen"]
     : ["Capture the enquiry","Match the CRM record","Assign a follow-up","Confirm the appointment"];
@@ -46,6 +47,20 @@ export default function Category({slug,lang}: {slug:string;lang:Lang}) {
       <h1>{category.heading}</h1>
     </div>
     <Chapter lang={lang} index={index} full/>
+    <section className={s.planning} aria-labelledby="planning">
+      <p className={s.tag}>{de ? "Projektplanung" : "Planning your project"}</p>
+      <h2 id="planning">{question}</h2>
+      <ol>
+        {decisions.map(([label, explanation]) =>
+          <li key={label}>
+            <h3>{label}</h3>
+            <p>{explanation}</p>
+          </li>)}
+      </ol>
+      <a href="#contact" className={s.cta}>
+        {de ? "Projektumfang klären" : "Discuss project scope"} <ArrowUpRight/>
+      </a>
+    </section>
     <section className={s.feature}>
       <div>
         <p className={s.tag}>{file ? (de ? "Referenz" : "Selected work") : (de ? "Beispiel" : "Illustrative scenario")}</p>

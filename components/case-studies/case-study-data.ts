@@ -143,7 +143,8 @@ export const capabilities = [
   ["Web Development", "development"],
   ["Conversion Optimization", "marketing-growth#conversion"],
   ["Growth Strategy", "marketing-growth"],
-  ["Amazon Growth", "e-commerce#amazon"],
+  ["Amazon Growth", "amazon"],
+  ["Local SEO", "seo"],
   ["Performance Marketing", "performance-marketing"],
 ] as const;
 
@@ -158,7 +159,7 @@ const germanTags: Record<string,string> = {
   "Local Positioning": "Lokale Positionierung", "Healthcare": "Gesundheitswesen",
   "Mission-driven Experience": "Digitale Projektpräsentation", "Web Development": "Webentwicklung",
   "Conversion Optimization": "Conversion-Optimierung", "Growth Strategy": "Wachstumsstrategie",
-  "Amazon Growth": "Wachstum auf Amazon", "E-commerce Growth": "Wachstum im Onlinehandel",
+  "Local SEO": "Lokale SEO", "Amazon Growth": "Wachstum auf Amazon", "E-commerce Growth": "Wachstum im Onlinehandel",
 };
 
 export const germanTag = (tag:string) => germanTags[tag] ?? tag;

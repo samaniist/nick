@@ -112,7 +112,7 @@ export default function Closing({brief,lang}:{brief:string;lang:Lang}) {
   }
   return <div className={s.closing}>
     <Signature de={de}/>
-    <section id="contact" className={s.contact} aria-labelledby="web-contact-heading">
+    <section id="contact" tabIndex={-1} className={s.contact} aria-labelledby="web-contact-heading">
       <div className={s.founder}>
         <div className={s.person}>
           <Image src="/founder-avatar.jpg" width={80} height={80} alt="Saman Pouryaghma"/>
@@ -135,7 +135,7 @@ export default function Closing({brief,lang}:{brief:string;lang:Lang}) {
           <Link href={localize("/services", lang)}>{de ? "Leistungen" : "Services"}</Link><Link href={localize("/case-studies", lang)}>{de ? "Projekte" : "Our Work"}</Link><a href="#faq">{de ? "Fragen zum Webdesign" : "Web design FAQs"}</a>
         </nav>
         <nav aria-label="Expertise"><span className={s.label}>Expertise</span>
-          <Link href={localize("/services/creative-design", lang)}>{de ? "Kreation & Design" : "Creative design"}</Link><Link href={localize("/services/ai-automation", lang)}>{de ? "KI-Automatisierung" : "AI automation"}</Link><Link href={localize("/services/white-label", lang)}>{de ? "White-Label" : "White label"}</Link>
+          <Link href={localize("/services/creative-design", lang)}>{de ? "Kreation & Design" : "Creative design"}</Link><Link href={localize("/services/seo", lang)}>{de ? "SEO in München" : "SEO in Munich"}</Link><Link href={localize("/services/ai-automation", lang)}>{de ? "KI-Automatisierung" : "AI automation"}</Link><Link href={localize("/services/white-label", lang)}>{de ? "White-Label" : "White label"}</Link>
         </nav>
         <nav aria-label={de ? "Rechtliches" : "Legal"}><span className={s.label}>{de ? "Rechtliches" : "Legal"}</span><Link href={localize("/impressum", lang)}>{de ? "Impressum" : "Legal notice"}</Link><Link href={localize("/datenschutz", lang)}>{de ? "Datenschutz" : "Privacy"}</Link></nav>
       </div>

@@ -29,10 +29,10 @@ export default function StudioIntro({ lang="en" }: {lang?: Lang}) {
         <p className={s.description} key={agency ? "agency" : "studio"}>
           {de ? (agency
             ? "Wir gestalten, entwickeln und betreuen Kampagnen unter Ihrem Namen. Sie bleiben Ansprechpartner für Ihre Kunden."
-            : "Digitalagentur aus München für interaktive Websites, Markenauftritte und Online-Marketing.")
+            : <>Digitalagentur in München für <Link href="/de/services/web-design" prefetch={false}>Webdesign</Link>, <Link href="/de/services/seo" prefetch={false}>SEO</Link> und <Link href="/de/services/marketing-growth" prefetch={false}>Online-Marketing</Link>. Wir betreuen <Link href="/de/services/e-commerce" prefetch={false}>Onlineshops</Link> und <Link href="/de/services/amazon" prefetch={false}>Amazon-Händler</Link>.</>)
             : agency
             ? "White-label design, development and campaigns. You lead the client relationship."
-            : "A Munich web design studio for interactive websites, branding and digital growth."}
+            : <>A digital agency in Munich for <Link href="/services/web-design" prefetch={false}>web design</Link>, <Link href="/services/seo" prefetch={false}>SEO</Link> and <Link href="/services/marketing-growth" prefetch={false}>online marketing</Link>. We help brands sell through <Link href="/services/e-commerce" prefetch={false}>online shops</Link> and <Link href="/services/amazon" prefetch={false}>Amazon</Link>.</>}
         </p>
       </div>
       <div className={s.actions}>
