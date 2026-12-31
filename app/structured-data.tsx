@@ -28,13 +28,14 @@ export function StudioIdentity() {
   }} />;
 }
 
-export function ServiceData({ path, name, description }: {
-  path: string; name: string; description: string;
+export function ServiceData({ path, name, description, parent }: {
+  path: string; name: string; description: string; parent?: {name:string; path:string};
 }) {
   const url = siteUrl(path);
   const trail = path.startsWith("/de/")
     ? [["Startseite", "/de"], ["Leistungen", "/de/services"], [name, path]]
     : [["Home", "/"], ["Services", "/services"], [name, path]];
+  if (parent) trail.splice(-1, 0, [parent.name, parent.path]);
   return <JsonLd data={{
     "@context": "https://schema.org",
     "@graph": [

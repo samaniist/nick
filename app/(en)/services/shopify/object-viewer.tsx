@@ -2,11 +2,13 @@
 import {useEffect, useRef, useState} from "react";
 import type {Lang} from "@/lib/i18n";
 import s from "./store.module.css";
+import type {Specialty} from "./specialties/catalog";
+import {icons} from "./specialties/silhouettes";
 import type {mountScene} from "./scene";
 
 // Keep a vector version in the initial document. It also covers browsers
 // without WebGL2 and GPU context loss. All three views work without the GPU.
-function Still({view}:{view:number}){
+function Still({view,specialty}:{view:number;specialty?:Specialty}){
   return <svg className={s.still} viewBox="0 0 620 580" aria-hidden="true">
     <defs>
       <linearGradient id="glass" x2=".95" y2=".48">
@@ -19,7 +21,10 @@ function Still({view}:{view:number}){
       <path d="M56 406Q45 411 56 422L327 495Q347 498 363 494L563 411Q572 406 564 397L323 337Z" fill="#162621" stroke="#62fca6"/>
       <path d="M56 391L276 327Q295 322 309 326L564 379Q580 386 564 394L358 475Q339 481 320 475L56 405Q41 397 56 391Z" fill="url(#plate)" stroke="url(#metal)"/>
       {i===2&&<ellipse cx="314" cy="396" rx="150" ry="48" stroke="#59ffae" fill="#041d15"/>}</g>)}
-    {view===0?<g transform="rotate(-6 310 235)" strokeLinejoin="round">
+    {specialty?<g transform="translate(145 48) rotate(-7 167 167) scale(1.38)" fillRule="evenodd">
+      <path d={icons[specialty]} transform="translate(10 5)" fill="url(#metal)" />
+      <path d={icons[specialty]} fill="url(#glass)" stroke="#d7ffe9" strokeWidth="2" strokeLinejoin="round"/>
+    </g>:view===0?<g transform="rotate(-6 310 235)" strokeLinejoin="round">
       <path d="M241 150Q239 17 316 33Q382 45 379 167" fill="none" stroke="url(#metal)" strokeWidth="15"/>
       <path d="M166 135L383 161L444 135L237 110Z" fill="#081e15" stroke="#bafbd5" strokeWidth="3"/>
       <path d="M383 161L444 135L481 365L392 411Z" fill="url(#plate)" stroke="#77efa7" strokeWidth="3"/>
@@ -30,7 +35,7 @@ function Still({view}:{view:number}){
   </svg>;
 }
 
-export default function ObjectViewer({lang}:{lang:Lang}){
+export default function ObjectViewer({lang,specialty}:{lang:Lang;specialty?:Specialty}){
   const de=lang==="de";
   const canvas=useRef<HTMLCanvasElement>(null);
   const scene=useRef<ReturnType<typeof mountScene>|null>(null);
@@ -47,7 +52,7 @@ export default function ObjectViewer({lang}:{lang:Lang}){
       try{
         const {mountScene}=await import("./scene");
         if(stopped)return;
-        scene.current=mountScene(surface,reduced,current.current,()=>setReady(true));
+        scene.current=mountScene(surface,reduced,current.current,()=>setReady(true),specialty);
         scene.current.pause(pauseState.current);
       }catch{if(!stopped)setReady(false);}
     };
@@ -56,14 +61,17 @@ export default function ObjectViewer({lang}:{lang:Lang}){
     surface.addEventListener("webglcontextrestored",load);
     void load();
     return ()=>{stopped=true;surface.removeEventListener("webglcontextlost",lost);surface.removeEventListener("webglcontextrestored",load);scene.current?.dispose();};
-  },[]);
+  },[specialty]);
+  const labels=specialty
+    ?(de?["Schräg","Frontal","Seite"]:["Angle","Front","Side"])
+    :(de?["Shop","Produkt","Checkout"]:["Storefront","Product","Checkout"]);
   return <div className={s.visual}>
     <div className={s.stage}>
-      {!ready&&<Still view={active}/>}
+      {!ready&&<Still view={active} specialty={specialty}/>}
       <canvas ref={canvas} aria-hidden="true" className={s.canvas} data-ready={ready}/>
     </div>
-    <div className={s.sceneOptions} role="group" aria-label={de?"3D-Ansicht wechseln":"Choose a 3D view"}>
-      {(de?["Shop","Produkt","Checkout"]:["Storefront","Product","Checkout"]).map((label,i)=>
+    <div className={s.sceneOptions} style={specialty&&!ready?{visibility:"hidden"}:undefined} role="group" aria-label={de?"3D-Ansicht wechseln":"Choose a 3D view"}>
+      {labels.map((label,i)=>
         <button key={i} type="button" aria-pressed={i===active} onClick={()=>{current.current=i;setActive(i);scene.current?.select(i);}}><i/>{label}</button>)}
       {ready&&<button type="button" className={s.pause}
         aria-label={paused?(de?"Animation abspielen":"Play animation"):(de?"Animation anhalten":"Pause animation")}

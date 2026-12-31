@@ -65,6 +65,11 @@ for (const url of urls) {
     assert.equal(page.mainEntity["@id"], service["@id"]);
     assert.equal(page.breadcrumb["@id"], trail["@id"]);
     assert.equal(trail.itemListElement.at(-1).item, url);
+    if (/^\/(?:de\/)?services\/shopify\//.test(pathname)) {
+      assert.equal(service.url, url, pathname + " service URL");
+      assert.equal(trail.itemListElement.at(-2)?.item, new URL(".", url).href.slice(0, -1),
+        pathname + " breadcrumb must include the localized Shopify hub");
+    }
   }
   if (/^\/(?:en\/)?tools\/[^/]+$/.test(pathname)) {
     assert.ok(has("WebApplication") && has("BreadcrumbList"), pathname);
@@ -153,6 +158,48 @@ for (const [path, html] of pages) {
     }
   }
 }
+// Keep the expected public routes and enquiry topics independent of the page data.
+const shopifyTopics = {
+  development: "build", seo: "seo", "speed-optimization": "speed",
+  "theme-customization": "liquid", "product-import": "data",
+  "conversion-optimization": "growth", maintenance: "care",
+};
+const faqText = html => [...html.matchAll(/<details\b(?![^>]*\shidden\b)[^>]*>\s*<summary\b[^>]*>([\s\S]*?)<\/summary>([\s\S]*?)<\/details>/gi)]
+  .map(([, question, answer]) => [question, answer].map(part => part.replace(/<[^>]*>/g, "").trim()))
+  .filter(([question, answer]) => question && answer);
+
+function checkShopifyCluster(hub) {
+  const children = Object.keys(shopifyTopics).map(slug => hub + "/" + slug);
+  for (const [slug, topic] of Object.entries(shopifyTopics)) {
+    const path = hub + "/" + slug;
+    const html = pages.get(path);
+    assert.ok(html, "Missing Shopify page in sitemap: " + path);
+    assert.ok(edges.get(hub).has(path), hub + " must link directly to " + path);
+    for (const target of [hub, ...children]) {
+      if (target !== path) assert.ok(edges.get(path).has(target), path + " must link directly to " + target);
+    }
+    const en = origin + "/services/shopify/" + slug;
+    const de = origin + "/de/services/shopify/" + slug;
+    assert.deepEqual(alternatives.get(origin + path), { en, de, "x-default": en }, path);
+    const card = "/shopify-social/" + language(path) + "/" + slug;
+    assert.ok(html.includes('property="og:image" content="' + origin + card + '"'), path);
+    const png = readFileSync(new URL(card.slice(1) + ".body", root));
+    assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200,630], path);
+    const faq = faqText(html);
+    assert.ok(faq.length >= 2, path + " needs visible questions and answers in the HTML");
+    if (language(path) === "de") {
+      assert.notDeepEqual(faq, faqText(pages.get(new URL(en).pathname)), path + " needs localized FAQ content");
+    }
+    assert.match(html, /<a\b[^>]*\shref="#contact"/, path + " needs a link to the enquiry form");
+    const select = html.match(/<form\b[^>]*>[\s\S]*?<select\b[^>]*\sname="service"[^>]*>([\s\S]*?)<\/select>/i)?.[1];
+    assert.ok(select, path + " needs an enquiry form with a service selector");
+    const selected = [...select.matchAll(/<option\b[^>]*>/gi)]
+      .filter(([tag]) => /\sselected(?:[\s=>])/.test(tag))
+      .map(([tag]) => tag.match(/\svalue="([^"]+)"/)?.[1]);
+    assert.deepEqual(selected, [topic], path + " preselected enquiry topic");
+  }
+}
+
 for (const home of ["/", "/de"]) {
   const local = suffix => (home === "/" ? "" : home) + suffix;
   const visited = new Set([home]);
@@ -166,6 +213,11 @@ for (const home of ["/", "/de"]) {
       assert.ok(edges.get(from).has(path), from + " must link directly to " + path);
     }
     if (service === "shopify") {
+      checkShopifyCluster(path);
+      assert.ok(edges.get(local("/services/seo")).has(path+"/seo"));
+      const guide = home === "/" ? "/en/tools/price-comparison/guides/update-shopify-prices"
+        : "/tools/preisvergleich/ratgeber/shopify-preise-automatisch-aktualisieren";
+      assert.ok(edges.get(guide).has(path+"/product-import"));
       const shop = pages.get(path);
       assert.match(shop, /<option[^>]*value="review"[^>]*selected=""/, path);
       for (const [, slug] of shop.matchAll(/href="#contact-([^"]+)"/g)) {

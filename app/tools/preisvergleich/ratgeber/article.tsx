@@ -117,7 +117,7 @@ export function GuideArticle({ slug, lang }: { slug: string; lang: Lang }) {
             {guide.slug === "shopify-preise-automatisch-aktualisieren" && <div className={s.sources}>
               <h2 className={s.eyebrow}>{en ? "Shopify product data" : "Shopify-Produktdaten"}</h2>
               <p>{en ? "Need help matching supplier SKUs to Shopify variants before an import?" : "Brauchen Sie beim Zuordnen Ihrer Lieferantendaten zu Shopify-Varianten Unterstützung?"}</p>
-              <Link href={localize("/services/shopify#contact-data",lang)}>{en ? "Request a catalogue review" : "Produktdaten prüfen lassen"} <ArrowUpRight/></Link>
+              <Link href={localize("/services/shopify/product-import",lang)}>{en ? "Shopify product import and CSV cleanup" : "Shopify-Produktimport und CSV-Bereinigung"} <ArrowUpRight/></Link>
             </div>}
             {guide.sources && <div className={s.sources}>
               <h2 className={s.eyebrow}>{en ? "Official documentation" : "Offizielle Dokumentation"}</h2>

@@ -1,0 +1,62 @@
+.hero .parent {
+  font-size:clamp(11px,.82vw,14px);
+  display:flex;
+  align-items:center;
+  gap:20px;
+}
+.parent a {display:inline-flex;align-items:center;gap:10px;min-height:44px}
+.parent a:hover {color:#fff}
+.parent a svg {height:17px;width:17px}
+.parent span {color:#93a69b;letter-spacing:.04em}
+.hero.hero h1 {font-size:min(6.32vw,104px);margin-top:14px;letter-spacing:-.069em}
+.hero.hero h1 em {display:block}
+.hero.hero:lang(de) h1{font-size:min(5.88vw,98px)}
+.hero.hero h1 {overflow-wrap:normal}
+.scope.scope{align-items:start}
+.scope a:hover {color:#081c10;text-decoration:underline}
+.scope h2, .example h2, .contact h2 {text-wrap:balance;overflow-wrap:break-word;hyphens:auto}
+.deliverables article {display:flex;align-items:baseline;gap:clamp(22px,2.4vw,48px);border-top:1px solid var(--line);padding-block:26px 31px}
+.deliverables article:last-child {padding-bottom:0}
+.deliverables small {color:var(--glow);font:500 13px var(--font-geist-mono),monospace}
+.deliverables p {margin-top:12px}
+.example.example {background:radial-gradient(ellipse at 79% 58%,#18372a 0%,transparent 53%),#0e1613;align-items:center}
+.example a {display:flex}
+.example a+a {margin-top:3px}
+.demo {min-width:0}
+.demo>p {font-size:13px;font-weight:400;line-height:1.55;color:#b1c5ba;text-align:center;margin-top:16px}
+.process.process {background:var(--bg)}
+.process.process article h3 {font-size:clamp(23px,2.23vw,38px);letter-spacing:-.045em;color:var(--fg);margin:26px 0 16px;line-height:1.12}
+.process article>span {gap:9px}
+.process article>span>span {width:5px;height:5px}
+.directory {padding:clamp(50px,5.75vw,94px) var(--rail);background:#0e1513;border-bottom:1px solid var(--line)}
+.directoryHeading {display:flex;gap:8px 18px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:26px}
+.directory .directoryHeading h2 {font:500 clamp(11px,.87vw,14px)/1.45 var(--font-geist-mono),monospace;letter-spacing:.105em;text-transform:uppercase;margin:0;color:var(--glow)}
+.directoryHeading a:hover {text-decoration:underline}
+.cards {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(20px,2vw,33px)}
+.directory[data-detail=true] .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cards a {border-top:1px solid #334339;display:flex;align-items:center;gap:13px;padding:24px 0;color:#e5ebe8;line-height:1.25;font-size:clamp(17px,1.42vw,24px);letter-spacing:-.035em;font-weight:450}
+.cards span {min-width:0;hyphens:auto;overflow-wrap:break-word}
+.cards svg {flex:none}
+.cards svg:first-child {color:#a1f9ba;width:22px;height:22px}
+.cards svg:last-child {color:#a8b8b2;width:18px;height:18px;margin-left:auto;transition:transform .23s}
+.cards a:hover {color:var(--glow);border-color:#a1f9ba}
+.cards a:hover svg:last-child{transform:translate(1px,-2px)}
+.directory[data-detail=false] .cards a:last-child {color:var(--glow)}
+@media(max-width:1110px){
+  .cards,.directory[data-detail=true] .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:800px){
+  .hero.hero{padding-top:32px}
+  .hero.hero h1{font-size:min(11.9vw,85px);margin:12px 0 20px}
+  .hero.hero:lang(de) h1{font-size:min(11.1vw,77px)}
+  .deliverables article {padding-block:22px}
+  .process.process article h3 {margin-top:17px}
+  .cards a{padding:21px 0}
+}
+@media(max-width:598px){
+  .cards,.directory[data-detail=true] .cards{grid-template-columns:100%}
+  .cards a{font-size:19px;padding:18px 0}
+  .cards svg:first-child {width:19px;height:19px}
+  .directoryHeading {margin-bottom:20px}
+}
+@media(prefers-reduced-motion:reduce){.cards svg:last-child{transition:none}}

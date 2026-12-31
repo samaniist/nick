@@ -1,4 +1,6 @@
 import * as T from "three";
+import type {Specialty} from "./specialties/catalog";
+import {buildModel} from "./specialties/models";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 
 // A small analytic studio. Light cards are sampled in reflection space instead of
@@ -77,7 +79,7 @@ function finish(style:number, rgb:number) {
   return new T.ShaderMaterial({vertexShader,fragmentShader,uniforms:{style:{value:style},ink:{value:new T.Color(rgb)}}});
 }
 
-export function mountScene(canvas:HTMLCanvasElement, reduced:MediaQueryList, initial:number, onReady:()=>void) {
+export function mountScene(canvas:HTMLCanvasElement, reduced:MediaQueryList, initial:number, onReady:()=>void, specialty?:Specialty) {
   const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:"low-power"});
   const scene=new T.Scene(), camera=new T.PerspectiveCamera(29,1,.1,45);
   const stack=new T.Group(), rotor=new T.Group(), base=new T.Group();
@@ -131,84 +133,92 @@ export function mountScene(canvas:HTMLCanvasElement, reduced:MediaQueryList, ini
     box(dial,black,.063,.008,.013,.003,x,.104,z).rotation.y=.62;
   }
   for(const z of [-1.604,1.604]) for(const i of [0,1,2]) box(dial,i===2?lime:green,.051,.02,.012,.005,-1.15+.09*i,0,z);
-  const bag=new T.Group(),product=new T.Group(),payment=new T.Group();
-  const objects=[bag,product,payment];rotor.add(...objects);
+  const objects:T.Group[]=[];
+  let animate:ReturnType<typeof buildModel>;
+  if(specialty){
+    animate=buildModel(specialty,rotor,{glass,steel,frame,green,etched,lime,obsidian,black});
+  }else{
+    const bag=new T.Group(),product=new T.Group(),payment=new T.Group();
+    objects.push(bag,product,payment);rotor.add(...objects);
 
-  // The bag is open at the top. Its two tapered shells have their own rims,
-  // return folds, inner liner, and chrome hardware.
-  function taper(mesh:T.Mesh,depth:number,offset=0){
-    const {position:pos, normal}=mesh.geometry.attributes;
-    const n=new T.Vector3();
-    for(let i=0;i<pos.count;i++){
-      const y=pos.getY(i);
-      // Transform the original smooth normals with the inverse transpose
-      // of the taper so the rounded glass stays seamless.
-      n.fromBufferAttribute(normal,i);
-      n.x/=1-.078*y;n.z/=1-depth*y;
-      n.y+=.078*pos.getX(i)*n.x+(depth*pos.getZ(i)-offset)*n.z;
-      n.normalize();normal.setXYZ(i,n.x,n.y,n.z);
-      pos.setX(i,pos.getX(i)*(1-.078*y));
-      pos.setZ(i,pos.getZ(i)*(1-depth*y)+offset*y);
-    }
+    // The bag is open at the top. Its two tapered shells have their own rims,
+    // return folds, inner liner, and chrome hardware.
+    function taper(mesh:T.Mesh,depth:number,offset=0){
+      const {position:pos, normal}=mesh.geometry.attributes;
+      const n=new T.Vector3();
+      for(let i=0;i<pos.count;i++){
+        const y=pos.getY(i);
+        // Transform the original smooth normals with the inverse transpose
+        // of the taper so the rounded glass stays seamless.
+        n.fromBufferAttribute(normal,i);
+        n.x/=1-.078*y;n.z/=1-depth*y;
+        n.y+=.078*pos.getX(i)*n.x+(depth*pos.getZ(i)-offset)*n.z;
+        n.normalize();normal.setXYZ(i,n.x,n.y,n.z);
+        pos.setX(i,pos.getX(i)*(1-.078*y));
+        pos.setZ(i,pos.getZ(i)*(1-depth*y)+offset*y);
+      }
 
-  }
-  const wall=box(bag,glass,2.44,2.04,1.19,.114);
-  taper(wall,.18);
-  box(bag,obsidian,2.116,.038,.864,.018,0,1.027);
-  box(bag,black,2.05,.025,.785,.012,0,1.044);
-  for(const z of [-1,1]){
-    const handle=[[-.60,.817,z*.517],[-.592,1.14,z*.443],[-.48,1.61,z*.33],[-.253,1.84,z*.275],[.014,1.893,z*.264],[.3,1.791,z*.28],[.51,1.515,z*.37],[.59,1.1,z*.451],[.6,.817,z*.517]];
-    wire(bag,frame,handle,.064);
-    wire(bag,green,handle.map(([x,y,d])=>[x-.032,y,d+z*.051]),.006);
-    for(const x of [-.6,.6]){
-      const rivet=add(bag,new T.TorusGeometry(.081,.019,10,34),steel,x,.817,z*.525);
-      rivet.rotation.x=-.1*z;
-      add(bag,new T.SphereGeometry(.059,20,14),obsidian,x,.817,z*.527);
     }
+    const wall=box(bag,glass,2.44,2.04,1.19,.114);
+    taper(wall,.18);
+    box(bag,obsidian,2.116,.038,.864,.018,0,1.027);
+    box(bag,black,2.05,.025,.785,.012,0,1.044);
+    for(const z of [-1,1]){
+      const handle=[[-.60,.817,z*.517],[-.592,1.14,z*.443],[-.48,1.61,z*.33],[-.253,1.84,z*.275],[.014,1.893,z*.264],[.3,1.791,z*.28],[.51,1.515,z*.37],[.59,1.1,z*.451],[.6,.817,z*.517]];
+      wire(bag,frame,handle,.064);
+      wire(bag,green,handle.map(([x,y,d])=>[x-.032,y,d+z*.051]),.006);
+      for(const x of [-.6,.6]){
+        const rivet=add(bag,new T.TorusGeometry(.081,.019,10,34),steel,x,.817,z*.525);
+        rivet.rotation.x=-.1*z;
+        add(bag,new T.SphereGeometry(.059,20,14),obsidian,x,.817,z*.527);
+      }
+    }
+    // An extruded italic S with a cut highlight and shadowed chrome edge.
+    const path=new T.Shape();
+    path.moveTo(.543,.59);path.bezierCurveTo(.26,.79,-.415,.795,-.494,.31);
+    path.bezierCurveTo(-.56,-.1,.14,-.128,.112,-.35);
+    path.bezierCurveTo(.077,-.532,-.22,-.488,-.48,-.305);
+    path.lineTo(-.594,-.593);path.bezierCurveTo(-.276,-.862,.427,-.866,.486,-.337);
+    path.bezierCurveTo(.542,.122,-.167,.15,-.104,.326);
+    path.bezierCurveTo(-.065,.449,.18,.453,.414,.31);path.lineTo(.543,.59);
+    const mark=new T.ExtrudeGeometry(path,{depth:.085,bevelSize:.018,bevelThickness:.016,bevelSegments:4,curveSegments:25});
+    mark.applyMatrix4(new T.Matrix4().makeShear(0,0,.122,0,0,0));
+    const symbol=add(bag,mark,steel,0,-.076,.618);symbol.rotation.x=-.107;
+    const seam=wire(bag,etched,[[1.143,.79,0],[1.169,.45,0],[1.208,0,0],[1.28,-.67,0],[1.293,-.8,0]],.006);
+    seam.position.x=.017;
+    for(let i=0;i<19;i++) box(bag,i%3?etched:green,.012,.105,.006,.002,.82+i*.015,-.813,.69).rotation.x=-.107;
+    // Product view: a lathed glass skincare flacon with fluted cap.
+    const bottle=new T.LatheGeometry([[0,-1.25],[.60,-1.25],[.70,-1.21],[.735,-1.1],[.735,.38],[.71,.54],[.56,.63],[.39,.69],[.37,.77],[0,.77]].map(([x,y])=>new T.Vector2(x,y)),80);
+    add(product,bottle,glass);
+    add(product,new T.CylinderGeometry(.415,.415,.65,64),frame,0,1.08);
+    add(product,new T.CylinderGeometry(.442,.442,.1,64),steel,0,.756);
+    add(product,new T.SphereGeometry(.266,30,20),obsidian,0,1.438).scale.y=1.69;
+    const ribs=new T.InstancedMesh(new T.CylinderGeometry(.011,.011,.526,6),steel,54);
+    for(let i=0;i<54;i++){
+      const a=i/27*pi;ribs.setMatrixAt(i,new T.Matrix4().makeTranslation(.414*Math.sin(a),1.1,.414*Math.cos(a)));
+    }
+    product.add(ribs);
+    const productMark=add(product,mark,steel,0,-.3,.737);productMark.scale.setScalar(.54);
+    for(const y of [-.905,-.96]) add(product,new T.TorusGeometry(.738,.005,6,75),lime,0,y).rotation.x=pi/2;
+    // Checkout view: layered contactless card with bevelled secure confirmation.
+    const card=new T.Group(); payment.add(card);card.rotation.z=.16;
+    box(card,obsidian,3.124,1.94,.163,.08,0,.16,-.16);
+    box(card,glass,3.124,1.94,.132,.066,0,.16);
+    box(card,steel,.48,.36,.044,.022,-.982,.274,.087);
+    for(const y of [.205,.346])box(card,obsidian,.48,.011,.004,.001,-.982,y,.112);
+    box(card,frame,.238,.35,.006,.002,-.982,.274,.115);
+    for(let i=0;i<12;i++) add(card,new T.CircleGeometry(.025,12),lime,-1.161+i*.1+.076*Math.floor(i/4),-.317,.074);
+    add(card,new T.CylinderGeometry(.625,.625,.166,64),obsidian,.93,-.358,.196).rotation.x=pi/2;
+    add(card,new T.TorusGeometry(.61,.021,10,70),green,.93,-.358,.277);
+    wire(card,lime,[[.632,-.37,.316],[.78,-.526,.316],[.852,-.553,.316],[.932,-.5,.316],[1.247,-.167,.316]],.049);
+    for(let i=0;i<3;i++) add(card,new T.TorusGeometry(.15+i*.104,.012,5,22,1.5),lime,.86,.54,.092).rotation.z=-.75;
   }
-  // An extruded italic S with a cut highlight and shadowed chrome edge.
-  const path=new T.Shape();
-  path.moveTo(.543,.59);path.bezierCurveTo(.26,.79,-.415,.795,-.494,.31);
-  path.bezierCurveTo(-.56,-.1,.14,-.128,.112,-.35);
-  path.bezierCurveTo(.077,-.532,-.22,-.488,-.48,-.305);
-  path.lineTo(-.594,-.593);path.bezierCurveTo(-.276,-.862,.427,-.866,.486,-.337);
-  path.bezierCurveTo(.542,.122,-.167,.15,-.104,.326);
-  path.bezierCurveTo(-.065,.449,.18,.453,.414,.31);path.lineTo(.543,.59);
-  const mark=new T.ExtrudeGeometry(path,{depth:.085,bevelSize:.018,bevelThickness:.016,bevelSegments:4,curveSegments:25});
-  mark.applyMatrix4(new T.Matrix4().makeShear(0,0,.122,0,0,0));
-  const symbol=add(bag,mark,steel,0,-.076,.618);symbol.rotation.x=-.107;
-  const seam=wire(bag,etched,[[1.143,.79,0],[1.169,.45,0],[1.208,0,0],[1.28,-.67,0],[1.293,-.8,0]],.006);
-  seam.position.x=.017;
-  for(let i=0;i<19;i++) box(bag,i%3?etched:green,.012,.105,.006,.002,.82+i*.015,-.813,.69).rotation.x=-.107;
-  // Product view: a lathed glass skincare flacon with fluted cap.
-  const bottle=new T.LatheGeometry([[0,-1.25],[.60,-1.25],[.70,-1.21],[.735,-1.1],[.735,.38],[.71,.54],[.56,.63],[.39,.69],[.37,.77],[0,.77]].map(([x,y])=>new T.Vector2(x,y)),80);
-  add(product,bottle,glass);
-  add(product,new T.CylinderGeometry(.415,.415,.65,64),frame,0,1.08);
-  add(product,new T.CylinderGeometry(.442,.442,.1,64),steel,0,.756);
-  add(product,new T.SphereGeometry(.266,30,20),obsidian,0,1.438).scale.y=1.69;
-  const ribs=new T.InstancedMesh(new T.CylinderGeometry(.011,.011,.526,6),steel,54);
-  for(let i=0;i<54;i++){
-    const a=i/27*pi;ribs.setMatrixAt(i,new T.Matrix4().makeTranslation(.414*Math.sin(a),1.1,.414*Math.cos(a)));
-  }
-  product.add(ribs);
-  const productMark=add(product,mark,steel,0,-.3,.737);productMark.scale.setScalar(.54);
-  for(const y of [-.905,-.96]) add(product,new T.TorusGeometry(.738,.005,6,75),lime,0,y).rotation.x=pi/2;
-  // Checkout view: layered contactless card with bevelled secure confirmation.
-  const card=new T.Group(); payment.add(card);card.rotation.z=.16;
-  box(card,obsidian,3.124,1.94,.163,.08,0,.16,-.16);
-  box(card,glass,3.124,1.94,.132,.066,0,.16);
-  box(card,steel,.48,.36,.044,.022,-.982,.274,.087);
-  for(const y of [.205,.346])box(card,obsidian,.48,.011,.004,.001,-.982,y,.112);
-  box(card,frame,.238,.35,.006,.002,-.982,.274,.115);
-  for(let i=0;i<12;i++) add(card,new T.CircleGeometry(.025,12),lime,-1.161+i*.1+.076*Math.floor(i/4),-.317,.074);
-  add(card,new T.CylinderGeometry(.625,.625,.166,64),obsidian,.93,-.358,.196).rotation.x=pi/2;
-  add(card,new T.TorusGeometry(.61,.021,10,70),green,.93,-.358,.277);
-  wire(card,lime,[[.632,-.37,.316],[.78,-.526,.316],[.852,-.553,.316],[.932,-.5,.316],[1.247,-.167,.316]],.049);
-  for(let i=0;i<3;i++) add(card,new T.TorusGeometry(.15+i*.104,.012,5,22,1.5),lime,.86,.54,.092).rotation.z=-.75;
   let active=initial,turn=0,tilt=0,dx=0,dy=0,drag=0,held=false,origin=0,first=true;
   let scroll=0,spread=0,raf=0,visible=false,last=0;
   let w=0,h=0,elapsed=0,dead=false,paused=false;
   const now=objects.map((_,i)=>+(i===active));
+  const angles=[-.47,0,.91];
+  let angle=angles[initial],front=+(initial===1);
   const render=(time:number)=>{
     raf=0;
     if(dead||!visible||document.hidden||!h)return;
@@ -222,6 +232,13 @@ export function mountScene(canvas:HTMLCanvasElement, reduced:MediaQueryList, ini
     const bob=still?0:Math.sin(elapsed*1.1)*.059;
     rotor.position.y=.16+bob+spread*.27;
     rotor.rotation.set(.05+tilt+spread*.18,-.54+turn+(still?0:Math.sin(elapsed*.54)*.125)+spread*1.04,-.092+tilt*.3);
+    if(specialty){
+      front+= (+(active===1)-front)*ease;
+      angle+= (angles[active]-angle)*ease;
+      const spin=still?0:Math.sin(elapsed*.62)*.105*(1-front);
+      rotor.rotation.set(.02-.25*front+tilt+spread*.18,angle+turn+spin+spread*.9,-.076*(1-front)+tilt*.3);
+      animate?.(still?0:elapsed);
+    }
     base.rotation.y=-.6+turn*.28-spread*.48;
     decks.forEach((g,i)=>{g.position.y=-1.24-i*(.276+spread*.335);g.rotation.y=i*spread*.21;});
     for(let i=0;i<objects.length;i++){

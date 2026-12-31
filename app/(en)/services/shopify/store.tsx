@@ -6,6 +6,7 @@ import {ServiceData} from "@/app/structured-data";
 import {localize, type Lang} from "@/lib/i18n";
 import {pageMetadata} from "@/lib/site";
 import ObjectViewer from "./object-viewer";
+import Directory from "./specialties/directory";
 import ProjectPicker from "./project-picker";
 import ReviewForm from "./review-form";
 import { services as topics } from "./inquiry-types";
@@ -78,12 +79,13 @@ export default function Shop({lang}:{lang:Lang}){
           <p>{c("We design Shopify stores, build custom themes and test the path from the first product view to a tracked order.","Wir gestalten Shopify-Shops, entwickeln eigene Themes und testen den Kaufweg von der Produktseite bis zum Bestelltracking.")}</p>
           <div className={s.actions}>
             <a href="#contact-review" className={s.cta}>{c("Get a free store review","Kostenloser Shop-Check")}<ArrowUpRight/></a>
-            <a href="#services" className={s.lineLink}>{c("Explore services","Leistungen")}<ArrowDown/></a>
+            <a href="#specialties" className={s.lineLink}>{c("Explore services","Leistungen")}<ArrowDown/></a>
           </div>
         </div>
         <ObjectViewer lang={lang}/>
       </section>
 
+      <Directory lang={lang}/>
       <section className={s.match} id="services">
         <p className={s.eyebrow}>01 / {c("Your project","Ihr Projekt")}</p>
         <h2>{c("What does your store need?","Was braucht Ihr Shop?")}</h2>

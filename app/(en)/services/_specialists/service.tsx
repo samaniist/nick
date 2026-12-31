@@ -99,6 +99,7 @@ export default function SpecialistService({kind, lang}: Props) {
         <div>
           <p className={s.label}>01 / {de ? "Leistungen" : "What we do"}</p>
           <h2>{b.scope}</h2>
+          {search && <Link className={s.textLink} href={localize("/services/shopify/seo",lang)}>{de ? "Shopify SEO für Kollektionen und Produkte" : "Shopify SEO for collections and products"} <ArrowUpRight/></Link>}
           {!search && <Link className={s.textLink} href={localize("/case-studies#selected-work",lang)}>{de ? "Amazon-Projekt für Fiberglas Discount" : "Amazon work for Fiberglas Discount"} <ArrowUpRight/></Link>}
         </div>
         <ol>

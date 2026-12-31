@@ -21,9 +21,9 @@ function isStoreUrl(value: string) {
   }
 }
 
-export default function ReviewForm({ lang }: { lang: Lang }) {
+export default function ReviewForm({ lang, initialTopic = "review" }: { lang: Lang; initialTopic?: typeof services[number][0] }) {
   const de = lang === "de";
-  const [service, setService] = useState("review");
+  const [service, setService] = useState<string>(initialTopic);
   const [stage, setStage] = useState<Stage>("ready");
   const [errors, setErrors] = useState<Errors>({});
   const selector = useRef<HTMLSelectElement>(null);
@@ -34,7 +34,7 @@ export default function ReviewForm({ lang }: { lang: Lang }) {
       const hash = window.location.hash;
       const choice = services.find(([slug]) => hash === "#contact-" + slug);
       if (!choice && hash !== "#contact") return;
-      setService(choice?.[0] ?? "review");
+      setService(choice?.[0] ?? initialTopic);
       setErrors({});
       setStage(current => current === "sent" ? "ready" : current);
       if (choice) {
@@ -55,7 +55,7 @@ export default function ReviewForm({ lang }: { lang: Lang }) {
       window.removeEventListener("hashchange", applyLink);
       document.removeEventListener("click", revisit);
     };
-  }, []);
+  }, [initialTopic]);
 
   useEffect(() => {
     if (stage === "sent") confirmation.current?.focus();
