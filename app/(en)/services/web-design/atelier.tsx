@@ -1,12 +1,10 @@
 "use client";
 
-import { localize, type Lang } from "@/lib/i18n";
-import LanguageSwitch from "@/components/language-switch";
+import type { Lang } from "@/lib/i18n";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { ArrowDown, ArrowUpRight } from "@/components/icons";
+import { ArrowDown } from "@/components/icons";
 import { createScrollVideo } from "@/lib/scroll-video";
 import { createScrollVideoSource } from "@/lib/scroll-video-source";
 import Gallery, { projectCount } from "./gallery";
@@ -257,13 +255,7 @@ export default function Atelier({lang}: {lang: Lang}) {
       <Lens de={de} enabled={chapter === 14 && work < 0}/>
       <video ref={portal} className={s.portal} aria-hidden="true" muted playsInline disablePictureInPicture tabIndex={-1}/>
       <Gallery lang={lang} current={work}/>
-      <header className={s.header}>
-        <Link prefetch={false} href={localize("/", lang)} aria-label={de ? "Nexlytic Startseite" : "Nexlytic home"}><Image src="/nexlytic.svg" alt="Nexlytic" width={144} height={32}/></Link>
-        <nav><Link prefetch={false} href={localize("/services", lang)}>{de ? "Leistungen" : "Services"}</Link><Link prefetch={false} href={localize("/case-studies", lang)}>{de ? "Projekte" : "Our Work"}</Link>
-          <LanguageSwitch/>
-          <Link className={s.cta} href="#contact">{de ? "Projekt starten" : "Start a project"} <ArrowUpRight/></Link>
-        </nav>
-      </header>
+      <div data-nx-spacer="" aria-hidden="true" />
       <div className={s.copy}>
         <p className={s.kicker}><i/>{chapter >= 9 ? (de ? "03 / Ablauf" : "03 / Our process") + (chapter > 9 ? "   ·   0" + (chapter - 9) : "") : chapter < 3 ? (de ? "Nexlytic  /  Digitalstudio" : "Nexlytic  /  Digital studio") : chapter === 3 ? (de ? "Wie eine Website entsteht" : "The anatomy of a website") : (de ? "Ebene 0" : "Layer 0") + (chapter - 3) + "  /  05"}</p>
         <div className={s.headlines}>

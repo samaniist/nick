@@ -13,19 +13,9 @@
 .page :focus-visible {outline:3px solid #229bda;outline-offset:5px}
 .page :is(a,summary){touch-action:manipulation}
 .page :is(a,summary):hover {text-decoration:underline;text-underline-offset:.25em}
-.header,.header nav,.header nav a,.actions,.cta,.textLink,.links a,.faq summary {display:flex;align-items:center}
-.header {
-  margin-inline:var(--pad);
-  min-height:clamp(86px,7vw,114px);
-  border-bottom:1px solid #ffffff24;
-  justify-content:space-between;
-}
-.header,.header nav {gap:clamp(20px,3vw,56px)}
-.header img {width:clamp(128px,10.5vw,176px);height:auto}
-.header nav {margin-left:auto;font-size:clamp(14px,1vw,17px)}
-.header nav a,.textLink {min-height:44px;gap:8px}
-.header nav a:last-child {color:var(--accent)}
-.page main svg,.header svg {width:1.15em;height:1.15em;flex:none}
+.actions,.cta,.textLink,.links a,.faq summary {display:flex;align-items:center}
+.textLink {min-height:44px;gap:8px}
+.page main svg {width:1.15em;height:1.15em;flex:none}
 .hero,.scope,.example,.faq {display:grid;align-items:start;grid-template-columns:42% 52%;justify-content:space-between;padding:clamp(80px,9vw,154px) var(--pad)}
 .hero {
   grid-template-columns:53% 45%;
@@ -125,13 +115,8 @@
   .example > :nth-child(2){justify-self:start}
   .links {grid-template-columns:1fr;gap:0;padding-block:12px}
   .links a + a {border-top:1px solid #0003}
-  .header nav > a:nth-child(2){display:none}
 }
 @media(max-width:560px){
-  .header {min-height:74px;gap:12px}
-  .header nav a:first-child, .header nav svg {display:none}
-  .header nav {font-size:13px}
-  .header img {width:clamp(92px,27vw,122px)}
   .lead .body {font-size:16px}
   .actions {column-gap:16px}
   .cta,.textLink {font-size:14px}

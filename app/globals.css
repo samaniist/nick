@@ -3,6 +3,31 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --nx-header-height: clamp(84px, 6.5vw, 100px);
+}
+
+@media (max-width: 1059px) {
+  :root { --nx-header-height: 72px; }
+}
+
+[data-nx-spacer] {
+  flex-shrink: 0;
+  height: var(--nx-header-height);
+  pointer-events: none;
+}
+
+/* Allow for the fixed bar when opening a deep link from another page.
+   The pricing and guide sections already have generous internal padding. */
+body:has([data-nx-menu]) :is(#build-pricing, #pricing, #audits, #ratgeber) {
+  scroll-margin-top: max(24px, calc(var(--nx-header-height) - 30px));
+}
+body:has([data-nx-menu]) #about-saman {
+  scroll-margin-top: var(--nx-header-height);
+}
+
+html:has([data-nx-menu][data-drawer="true"]) {
+  overflow: hidden;
+  overscroll-behavior: none;
 }
 
 @theme inline {
@@ -896,4 +921,8 @@ body {
   .svc-riseup {
     opacity: 0;
   }
+}
+
+@media print {
+  [data-nx-menu], [data-nx-spacer] { display: none !important; }
 }

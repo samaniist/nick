@@ -1,12 +1,7 @@
-import LanguageSwitch from "./language-switch";
-import { localize, type Lang } from "@/lib/i18n";
+import type { Lang } from "@/lib/i18n";
 import StudioIntro from "./home/studio-intro";
 import Image from "next/image";
-import Link from "next/link";
-
 import HeroFilm from "@/components/hero-film";
-
-
 
 /* Client logos, all rendered as flat light-gray marks on transparent
    backgrounds via brightness-0 invert. */
@@ -23,53 +18,10 @@ export default function Hero({ showClients = true, lang="en" }: { showClients?: 
   const de = lang === "de";
   return (
     <>
-    <HeroFilm lang={lang}>
-
-      <header className="relative z-10 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 px-5 py-5 sm:px-8 sm:py-6 lg:px-14 lg:gap-x-8">
-        <Link href={localize("/",lang)} aria-label={de ? "Nexlytic Startseite" : "Nexlytic home"} className="w-fit rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
-          <Image
-            src="/nexlytic.svg"
-            alt="Nexlytic"
-            width={144}
-            height={32}
-            priority
-            className="h-9 w-auto"
-          />
-        </Link>
-        <nav
-          aria-label={de ? "Hauptnavigation" : "Primary navigation"}
-          className="order-3 grid w-full grid-cols-[1fr_1fr_1.35fr_1fr] items-center gap-1.5 md:order-none md:ml-auto md:flex md:w-auto md:gap-6 lg:gap-8"
-        >
-          <Link
-            href={localize("/services",lang)}
-            className="inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-[3px] border border-white/15 px-1 text-[clamp(10px,2.85vw,12px)] text-white transition-colors hover:border-white/35 hover:bg-white/[0.05] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:min-h-0 sm:rounded-none sm:border-0 sm:px-0 sm:text-[15px] sm:hover:bg-transparent sm:hover:text-zinc-300"
-          >
-            {de ? "Leistungen" : "Services"}
-          </Link>
-          <Link
-            href={localize("/case-studies",lang)}
-            className="inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-[3px] border border-white/15 px-1 text-[clamp(10px,2.85vw,12px)] text-white transition-colors hover:border-white/35 hover:bg-white/[0.05] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:min-h-0 sm:rounded-none sm:border-0 sm:px-0 sm:text-[15px] sm:hover:bg-transparent sm:hover:text-zinc-300"
-          >
-            {de ? "Referenzen" : "Our Work"}
-          </Link>
-          <Link
-            href={localize("/contact",lang)}
-            className="inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-[3px] bg-white px-1 text-[clamp(10px,2.85vw,12px)] font-medium text-black transition-colors hover:bg-zinc-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-5 sm:text-[15px]"
-          >
-            {de ? "Erstgespräch" : "Book Free Call"}
-          </Link>
-          <Link
-            href={localize("/contact",lang)}
-            className="inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-[3px] border border-white/15 px-1 text-[clamp(10px,2.85vw,12px)] text-white transition-colors hover:border-white/35 hover:bg-white/[0.05] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:min-h-0 sm:rounded-none sm:border-0 sm:px-0 sm:text-[15px] sm:hover:bg-transparent sm:hover:text-zinc-300"
-          >
-            {de ? "Kontakt" : "Contact"}
-          </Link>
-        </nav>
-        <LanguageSwitch />
-      </header>
-
-      <StudioIntro lang={lang} />
-    </HeroFilm>
+      <HeroFilm lang={lang}>
+        <div data-nx-spacer="" aria-hidden="true" />
+        <StudioIntro lang={lang} />
+      </HeroFilm>
       {showClients && <div id="hero-clients" className="hero-film-clients relative z-10 flex flex-col gap-y-4 px-6 pb-12 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-12 sm:gap-y-5 sm:px-10 lg:px-14">
         <span className="text-[17px] font-semibold">{de ? "Unsere Kunden" : "Trusted By:"}</span>
 

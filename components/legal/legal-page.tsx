@@ -1,9 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
 import Footer from "@/components/footer";
-import LanguageSwitch from "@/components/language-switch";
 import { localize, type Lang } from "@/lib/i18n";
 
 type LegalNavItem = {
@@ -35,7 +33,6 @@ export function LegalPage({
   children,
 }: LegalPageProps) {
   const en = lang === "en";
-  const home = localize("/", lang);
   return (
     <>
       <main lang={lang} className="bg-black font-sans text-white selection:bg-white selection:text-black">
@@ -56,37 +53,7 @@ export function LegalPage({
             className="pointer-events-none absolute left-[12%] top-[-8rem] h-80 w-80 rounded-full bg-white/[0.055] blur-[110px]"
           />
 
-          <header className="relative z-10 mx-auto flex w-full max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-6 sm:gap-3 sm:px-8 lg:px-14">
-            <Link
-              href={home}
-              aria-label={en ? "Nexlytic home" : "Nexlytic Startseite"}
-              className="rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-            >
-              <Image
-                src="/nexlytic.svg"
-                alt="Nexlytic"
-                width={144}
-                height={32}
-                priority
-                className="h-5 w-auto min-[390px]:h-6 sm:h-8 md:h-9"
-              />
-            </Link>
-            <nav aria-label={en ? "Legal pages" : "Rechtliche Seiten"} className="flex items-center gap-2 sm:gap-3">
-              <Link
-                href={localize(siblingHref, lang)}
-                className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/15 px-3 text-xs font-medium text-zinc-300 transition-colors duration-200 hover:border-white/35 hover:bg-white/[0.05] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-5 sm:text-sm"
-              >
-                {siblingLabel}
-              </Link>
-              <Link
-                href={home}
-                className="hidden min-h-11 items-center justify-center rounded-full bg-white px-5 text-sm font-semibold text-black transition-colors duration-200 hover:bg-zinc-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:inline-flex"
-              >
-                {en ? "Back to home" : "Zur Startseite"}
-              </Link>
-              <LanguageSwitch />
-            </nav>
-          </header>
+          <div data-nx-spacer="" aria-hidden="true" />
 
           <div className="relative z-10 mx-auto max-w-7xl px-6 pb-20 pt-14 sm:px-10 sm:pb-28 sm:pt-20 lg:px-14 lg:pb-32">
             <div className="flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.22em] text-zinc-400">
@@ -130,6 +97,12 @@ export function LegalPage({
                   ))}
                 </ol>
               </nav>
+              <Link
+                href={localize(siblingHref, lang)}
+                className="mt-4 inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-4 hover:text-zinc-600"
+              >
+                {siblingLabel}
+              </Link>
             </aside>
 
             <article className="min-w-0 [overflow-wrap:anywhere] hyphens-auto rounded-[28px] border border-black/10 bg-white/55 px-6 py-3 shadow-[0_30px_90px_-60px_rgba(0,0,0,.4)] sm:px-10 lg:px-14">

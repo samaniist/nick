@@ -1,8 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import {notFound} from "next/navigation";
 import {ArrowDown, ArrowLeft, ArrowUpRight, ArrowUp} from "@/components/icons";
-import LanguageSwitch from "@/components/language-switch";
 import {ServiceData} from "@/app/structured-data";
 import {localize, type Lang} from "@/lib/i18n";
 import {pageMetadata, siteUrl} from "@/lib/site";
@@ -46,16 +44,7 @@ export function Detail({slug,lang}:{slug:string;lang:Lang}) {
   const heading=copy.headline;
   const fromHub=l(hub);
   return <div id="top" className={s.root} lang={lang}>
-    <header className={s.header}>
-      <Link href={l("/")} aria-label={c("Nexlytic home","Nexlytic Startseite")}><Image priority src="/nexlytic.svg" alt="Nexlytic" width={147} height={33}/></Link>
-      <nav aria-label={c("Main navigation","Hauptnavigation")}>
-        <Link href={fromHub}>Shopify</Link>
-        <a href="#pricing">{c("Pricing","Preise")}</a>
-        <a href="#faq">FAQ</a>
-        <a href="#contact">{c("Contact","Kontakt")} <ArrowUpRight/></a>
-      </nav>
-      <LanguageSwitch/>
-    </header>
+    <div data-nx-spacer="" aria-hidden="true" />
     <main>
       <section className={s.hero+" "+d.hero}>
         <div className={s.lead}>

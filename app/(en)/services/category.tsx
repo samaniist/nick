@@ -1,5 +1,4 @@
 import { ServiceData } from "@/app/structured-data";
-import LanguageSwitch from "@/components/language-switch";
 import { localize, type Lang } from "@/lib/i18n";
 import { pageMetadata } from "@/lib/site";
 import Image from "next/image";
@@ -38,12 +37,11 @@ export default function Category({slug,lang}: {slug:string;lang:Lang}) {
     : ["Capture the enquiry","Match the CRM record","Assign a follow-up","Confirm the appointment"];
   return <main id="top"><div className={s.catalog}>
     <div className={s.detail}>
-      <header>
+      <div data-nx-spacer="" aria-hidden="true" />
+      <p className={s.tag}>
         <Link href={localize(`/services#${slug}`,lang)}>{de ? "Alle Leistungen" : "All services"}</Link>
-        <LanguageSwitch/>
-        <a href="#contact">{de ? "Projekt anfragen" : "Start a project"} <ArrowUpRight/></a>
-      </header>
-      <p className={s.tag}>0{index+1} / Nexlytic · {de ? "München" : "Munich"}</p>
+        {" / "}0{index+1} · {de ? "München" : "Munich"}
+      </p>
       <h1>{category.heading}</h1>
     </div>
     <Chapter lang={lang} index={index} full/>

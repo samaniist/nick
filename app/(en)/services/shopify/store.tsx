@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import {ArrowUpRight, ArrowDown, ArrowUp} from "@/components/icons";
-import LanguageSwitch from "@/components/language-switch";
 import {ServiceData} from "@/app/structured-data";
 import {localize, type Lang} from "@/lib/i18n";
 import {pageMetadata} from "@/lib/site";
@@ -51,15 +50,7 @@ export default function Shop({lang}:{lang:Lang}){
   const c=(en:string,ger:string)=>de?ger:en;
   const e=de?2:1;
   return <div id="top" className={s.root} lang={lang}>
-    <header className={s.header}>
-      <Link href={l("/")} aria-label={c("Nexlytic home","Nexlytic Startseite")}><Image src="/nexlytic.svg" alt="Nexlytic" width={147} height={33} priority/></Link>
-      <nav aria-label={c("Main navigation","Hauptnavigation")}>
-        <a href="#specialties">{c("Services","Leistungen")}</a>
-        <a href="#pricing">{c("Pricing","Preise")}</a>
-        <a href="#contact">{c("Contact","Kontakt")} <ArrowUpRight/></a>
-      </nav>
-      <LanguageSwitch/>
-    </header>
+    <div data-nx-spacer="" aria-hidden="true" />
     <main>
       <section className={s.hero}>
         <div className={s.lead}>

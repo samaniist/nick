@@ -1,14 +1,9 @@
 "use client";
 
-import { localize, type Lang } from "@/lib/i18n";
-
-import LanguageSwitch from "@/components/language-switch";
-import Image from "next/image";
-import Link from "next/link";
+import type { Lang } from "@/lib/i18n";
 
 import ContactForm from "@/components/contact/contact-form";
 import TiltCard from "@/components/contact/tilt-card";
-import { ArrowLeft } from "@/components/icons";
 
 /* ————— shared bits ————— */
 
@@ -64,19 +59,7 @@ export default function ContactExperience({lang="en"}: {lang?: Lang}) {
       />
       <div aria-hidden className="hero-glow pointer-events-none absolute inset-0" />
 
-      {/* top bar */}
-      <header className="relative z-10 mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-6 sm:px-10">
-        <Link href={localize("/",lang)} aria-label={de ? "Nexlytic Startseite" : "Nexlytic home"}>
-          <Image src="/nexlytic.svg" alt="Nexlytic" width={144} height={32} priority className="h-8 w-auto" />
-        </Link>
-        <Link
-          href={localize("/",lang)}
-          className="ml-auto hidden sm:inline-flex items-center gap-2 mr-7 text-[15px] text-zinc-400 transition-colors hover:text-white"
-        >
-          <ArrowLeft className="h-4 w-4" /> {de ? "Zur Startseite" : "Back to home"}
-        </Link>
-        <LanguageSwitch />
-      </header>
+      <div data-nx-spacer="" aria-hidden="true" />
 
       <div className="relative z-10 mx-auto grid w-full max-w-7xl flex-1 items-center gap-14 px-6 pb-20 pt-8 sm:px-10 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
         {/* left: headline + direct channels */}

@@ -16,17 +16,24 @@
 .page button:disabled {opacity:.55;cursor:default}
 .page :focus-visible {outline:3px solid #2692c1;outline-offset:4px}
 .page [tabindex="-1"]:focus {outline:0}
-.skip {position:absolute;left:var(--pad);top:8px;transform:translateY(-200%);background:var(--ice);color:var(--ink);padding:10px 24px;z-index:5}
-.skip:focus {transform:none}
-.header,.footer,.header nav,.footer nav,.contactLink,.primary,.play,.kicker,.actions,.under,.topline,.topline span,.toolHead,.next,.run,.run>div,.pager,.pager>div,.filters {display:flex;align-items:center}
-.header,.footer,.topline,.toolHead,.next,.run,.pager {justify-content:space-between}
-.header,.footer {margin-inline:var(--pad);font-size:clamp(14px,1vw,17px)}
-.header {height:clamp(84px,7vw,114px);border-bottom:1px solid #ffffff25}
-.header nav,.footer nav {gap:clamp(28px,3vw,56px)}
-.header .toolNav a:hover,.footer a:hover,.play:hover {color:var(--ice)}
-.header img,.footer img {width:clamp(126px,10.4vw,172px);height:auto}
-.contactLink {gap:22px;border:1px solid #ffffff66;padding:11px 20px;border-radius:32px}
-.contactLink:hover {background:#ffffff10;border-color:var(--ice)}
+.skip {position:absolute;left:var(--pad);top:calc(var(--nx-header-height) + 8px);background:var(--ice);color:var(--ink);padding:10px 24px;z-index:5}
+.skip:not(:focus) {clip-path:inset(50%);pointer-events:none}
+.toolNav {
+  display:flex;flex-wrap:wrap;justify-content:flex-end;column-gap:clamp(16px,3vw,44px);
+  margin-inline:var(--pad);border-bottom:1px solid #ffffff25;
+  font-size:clamp(13px,1vw,16px);color:#bac2c8;
+}
+.toolNav a {display:inline-flex;align-items:center;gap:6px;min-height:46px}
+.toolNav a:last-child {color:var(--ice)}
+.toolNav a:hover {color:#fff;text-decoration:underline;text-underline-offset:.25em}
+.toolNav svg {width:1em;height:1em}
+@media(max-width:625px){.toolNav{justify-content:space-between;column-gap:6px}}
+.footer,.footer nav,.primary,.play,.kicker,.actions,.under,.topline,.topline span,.toolHead,.next,.run,.run>div,.pager,.pager>div,.filters {display:flex;align-items:center}
+.footer,.topline,.toolHead,.next,.run,.pager {justify-content:space-between}
+.footer {margin-inline:var(--pad);font-size:clamp(14px,1vw,17px)}
+.footer nav {gap:clamp(28px,3vw,56px)}
+.footer a:hover,.play:hover {color:var(--ice)}
+.footer img {width:clamp(126px,10.4vw,172px);height:auto}
 .hero {background:var(--bg);display:grid;grid-template-columns:54% 46%;align-items:center;padding:clamp(34px,4vw,75px) var(--pad) clamp(60px,6.3vw,118px);position:relative;isolation:isolate;overflow:hidden}
 .hero::before {content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(closest-side at 74% 52%,#14313b66,transparent 105%);z-index:-1}
 .copy {z-index:1}
@@ -161,9 +168,6 @@
 }
 @media (max-width:800px) {
   .page {--pad:5.4vw}
-  .header {height:74px}
-  .header .toolNav {gap:22px}
-  .header .toolNav>a:first-child {display:none}
   .intro {font-size:16px}
   .actions {gap:14px}
   .play {gap:6px}
@@ -186,10 +190,7 @@
   .drop button:first-child {min-height:134px}
 }
 @media (max-width:690px) {
-  .header .toolNav>a:nth-child(2),.header .toolNav>a:nth-child(3) {display:none}
-  .header {height:70px;font-size:13px}
-  .header img,.footer img {width:115px}
-  .contactLink {gap:10px;padding:9px 13px}
+  .footer img {width:115px}
   .hero {display:flex;align-items:stretch;flex-direction:column;padding-top:40px;padding-bottom:29px}
   .hero::before {background:radial-gradient(closest-side at 60% 75%,#14313b66,transparent)}
   .kicker {font-size:10px;gap:11px}
@@ -232,7 +233,6 @@
   .primary {padding-inline:13px}
   .actions {gap:13px}
   .play svg {width:18px}
-  .header .toolNav {gap:14px}
   .slot {padding:16px}
   .slot h3 {font-size:20px}
   .footer nav {font-size:12px;gap:8px}
@@ -254,13 +254,3 @@
   .tableWrap tbody tr:hover :is(th,td) {background:white}
   .tableWrap .status {font-size:12px;padding:4px 7px}
 }
-
-
-/* Keep the language control separate from the tool section links. */
-.header .toolNav {margin-left:auto;margin-right:clamp(16px,2.4vw,36px)}
-@media(max-width:900px){.header .toolNav{gap:17px}}
-@media(max-width:825px){.header .toolNav>a:first-child{display:none}}
-@media(max-width:735px){.header .toolNav>a:nth-child(2){display:none}}
-@media(max-width:490px){.header .toolNav>a:nth-child(4){display:none}}
-@media(max-width:360px){.header img{width:98px}.header .toolNav{margin-right:9px}.header .contactLink{padding:9px 10px;gap:6px}.header .contactLink svg{width:15px}}
-@media(max-width:305px){.header .toolNav{display:none}}

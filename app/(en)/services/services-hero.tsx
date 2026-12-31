@@ -1,11 +1,9 @@
 "use client";
 
-import LanguageSwitch from "@/components/language-switch";
-import { localize, type Lang } from "@/lib/i18n";
+import type { Lang } from "@/lib/i18n";
 import Image from "next/image";
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { ArrowDown, ArrowUpRight } from "@/components/icons";
+import { ArrowDown } from "@/components/icons";
 import s from "./services-hero.module.css";
 
 const modesEn = [
@@ -51,16 +49,7 @@ export default function ServicesHero({lang}: {lang: Lang}) {
       e.currentTarget.style.setProperty("--x", String((e.clientX-r.left)/r.width-.5));
       e.currentTarget.style.setProperty("--y", String((e.clientY-r.top)/r.height-.5));
     }}>
-    <header className={s.nav}>
-      <Link href={localize("/",lang)} aria-label={de ? "Nexlytic Startseite" : "Nexlytic home"}><Image src="/nexlytic.svg" width={144} height={32} alt="Nexlytic" priority /></Link>
-      <nav aria-label={de ? "Hauptnavigation" : "Primary navigation"}>
-        <Link href={localize("/",lang)}>{de ? "Start" : "Home"}</Link>
-        <Link href={localize("/case-studies",lang)}>{de ? "Referenzen" : "Our Work"}</Link>
-        <a className={s.agency} href="#white-label">{de ? "Für Agenturen" : "For agencies"}</a>
-        <LanguageSwitch/>
-        <Link href={localize("/contact",lang)}>{de ? "Erstgespräch" : "Book a free call"} <ArrowUpRight /></Link>
-      </nav>
-    </header>
+    <div data-nx-spacer="" aria-hidden="true" />
     <div className={s.stage}>
       <div className={s.copy}>
         <p className={s.label}><i /> {de ? "Leistungen" : "Services"} <span>/</span> {de ? "München · Weltweit" : "Munich · Worldwide"}</p>

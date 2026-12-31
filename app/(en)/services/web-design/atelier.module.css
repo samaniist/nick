@@ -13,7 +13,7 @@
   overflow: clip;
   isolation: isolate;
   display: grid;
-  padding: clamp(20px,4svh,48px) var(--pad);
+  padding: 0 var(--pad) clamp(20px,4svh,48px);
   grid-template-rows: auto 1fr auto;
 }
 .visual {
@@ -44,13 +44,8 @@
   background:linear-gradient(90deg,#020303 2%,#02030399 27%,transparent 55%),linear-gradient(0deg,#020303dc,transparent 17%);
   pointer-events:none;
 }
-.header,.header nav,.cta,.kicker,.controls,.next,.track {display:flex;align-items:center}
-.header,.controls,.track {justify-content:space-between}
-.header nav {gap:clamp(22px,3vw,54px);font-size:14px;letter-spacing:-.02em}
-.header nav > a:not(.cta):hover {color:var(--ice)}
-.cta {padding:13px 20px;gap:18px;border-radius:99px;background:var(--ice);color:#07141a;font-weight:550;transition:background .3s}
-.cta svg {font-size:17px}
-.cta:hover {background:#fff}
+.kicker,.controls,.next,.track {display:flex;align-items:center}
+.controls,.track {justify-content:space-between}
 .copy {align-self:center;pointer-events:none}
 .kicker,.controls { font:500 clamp(10px,.8vw,13px) var(--font-geist-mono),monospace;text-transform:uppercase;letter-spacing:.1em }
 .kicker {gap:12px;color:#c0c8cb;margin-bottom:3.6svh}
@@ -86,11 +81,7 @@
 .scene:not([data-mode]) .controls,.scene[data-mode=still] .controls {visibility:hidden}
 @media (max-aspect-ratio:1/1) {
   .scene[data-mode=ready],.scene[data-mode=loading]{height:1815svh}
-  .stage {padding-block: max(20px,env(safe-area-inset-top)) max(22px,env(safe-area-inset-bottom))}
-  .header img {width:min(30vw,140px)}
-  .header nav {gap:16px;font-size:12px}
-  .header nav > a:nth-child(2) {display:none}
-  .cta {padding:11px 14px;gap:8px}
+  .stage {padding-bottom: max(22px,env(safe-area-inset-bottom))}
   .copy {align-self:start;margin-top:5svh}
   .kicker {margin-bottom:2.4svh;font-size:10px}
   .headlines>* {font-size:min(12vw,7.85svh);line-height:.98}
@@ -103,10 +94,9 @@
   .track {width:calc(100% - 55px)}
   .track b {margin-right:1px}
 }
-@media(max-width:365px){.header nav > a:first-child{display:none}.track b{display:none}}
+@media(max-width:365px){.track b{display:none}}
 @media(min-aspect-ratio:1/1) and (max-height:510px){
-  .header img{width:102px}.header nav{font-size:11px;gap:15px}.cta{padding:8px 12px}
-  .stage{padding-block:12px}.track{width:56vw}.controls,.kicker{font-size:8px}
+  .stage{padding-bottom:12px}.track{width:56vw}.controls,.kicker{font-size:8px}
   .next span{width:30px;height:30px}.headlines>*{font-size:10.6svh}
 }
 @media(prefers-reduced-motion:reduce){.stage *{transition:none!important}}
@@ -209,9 +199,7 @@
 }
 .portal {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;opacity:0}
 .copy,.controls {opacity:calc(1 - var(--exit,0))}
-.header {position:relative;z-index:3}
 @media(max-aspect-ratio:1/1){.portal{object-position:center}}
-.stage .header {opacity:calc(1 - var(--leave,0))}
 .scene[data-mode=ready] .stage,.scene[data-mode=loading] .stage {translate:0 var(--lift,0)}
 @media(prefers-reduced-motion:reduce){.scene[data-mode] .stage{translate:none}}
 @media(prefers-reduced-motion:no-preference){
@@ -219,15 +207,4 @@
 }
 @media (prefers-reduced-motion:no-preference) {
   .scene:not([data-depth=true]) .stage [data-still=false] {display:none}
-}
-
-@media(max-width:600px){
-  .header nav > a:not(.cta){display:none}
-  .header nav{gap:8px}
-  .header img{width:min(24vw,105px)}
-  .header .cta{padding:10px 12px;gap:6px}
-}
-@media(max-width:380px){
-  .header .cta{font-size:11px;padding:10px}
-  .header .cta svg{display:none}
 }

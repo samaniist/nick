@@ -1,8 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowUpRight, ArrowLeft, ArrowDown, ArrowUp } from "@/components/icons";
-import LanguageSwitch from "@/components/language-switch";
 import { JsonLd } from "@/app/structured-data";
 import { organizationId, pageMetadata, siteUrl, websiteId } from "@/lib/site";
 import { guideSlugs, localize, type Lang } from "@/lib/i18n";
@@ -58,15 +56,7 @@ export function GuideArticle({ slug, lang }: { slug: string; lang: Lang }) {
   const allGuides = en ? "All guides" : "Alle Anleitungen";
   const readNext = en ? "Related guides" : "Weiterlesen";
   return <div className={s.page} id="top">
-    <header className={s.header}>
-      <Link href={home} aria-label={en ? "Nexlytic home" : "Nexlytic Startseite"}><Image src="/nexlytic.svg" alt="Nexlytic" width={142} height={32} priority/></Link>
-      <nav aria-label={en ? "Main navigation" : "Hauptnavigation"}>
-        <Link href={directory}>{allGuides}</Link>
-        <Link href={contact}>{en ? "Contact" : "Kontakt"}</Link>
-        <Link className={s.action} href={trial}>{en ? "Compare prices" : "Zum Preischeck"} <ArrowUpRight/></Link>
-      </nav>
-      <LanguageSwitch/>
-    </header>
+    <div data-nx-spacer="" aria-hidden="true" />
     <main>
       <article>
         <div className={s.hero}>

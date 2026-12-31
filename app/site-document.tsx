@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { origin } from "@/lib/site";
 import { StudioIdentity } from "./structured-data";
+import SiteHeader from "@/components/site-header";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -28,6 +29,7 @@ export function SiteDocument({ children, lang, studio = true }: {
     <html lang={lang} className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
         {studio && <StudioIdentity />}
+        {studio && lang !== "fr" && <SiteHeader lang={lang} />}
         {children}
       </body>
     </html>

@@ -1,4 +1,3 @@
-import LanguageSwitch from "@/components/language-switch";
 import { localize, type Lang } from "@/lib/i18n";
 import { ServiceData } from "@/app/structured-data";
 import { pageMetadata } from "@/lib/site";
@@ -197,18 +196,7 @@ export default function PerformanceMarketingPage({lang}: {lang: Lang}) {
         <div className="absolute left-[12%] top-20 h-72 w-72 rounded-full bg-[#b9ff2b]/8 blur-[100px]" aria-hidden="true" />
         <PerformanceField />
 
-        <header className="relative z-20 mx-auto flex max-w-7xl items-center justify-between px-6 py-6 sm:px-10 lg:px-14">
-          <Link href={localize("/", lang)} aria-label={de ? "Nexlytic Startseite" : "Nexlytic home"} className="rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b9ff2b]">
-            <Image src="/nexlytic.svg" alt="Nexlytic" width={144} height={32} priority className="h-auto w-[24vw] max-w-[144px] sm:h-9 sm:w-auto" />
-          </Link>
-          <nav className="flex items-center gap-2 sm:gap-7" aria-label={de ? "Seitennavigation" : "Page navigation"}>
-            <a href="#approach" className="hidden min-h-11 items-center text-sm text-zinc-400 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b9ff2b] sm:flex">{de ? "Unser Ansatz" : "Our approach"}</a>
-            <LanguageSwitch/>
-            <Link href={localize("/contact", lang)} className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[#b9ff2b] px-3 text-xs sm:px-5 sm:text-sm font-semibold text-black transition-colors hover:bg-[#d1ff72] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b9ff2b]">
-              {de ? "Projekt starten" : "Start a project"} <Arrow className="hidden h-4 w-4 min-[400px]:block" />
-            </Link>
-          </nav>
-        </header>
+        <div data-nx-spacer="" aria-hidden="true" />
 
         <div className="relative z-10 mx-auto grid max-w-7xl gap-14 px-6 pb-20 pt-14 sm:px-10 sm:pt-20 lg:grid-cols-[1.02fr_0.98fr] lg:items-center lg:gap-16 lg:px-14 lg:pb-28 lg:pt-24">
           <div>
@@ -291,6 +279,9 @@ export default function PerformanceMarketingPage({lang}: {lang: Lang}) {
               </TiltHover>
             ))}
           </div>
+          <a href="#approach" className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-medium underline-offset-4 hover:underline">
+            {de ? "Unser Ansatz" : "Our approach"} <ArrowDown className="h-4 w-4" />
+          </a>
         </div>
       </section>
 

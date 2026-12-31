@@ -3,7 +3,6 @@ import Link from "next/link";
 import { ServiceData } from "@/app/structured-data";
 import { pageMetadata } from "@/lib/site";
 import { localize, type Lang } from "@/lib/i18n";
-import LanguageSwitch from "@/components/language-switch";
 import { ArrowDown, ArrowUpRight } from "@/components/icons";
 import AmazonAdExample from "@/components/amazon-ad-example";
 import ServicesFooter from "../services-footer";
@@ -64,17 +63,7 @@ export default function SpecialistService({kind, lang}: Props) {
   const search = kind === "seo";
   const topic = search ? "SEO" : "Amazon";
   return <div id="top" className={s.page} data-kind={kind}>
-    <header className={s.header}>
-      <Link href={localize("/",lang)} aria-label={de ? "Nexlytic Startseite" : "Nexlytic home"}>
-        <Image src="/nexlytic.svg" alt="Nexlytic" width={144} height={32} priority/>
-      </Link>
-      <nav aria-label={de ? "Hauptnavigation" : "Main navigation"}>
-        <Link href={localize("/services",lang)}>{de ? "Leistungen" : "Services"}</Link>
-        <Link href={localize("/case-studies",lang)}>{de ? "Referenzen" : "Our work"}</Link>
-        <a href="#contact">{de ? "Kontakt" : "Contact"} <ArrowUpRight/></a>
-      </nav>
-      <LanguageSwitch/>
-    </header>
+    <div data-nx-spacer="" aria-hidden="true" />
     <main>
       <section className={s.hero}>
         <div className={s.lead}>

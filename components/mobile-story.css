@@ -1,7 +1,5 @@
 /* Keep the pinned story legible and touchable on narrow / short viewports. */
 @media (max-width:767px) {
-  .hero-film-opening nav { gap:6px; }
-  .hero-film-opening nav a { white-space:nowrap; }
   .hero-film .work-lenses button,
   .hero-film .work-preview-caption button,
   .hero-film .next-path,
@@ -19,7 +17,6 @@
   .hero-film .journey-route b { font-size:11px; line-height:1.4; }
 }
 @media (max-width:360px) {
-  .hero-film-opening nav a { font-size:11px; padding-left:9px; padding-right:9px; }
   .hero-film .work-copy h2 { font-size:39px; }
   .hero-film .next-path-name { font-size:19px; }
   .story-footer .footer-signature > span { font-size:46px; }

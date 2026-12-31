@@ -1,6 +1,5 @@
 import { JsonLd } from "@/app/structured-data";
 import { localize, type Lang } from "@/lib/i18n";
-import LanguageSwitch from "@/components/language-switch";
 import { siteUrl, websiteId } from "@/lib/site";
 import Image from "next/image";
 import Link from "next/link";
@@ -94,34 +93,7 @@ export default function Work({lang="en"}:{lang?:Lang}) {
         <div className="work-hero-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden="true" />
         <div className="pointer-events-none absolute left-[8%] top-[18%] h-72 w-72 rounded-full bg-[#b9ff2b]/6 blur-[110px]" aria-hidden="true" />
 
-        <header className="relative z-20 mx-auto flex max-w-7xl items-center justify-between px-6 py-6 sm:px-10 lg:px-14">
-          <Link
-            href={localize("/",lang)}
-            aria-label={de ? "Nexlytic Startseite" : "Nexlytic home"}
-            className="rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#b9ff2b]"
-          >
-            <Image
-              src="/nexlytic.svg"
-              alt="Nexlytic"
-              width={144}
-              height={32}
-              priority
-              className="h-8 w-auto sm:h-9"
-            />
-          </Link>
-          <nav className="flex items-center gap-3 sm:gap-7" aria-label={de ? "Seitennavigation" : "Page navigation"}>
-            <LanguageSwitch />
-            <span className="hidden min-h-11 items-center border-b border-[#b9ff2b] text-sm text-white sm:flex" aria-current="page">
-              {de ? "Referenzen" : "Our work"}
-            </span>
-            <Link
-              href={localize("/contact",lang)}
-              className="hidden min-h-11 items-center gap-2 rounded-full bg-white px-5 sm:inline-flex text-sm font-semibold text-black transition-colors duration-200 hover:bg-zinc-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-            >
-              {de ? "Projekt anfragen" : "Start a project"} <Arrow className="h-4 w-4" />
-            </Link>
-          </nav>
-        </header>
+        <div data-nx-spacer="" aria-hidden="true" />
 
         <div className="relative z-10 mx-auto grid max-w-7xl gap-10 px-6 pb-20 pt-12 sm:px-10 sm:pt-20 lg:min-h-[calc(100dvh-92px)] lg:grid-cols-[1.03fr_0.97fr] lg:items-center lg:gap-8 lg:px-14 lg:pb-24 lg:pt-10">
           <div className="relative z-10">
