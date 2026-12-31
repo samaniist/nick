@@ -9,7 +9,7 @@ import { getCategories } from "./categories";
 // Keep fragment ids independent of the display language. A service with its
 // own page goes there directly, otherwise the index opens its full chapter.
 const specialists: Partial<Record<string,string>> = {
-  ux: "web-design", seo: "seo", ads: "performance-marketing", amazon: "amazon",
+  ux: "web-design", seo: "seo", ads: "performance-marketing", amazon: "amazon", shopify: "shopify",
 };
 
 const related: Partial<Record<string, [path:string, en:string, de:string]>> = {
@@ -23,7 +23,7 @@ const related: Partial<Record<string, [path:string, en:string, de:string]>> = {
   seo: ["/services/seo", "SEO audits and local search", "SEO-Audits und lokale Suche"],
   ads: ["/services/performance-marketing", "Performance marketing", "Performance-Marketing"],
   tracking: ["/case-studies#veenendaal", "Dental practice search data", "Suchdaten der Zahnarztpraxis"],
-  shopify: ["/tools/preisvergleich/ratgeber/shopify-preise-automatisch-aktualisieren", "Updating Shopify prices", "Shopify-Preise aktualisieren"],
+  shopify: ["/services/shopify", "Shopify design & development", "Shopify-Design und Entwicklung"],
   amazon: ["/services/amazon", "Amazon listings and PPC", "Amazon-Listings und PPC"],
   woocommerce: ["/tools/preisvergleich/ratgeber/woocommerce-preise-aktualisieren", "Updating WooCommerce prices", "WooCommerce-Preise aktualisieren"],
   marketplaces: ["/case-studies#selected-work", "Amazon case study", "Amazon-Fallstudie"],

@@ -1,0 +1,18 @@
+export const services = [
+  ["review", "Free store review", "Kostenloser Shop-Check"],
+  ["build", "New store", "Neuer Shop"],
+  ["fix", "Theme or layout fix", "Fehler im Theme oder Layout"],
+  ["redesign", "Store redesign", "Shop-Redesign"],
+  ["growth", "Sales and conversion", "Umsatz und Conversion"],
+  ["automation", "Store automation", "Shop-Automatisierung"],
+  ["care", "Care · Ongoing support", "Care · Laufende Betreuung"],
+  ["monthly-growth", "Growth · Monthly support", "Growth · Monatliche Betreuung"],
+  ["ads", "Google & Meta Ads", "Google und Meta Ads"],
+  ["seo", "Shopify SEO", "Shopify SEO"],
+  ["speed", "Page speed", "Ladezeiten"],
+  ["data", "Product data and CSV", "Produktdaten und CSV"],
+  ["liquid", "Custom Liquid section", "Individueller Liquid-Abschnitt"],
+  ["tracking", "Conversion tracking", "Conversion-Tracking"],
+  ["audit", "Full SEO audit", "SEO-Audit"],
+  ["partnership", "Long-term partnership", "Langfristige Zusammenarbeit"],
+] as const;

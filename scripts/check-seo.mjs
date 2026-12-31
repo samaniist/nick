@@ -160,10 +160,20 @@ for (const home of ["/", "/de"]) {
   for (const path of pages.keys()) if (language(path) === language(home)) {
     assert.ok(visited.has(path), "No internal path from " + home + " to " + path);
   }
-  for (const [service, parent] of [["seo","marketing-growth"],["amazon","e-commerce"]]) {
+  for (const [service, parent] of [["seo","marketing-growth"],["amazon","e-commerce"],["shopify","e-commerce"]]) {
     const path = local("/services/" + service);
     for (const from of [home, local("/services"), local("/services/" + parent), local("/case-studies")]) {
       assert.ok(edges.get(from).has(path), from + " must link directly to " + path);
+    }
+    if (service === "shopify") {
+      const shop = pages.get(path);
+      assert.match(shop, /<option[^>]*value="review"[^>]*selected=""/, path);
+      for (const [, slug] of shop.matchAll(/href="#contact-([^"]+)"/g)) {
+        assert.ok(shop.includes('<option value="' + slug + '"'), path + " missing enquiry topic " + slug);
+      }
+      for (const campaign of ["alpha-arbutin-2-serum", "hpr-retinoid-0-3-serum"])
+        assert.ok(shop.includes('href="https://onelogy.com/pages/' + campaign + '"'), path);
+      continue;
     }
     const topic = service === "seo" ? "SEO" : "Amazon";
     assert.match(pages.get(path), new RegExp('<option[^>]*value="' + topic + '"[^>]*selected=""'), path);

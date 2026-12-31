@@ -308,6 +308,11 @@ export default function Work({lang="en"}:{lang?:Lang}) {
                       <ul className="mt-5 flex flex-wrap gap-2" aria-label={de ? `Leistungen für ${project.name}` : `${project.name} services`}>
                         {project.services.map((service) => <Tag key={service}>{service}</Tag>)}
                       </ul>
+                      {project.preview === "onelogy" && (
+                        <Link href={localize("/services/shopify#work",lang)} className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm text-[#b9ff2b] hover:underline">
+                          {de ? "Zwei Shopify-Landingpages ansehen" : "Explore both Shopify landing pages"} <Arrow className="h-4 w-4"/>
+                        </Link>
+                      )}
                       {project.searchPerformance && (
                         <div className="mt-7 rounded-2xl border border-[#b9ff2b]/20 bg-[#b9ff2b]/[0.035] p-5 sm:p-6">
                           <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#b9ff2b]">{de ? "Organische Suchergebnisse" : "Organic search performance"}</p>
