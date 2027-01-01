@@ -1,5 +1,7 @@
 "use client";
 
+import { createEnquiry } from "@/lib/enquiry";
+
 import { localize, type Lang } from "@/lib/i18n";
 import { getTools, type Tool } from "../_kit/catalog";
 import { useRef, useState, type FormEvent } from "react";
@@ -10,6 +12,7 @@ import s from "./preis.module.css";
 
 export default function Contact({tool = "preischeck",lang="de"}:{tool?: Tool;lang?: Lang}) {
   const en = lang==="en";
+  const [enquiry] = useState(() => createEnquiry("tool"));
   const started = useRef(false);
   const sending = useRef(false);
   const topic = getTools(lang)[tool].name;
@@ -20,23 +23,22 @@ export default function Contact({tool = "preischeck",lang="de"}:{tool?: Tool;lan
     if (sending.current) return;
     const fields = new FormData(form);
     const get = (key: string) => String(fields.get(key) ?? "").trim();
-    if (!get("name") || !get("message")) { set("error"); return; }
+    if (!get("name") || !get("message")) { enquiry.invalid(); set("error"); return; }
     sending.current = true;
     set("sending");
     try {
-      const response = await fetch("/api/contact", {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: get("name"), email: get("email"), message: get("message"), topic: topic + (en ? " · 20-row review · EN" : " · 20-Zeilen-Check · DE") }),
-        signal: AbortSignal.timeout(20000),
-      });
-      if (!response.ok || !(await response.json()).ok) throw new Error();
+      await enquiry.send({
+        name: get("name"), email: get("email"), message: get("message"),
+        topic: topic + (en ? " · 20-row review · EN" : " · 20-Zeilen-Check · DE"),
+      }, "tool-" + tool, "review");
       measure(tool, "anfrage");
       form.reset();
       set("sent");
     } catch { set("error"); } finally { sending.current = false; }
   }
 
-  return <form className={s.form} onSubmit={submit} onInput={() => {
+  return <form className={s.form} onSubmit={submit} onInvalid={enquiry.invalid} onInput={() => {
+    enquiry.start();
     if (!started.current) {
       started.current = true;
       measure(tool, "kontakt");

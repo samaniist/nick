@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import AnalyticsConsent from "@/components/analytics-consent";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { origin } from "@/lib/site";
@@ -31,6 +33,9 @@ export function SiteDocument({ children, lang, studio = true }: {
         {studio && <StudioIdentity />}
         {studio && lang !== "fr" && <SiteHeader lang={lang} />}
         {children}
+        {studio && lang !== "fr" && (
+          <Suspense fallback={null}><AnalyticsConsent lang={lang} /></Suspense>
+        )}
       </body>
     </html>
   );

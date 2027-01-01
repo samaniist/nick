@@ -1,3 +1,4 @@
+import { CookieSettings } from "@/components/analytics-consent";
 import { pageMetadata } from "@/lib/site";
 import {
   LegalPage,
@@ -32,7 +33,7 @@ export default function PrivacyPage() {
       eyebrow="Legal information / 02"
       title="Privacy notice"
       intro="This notice explains which personal data we process when you visit our website or contact us."
-      updated="31 December 2026"
+      updated="1 January 2027"
       navItems={navItems}
       siblingHref="/en/legal-notice"
       siblingLabel="Legal notice"
@@ -98,8 +99,8 @@ export default function PrivacyPage() {
         <p>
           When you contact us by form, email or telephone, we process the details you
           provide to handle and respond to your enquiry. The forms require your name
-          and email address. The e-commerce tools also require a message. On the other
-          forms, the subject and telephone number are optional.
+          and email address. Depending on your request, we may also need a message,
+          business and billing details, a public shop address or an Amazon product reference.
         </p>
         <p>
           When you contact us to take steps towards entering into a contract or to perform
@@ -108,8 +109,10 @@ export default function PrivacyPage() {
           appropriately.
         </p>
         <p>
-          The contact form does not store your message in a separate website database.
-          Our server sends the details to our email inbox. Our email infrastructure
+          We send your enquiry to our inbox and store a private record in our customer
+          management system (CRM). To handle the enquiry, we include the relevant service
+          or tool, the page you used and its language. Access is restricted to authorised
+          users. Our email infrastructure
           provider is <strong className="font-semibold text-black">IONOS SE</strong>,
           Elgendorfer Str. 57, 56410 Montabaur. For more information, see{" "}
           <a
@@ -128,15 +131,61 @@ export default function PrivacyPage() {
         </p>
       </LegalSection>
 
-      <LegalSection id="cookies" index="04" title="Cookies, analytics and advertising tracking">
+      <LegalSection id="cookies" index="04" title="Cookies and analytics">
+        <p>
+          You can use this site, send an enquiry and place an order without optional
+          analytics. We keep your choice in this browser’s local storage (localStorage) for
+          up to 180 days to respect your preference. You can change or withdraw it at any time using the button
+          below or “Cookie settings” at the bottom of the page. Select “Necessary only”
+          to stop future analytics in this browser.
+        </p>
+        <CookieSettings lang="en" />
+        <h3 className="font-semibold text-black">Optional analytics</h3>
+        <p>
+          Only with your consent do we load Google Tag Manager and Google Analytics 4
+          from Google Ireland Limited. We use them to see which pages and campaigns
+          lead to enquiries and orders and to improve our services. The legal basis is
+          Article 6(1)(a) GDPR and, for storing and accessing information on your device,
+          section 25(1) TDDDG. We do not enable personalised advertising.
+        </p>
+        <p>
+          Google receives connection and device information, including your IP address,
+          which it can use to estimate your region. Analytics cookies with names starting
+          with <code>_ga</code> distinguish browsers and sessions using pseudonymous identifiers.
+          These cookies have a lifetime of 180 days, which can restart with a visit.
+          We measure page views, tool actions, interactions with forms, contact clicks
+          such as WhatsApp, and checkout activity. We do not send your form entries,
+          message contents, uploaded files or card details to Google Analytics.
+        </p>
+        <p>
+          With consent, we keep the source, campaign and landing page in the current
+          tab (sessionStorage) until it closes or after 30 minutes of inactivity. We can
+          save these details with your enquiry or order in the CRM.
+        </p>
+        <p>
+          When you start a payment with analytics enabled, we send an encrypted reference
+          to Stripe. We keep it in localStorage for up to 30 minutes so we can invalidate
+          it if you withdraw consent. Withdrawing clears the stored references and
+          analytics cookies in this browser. Once Stripe confirms payment, we can send
+          the service, net value, tax, currency, a pseudonymous transaction reference and
+          browser and session identifiers to Google Analytics to attribute the sale.
+        </p>
+        <p>
+          Google may process data in the United States. Read about{" "}
+          <a className={legalLinkClass} href="https://policies.google.com/technologies/partner-sites?hl=en"
+            target="_blank" rel="noopener noreferrer">Google’s use of data on partner sites</a>
+          {" "}and its{" "}
+          <a className={legalLinkClass} href="https://policies.google.com/privacy/frameworks?hl=en"
+            target="_blank" rel="noopener noreferrer">international transfer safeguards</a>.
+        </p>
+        <h3 className="font-semibold text-black">Local calculations and operational counts</h3>
         <p>
           The price comparison tool, margin calculator, selling price calculator and CSV
           duplicate finder process your data locally in your browser. We do not receive
-          the files, file names, item numbers, prices or results. A contact request
-          contains only your form entries and the name of the tool you used.
+          the files, file names, item numbers, prices or results from these calculations.
         </p>
         <p>
-          For each tool, we count how often people open examples, first enter information
+          Independently of optional analytics, we count how often people open examples, first enter information
           in the contact form and successfully submit an enquiry. Depending on the tool,
           we also count price comparisons with matching items, valid calculations using
           your own inputs, successful reads of a list for duplicate checking and CSV
@@ -160,8 +209,8 @@ export default function PrivacyPage() {
 
       <LegalSection id="externe-links" index="06" title="External links and Google Maps">
         <p>
-          This website links to external services, including Google Maps. A connection
-          to a provider is established only when you open the link. From that point,
+          This website links to third-party services such as Google Maps and WhatsApp.
+          When you follow an external link, you open the provider’s service. From that point,
           the provider is responsible for its own data processing. Your IP address,
           device information and the time of access in particular may be transmitted.
         </p>
@@ -170,17 +219,20 @@ export default function PrivacyPage() {
       <LegalSection id="empfaenger" index="07" title="Recipients and transfers to third countries">
         <p>
           Only parties that need your personal data for the purposes described receive
-          them. These include our hosting provider Vercel, our email provider IONOS and
+          them. These include Vercel for hosting, IONOS for email,{" "}
+          <a className={legalLinkClass} href="https://supabase.com/privacy" target="_blank"
+            rel="noopener noreferrer">Supabase</a> for the CRM database, Stripe for payments,
+          Google for optional analytics and
           the technical service providers we engage where necessary for operation,
           maintenance or security.
         </p>
         <p>
-          Vercel’s hosting services may involve transfers to countries outside the
+          These services may involve transfers to countries outside the
           European Economic Area. Where required, these transfers rely on the legal
           mechanisms set out in Article 44 and the following articles of the GDPR.
           We only disclose data beyond this if the law requires it or you consent.
         </p>
-        <p>We do not use automated decision-making, including profiling.</p>
+        <p>We do not make automated decisions that have legal or similarly significant effects on you.</p>
       </LegalSection>
 
       <LegalSection id="speicherdauer" index="08" title="Data retention">
@@ -193,6 +245,14 @@ export default function PrivacyPage() {
           We delete enquiry data once the correspondence ends, unless statutory retention
           obligations or legal claims prevent deletion. If an enquiry leads to a contract,
           retention periods under commercial and tax law may apply.
+        </p>
+        <p>
+          Google Analytics uses its standard two-month retention setting for individual
+          events. User identifiers can be retained for up to 14 months, with the period
+          restarting on new activity. These settings do not affect aggregated reports.
+          See{" "}
+          <a className={legalLinkClass} href="https://support.google.com/analytics/answer/7667196?hl=en"
+            target="_blank" rel="noopener noreferrer">Google’s data retention guidance</a>.
         </p>
       </LegalSection>
 

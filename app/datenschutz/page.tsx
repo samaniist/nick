@@ -1,3 +1,4 @@
+import { CookieSettings } from "@/components/analytics-consent";
 import { pageMetadata } from "@/lib/site";
 
 import {
@@ -32,7 +33,7 @@ export default function DatenschutzPage() {
       eyebrow="Rechtliche Angaben / 02"
       title="Datenschutz"
       intro="Transparent erklärt: welche personenbezogenen Daten beim Besuch dieser Website und bei einer Kontaktaufnahme verarbeitet werden."
-      updated="31. Dezember 2026"
+      updated="1. Januar 2027"
       navItems={navItems}
       siblingHref="/impressum"
       siblingLabel="Impressum"
@@ -99,8 +100,9 @@ export default function DatenschutzPage() {
         <p>
           Wenn Sie uns per Kontaktformular, E-Mail oder Telefon kontaktieren, verarbeiten
           wir Ihre Angaben zur Bearbeitung und Beantwortung Ihrer Anfrage. Beim Formular
-          sind Name und E-Mail-Adresse erforderlich. Bei den E-Commerce-Tools ist auch die Nachricht
-          erforderlich. Thema und Telefonnummer können Sie in den übrigen Formularen freiwillig angeben.
+          sind Name und E-Mail-Adresse erforderlich. Je nach Anfrage benötigen wir außerdem
+          eine Nachricht, Unternehmens- und Rechnungsdaten, eine öffentliche Shop-Adresse
+          oder eine Amazon-Produktreferenz.
         </p>
         <p>
           Erfolgt die Kontaktaufnahme zur Anbahnung oder Durchführung eines Vertrags, ist
@@ -109,9 +111,10 @@ export default function DatenschutzPage() {
           sachgerechte Bearbeitung geschäftlicher Kommunikation.
         </p>
         <p>
-          Das Kontaktformular speichert Ihre Nachricht nicht in einer eigenen
-          Website-Datenbank. Die Angaben werden über unsere Server-Schnittstelle an unser
-          E-Mail-Postfach übermittelt. Für die E-Mail-Infrastruktur setzen wir{" "}
+          Wir senden Ihre Anfrage an unser E-Mail-Postfach und speichern sie als privaten
+          Eintrag in unserem Kundenverwaltungssystem (CRM). Zur Bearbeitung erfassen wir
+          auch die Leistung oder das Tool, die Formularseite und deren Sprache. Nur befugte
+          Personen erhalten Zugriff. Für die E-Mail-Infrastruktur setzen wir{" "}
           <strong className="font-semibold text-black">IONOS SE</strong>, Elgendorfer Str.
           57, 56410 Montabaur, ein. Weitere Informationen finden Sie in der{" "}
           <a
@@ -131,14 +134,65 @@ export default function DatenschutzPage() {
         </p>
       </LegalSection>
 
-      <LegalSection id="cookies" index="04" title="Cookies, Analyse und Werbetracking">
+      <LegalSection id="cookies" index="04" title="Cookies und Statistik">
+        <p>
+          Sie können die Website nutzen, Anfragen stellen und Leistungen bestellen, auch
+          wenn Sie keine Statistik erlauben. Um Ihre Auswahl zu berücksichtigen, speichern
+          wir sie bis zu 180 Tage im lokalen Speicher (localStorage) dieses Browsers.
+          Sie können Ihre Einwilligung jederzeit
+          über die Schaltfläche unten oder die „Cookie-Einstellungen“ am Seitenende ändern
+          oder widerrufen. Mit „Nur notwendige“ schalten Sie die Statistik in diesem Browser
+          für die Zukunft aus.
+        </p>
+        <CookieSettings lang="de" />
+        <h3 className="font-semibold text-black">Freiwillige Webanalyse</h3>
+        <p>
+          Nur mit Ihrer Einwilligung laden wir Google Tag Manager und Google Analytics 4
+          von Google Ireland Limited. Wir untersuchen, über welche Seiten und Kampagnen
+          Anfragen und Bestellungen eingehen, um unser Angebot zu verbessern. Rechtsgrundlage
+          ist Art. 6 Abs. 1 lit. a DSGVO und für die Speicherung von Informationen auf Ihrem
+          Endgerät und den Zugriff darauf § 25 Abs. 1 TDDDG. Personalisierte Werbung
+          aktivieren wir nicht.
+        </p>
+        <p>
+          Google erhält Verbindungs- und Gerätedaten einschließlich Ihrer IP-Adresse,
+          aus der sich die ungefähre Region ableiten lässt. Statistik-Cookies mit dem Präfix{" "}
+          <code>_ga</code> unterscheiden Browser und Sitzungen anhand pseudonymer Kennungen.
+          Ihre Laufzeit von 180 Tagen kann bei einem weiteren Besuch neu beginnen.
+          Wir messen Seitenaufrufe, Aktionen in den Tools, die Nutzung der Formulare,
+          Klicks auf Kontaktmöglichkeiten wie WhatsApp und den Bezahlvorgang. Wir senden
+          keine Formulareingaben, Nachrichteninhalte, hochgeladenen Dateien oder
+          Kartendaten an Google Analytics.
+        </p>
+        <p>
+          Mit Ihrer Einwilligung speichern wir Quelle, Kampagne und Einstiegsseite im
+          aktuellen Tab (sessionStorage), bis Sie ihn schließen oder 30 Minuten inaktiv
+          sind. Wir können diese Angaben Ihrer Anfrage oder Bestellung im CRM zuordnen.
+        </p>
+        <p>
+          Starten Sie eine Zahlung mit aktiver Statistik, übergeben wir eine verschlüsselte
+          Referenz an Stripe. Wir speichern sie bis zu 30 Minuten im localStorage, damit wir
+          sie bei einem Widerruf sperren können. Beim Widerruf löschen wir die gespeicherten
+          Referenzen und Statistik-Cookies in diesem Browser. Nach Zahlungsbestätigung durch
+          Stripe können wir die Leistung, den Nettobetrag, die Steuer, die Währung, eine
+          pseudonyme Transaktionsreferenz sowie Browser- und Sitzungskennungen an Google
+          Analytics senden, um den Kauf zuzuordnen.
+        </p>
+        <p>
+          Google kann Daten in den USA verarbeiten. Lesen Sie dazu die Hinweise zur{" "}
+          <a className={legalLinkClass} href="https://policies.google.com/technologies/partner-sites?hl=de"
+            target="_blank" rel="noopener noreferrer">Datennutzung auf Partnerseiten</a>
+          {" "}und zu den{" "}
+          <a className={legalLinkClass} href="https://policies.google.com/privacy/frameworks?hl=de"
+            target="_blank" rel="noopener noreferrer">Garantien für internationale Datenübermittlungen</a>.
+        </p>
+        <h3 className="font-semibold text-black">Lokale Berechnungen und betriebliche Zählungen</h3>
         <p>
           Preischeck, Margenrechner, Verkaufspreisrechner und CSV-Duplikat-Finder verarbeiten Ihre Daten lokal im Browser. Weder die Dateien noch
           ihre Namen, Artikelnummern, Preise oder Ergebnisse werden an uns übermittelt.
-          Die Kontaktanfrage enthält nur Ihre Formulareingaben und den Namen des verwendeten Tools.
         </p>
         <p>
-          Für jedes Tool zählen wir Aufrufe der Beispiele, die erste Eingabe im Kontaktformular
+          Unabhängig von der freiwilligen Webanalyse zählen wir Aufrufe der Beispiele, die erste Eingabe im Kontaktformular
           und erfolgreich übermittelte Anfragen. Je nach Tool zählen wir auch Preisvergleiche mit
           Treffern, gültige Berechnungen mit eigenen Eingaben, das erfolgreiche Einlesen einer
           Liste zur Duplikatprüfung und ausgelöste CSV-Exporte außerhalb der Beispiele.
@@ -161,10 +215,9 @@ export default function DatenschutzPage() {
 
       <LegalSection id="externe-links" index="06" title="Externe Links und Google Maps">
         <p>
-          Die Website enthält Links zu externen Angeboten, unter anderem zu Google Maps.
-          Eine Verbindung zum jeweiligen Anbieter wird erst hergestellt, wenn Sie den Link
-          aktiv öffnen. Ab diesem Zeitpunkt verarbeitet der externe Anbieter Daten in
-          eigener Verantwortung; dabei können insbesondere IP-Adresse, Geräteinformationen
+          Die Website enthält Links zu externen Angeboten wie Google Maps und WhatsApp.
+          Wenn Sie einen externen Link öffnen, verarbeitet der jeweilige Anbieter Daten in
+          eigener Verantwortung. Dabei können insbesondere IP-Adresse, Geräteinformationen
           und der Zeitpunkt des Aufrufs übermittelt werden.
         </p>
       </LegalSection>
@@ -173,17 +226,20 @@ export default function DatenschutzPage() {
         <p>
           Personenbezogene Daten erhalten nur Stellen, die sie für die beschriebenen Zwecke
           benötigen. Dazu gehören insbesondere unser Hosting-Anbieter Vercel, unser
-          E-Mail-Dienstleister IONOS sowie von uns beauftragte technische Dienstleister,
+          E-Mail-Dienstleister IONOS,{" "}
+          <a className={legalLinkClass} href="https://supabase.com/privacy" target="_blank"
+            rel="noopener noreferrer">Supabase</a> für die CRM-Datenbank, Stripe bei Zahlungen,
+          Google bei freiwilliger Statistik sowie weitere technische Dienstleister,
           soweit dies für Betrieb, Wartung oder Sicherheit erforderlich ist.
         </p>
         <p>
           Eine Übermittlung in Staaten außerhalb des Europäischen Wirtschaftsraums kann im
-          Rahmen des Hostings durch Vercel stattfinden. Soweit erforderlich, erfolgt eine
+          Rahmen dieser Dienste stattfinden. Soweit erforderlich, erfolgt eine
           solche Übermittlung auf Grundlage der gesetzlichen Mechanismen der Art. 44 ff.
           DSGVO. Eine darüber hinausgehende Weitergabe erfolgt nur bei gesetzlicher
           Verpflichtung oder mit Ihrer Einwilligung.
         </p>
-        <p>Eine automatisierte Entscheidungsfindung einschließlich Profiling findet nicht statt.</p>
+        <p>Wir treffen keine automatisierten Entscheidungen mit rechtlicher oder ähnlich erheblicher Wirkung für Sie.</p>
       </LegalSection>
 
       <LegalSection id="speicherdauer" index="08" title="Speicherdauer">
@@ -198,6 +254,14 @@ export default function DatenschutzPage() {
           keine gesetzlichen Aufbewahrungspflichten oder Rechtsansprüche entgegenstehen.
           Wird aus einer Anfrage ein Vertragsverhältnis, können handels- und
           steuerrechtliche Aufbewahrungsfristen gelten.
+        </p>
+        <p>
+          Für einzelne Ereignisse gilt in Google Analytics die Standardfrist von zwei
+          Monaten. Nutzerkennungen können bis zu 14 Monate gespeichert werden. Bei erneuter
+          Aktivität kann die Frist neu beginnen. Diese Einstellungen betreffen keine
+          zusammengefassten Berichte. Weitere Informationen finden Sie in{" "}
+          <a className={legalLinkClass} href="https://support.google.com/analytics/answer/7667196?hl=de"
+            target="_blank" rel="noopener noreferrer">Googles Hinweisen zur Datenaufbewahrung</a>.
         </p>
       </LegalSection>
 

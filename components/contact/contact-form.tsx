@@ -1,5 +1,7 @@
 "use client";
 
+import { createEnquiry } from "@/lib/enquiry";
+
 import { localize, type Lang } from "@/lib/i18n";
 
 import { projectBrief } from "@/lib/web-design-brief";
@@ -45,6 +47,27 @@ function SubmitButton({
   );
 }
 
+// Only return fixed service slugs for known form choices in either language.
+function contactService(topic: string) {
+  switch (topic.toLowerCase()) {
+    case "amazon": return "amazon";
+    case "seo": return "seo";
+    case "e-commerce": return "e-commerce";
+    case "creative & design": case "kreation & design": return "creative-design";
+    case "development & technology": case "entwicklung & technologie": return "development";
+    case "branding": return "branding";
+    case "webdesign & entwicklung": case "web design & development": return "web-design";
+    case "performance marketing": return "performance-marketing";
+    case "marketing & growth": case "marketing & wachstum": return "marketing-growth";
+    case "ai & automation": case "ki & automatisierung":
+    case "automation & workflows": case "automatisierung & workflows": return "ai-automation";
+    case "kundenanfragen & termine": case "lead generation & appointments": return "lead-generation";
+    case "white-label partnerschaft": case "white-label-partnerschaft": case "white-label partnership":
+    case "white-label partnerschaften": case "white-label partnerships": return "white-label";
+    default: return "contact";
+  }
+}
+
 type Errors = Partial<Record<"name" | "email" | "message", string>>;
 
 type Status = "idle" | "sending" | "sent" | "fallback";
@@ -74,6 +97,7 @@ export default function ContactForm({ lang = "en", idPrefix = "c", topics: choic
     }
   }, [initialTopic, choices, lang, de]);
   const [errors, setErrors] = useState<Errors>({});
+  const [enquiry] = useState(() => createEnquiry("contact"));
   const [status, setStatus] = useState<Status>("idle");
 
   const validateField = (name: string, value: string): string | undefined => {
@@ -112,6 +136,7 @@ export default function ContactForm({ lang = "en", idPrefix = "c", topics: choic
     };
     setErrors(next);
     if (Object.values(next).some(Boolean)) {
+      enquiry.invalid();
       if (letter) {
         const first = Object.keys(next).find(key=>next[key as keyof Errors]);
         if (first) form.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
@@ -121,12 +146,7 @@ export default function ContactForm({ lang = "en", idPrefix = "c", topics: choic
 
     setStatus("sending");
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, topic, phone, message }),
-      });
-      if (!res.ok) throw new Error(`status ${res.status}`);
+      await enquiry.send({ name, email, topic, phone, message }, contactService(topic));
       form.reset();
       setStatus("sent");
     } catch {
@@ -179,7 +199,7 @@ export default function ContactForm({ lang = "en", idPrefix = "c", topics: choic
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate className={letter ? "studio-letter" : "mt-7 space-y-5"}>
+    <form onSubmit={onSubmit} onInput={enquiry.start} noValidate className={letter ? "studio-letter" : "mt-7 space-y-5"}>
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor={`${p}-name`} className="mb-2 block text-sm text-zinc-300">

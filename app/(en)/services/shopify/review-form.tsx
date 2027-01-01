@@ -1,5 +1,7 @@
 "use client";
 
+import { createEnquiry } from "@/lib/enquiry";
+
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Check } from "@/components/icons";
@@ -33,6 +35,7 @@ export default function ReviewForm({ lang, initialTopic = "review" }: { lang: La
   const invoice = audit && intent === "invoice";
   const storeRequired = invoice || service === "review";
   const build = service === "build" || service === "launch" || service === "signature" || service === "custom";
+  const [enquiry] = useState(() => createEnquiry("shopify"));
   const [stage, setStage] = useState<Stage>("ready");
   const [errors, setErrors] = useState<Errors>({});
   const selector = useRef<HTMLSelectElement>(null);
@@ -92,6 +95,7 @@ export default function ReviewForm({ lang, initialTopic = "review" }: { lang: La
     setErrors(next);
     const first = Object.keys(next)[0];
     if (first) {
+      enquiry.invalid();
       form.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
       return;
     }
@@ -108,12 +112,9 @@ export default function ReviewForm({ lang, initialTopic = "review" }: { lang: La
       .filter(Boolean).join("\n\n");
     setStage("sending");
     try {
-      const result = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, topic, message }),
-      });
-      if (!result.ok || !(await result.json()).ok) throw new Error("Delivery failed");
+      const serviceId = selected ? "shopify-" + selected[0] : "shopify";
+      await enquiry.send({ name, email, topic, message }, serviceId,
+        invoice ? "invoice" : service === "review" ? "review" : "enquiry");
       setStage("sent");
     } catch {
       setStage("error");
@@ -150,6 +151,7 @@ export default function ReviewForm({ lang, initialTopic = "review" }: { lang: La
   return <form className={s.form} method="post" onSubmit={submit} noValidate aria-busy={sending}
     aria-label={de ? "Shopify-Anfrage" : "Shopify enquiry"}
     onInput={event => {
+      enquiry.start();
       const key = (event.target as HTMLInputElement).name as keyof Errors;
       if (errors[key]) setErrors(prev => ({ ...prev, [key]: undefined }));
       if (stage === "error") setStage("ready");

@@ -1,16 +1,22 @@
+import { trackEvent } from "@/lib/measurement";
 import type { Tool } from "../_kit/catalog";
 
-type Common = "beispiel" | "kontakt" | "anfrage";
-type Events = {
-  preischeck: Common | "vergleich" | "export";
-  marge: Common | "berechnung";
-  verkaufspreis: Common | "berechnung";
-  duplikate: Common | "pruefung" | "export";
-};
+const common = ["beispiel", "kontakt", "anfrage"] as const;
+const actions = {
+  preischeck: [...common, "vergleich", "export"],
+  marge: [...common, "berechnung"],
+  verkaufspreis: [...common, "berechnung"],
+  duplikate: [...common, "pruefung", "export"],
+} as const satisfies Record<Tool, readonly string[]>;
 
 // Static paths keep the counters separate in the existing hosting dashboard.
 // No values, URLs, files or identifiers are attached to a counting request.
-export function measure<T extends Tool>(tool: T, action: Events[T]) {
+export function measure<T extends Tool>(tool: T, action: typeof actions[T][number]) {
+  if (!Object.hasOwn(actions, tool) || !(actions[tool] as readonly string[]).includes(action)) return;
+  // The shared enquiry form already measures starts and confirmed leads.
+  if (action !== "anfrage" && action !== "kontakt") {
+    try { trackEvent("tool_action", { tool, action }); } catch { /* Optional. */ }
+  }
   void fetch("/api/" + tool + "/" + action, {
     method: "POST",
     headers: { "X-Preischeck": "1" },

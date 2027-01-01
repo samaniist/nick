@@ -1,5 +1,7 @@
 "use client";
 
+import { createEnquiry } from "@/lib/enquiry";
+
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowUpRight, Check } from "@/components/icons";
 import { localize, type Lang } from "@/lib/i18n";
@@ -65,6 +67,7 @@ export function AmazonRequest({ kind, lang }: { kind: AmazonKind; lang: Lang }) 
   const initial: Choice = kind === "agency" ? "Amazon" : kind;
   const [service, setService] = useState<Choice>(initial);
   const [invoice, setInvoice] = useState(false);
+  const [enquiry] = useState(() => createEnquiry("amazon"));
   const [stage, setStage] = useState<Stage>("ready");
   const [errors, setErrors] = useState<Errors>({});
   const selector = useRef<HTMLSelectElement>(null);
@@ -139,6 +142,7 @@ export function AmazonRequest({ kind, lang }: { kind: AmazonKind; lang: Lang }) 
     setErrors(next);
     const first = Object.keys(next)[0];
     if (first) {
+      enquiry.invalid();
       form.querySelector<HTMLElement>('[name="' + first + '"]')?.focus();
       return;
     }
@@ -154,12 +158,8 @@ export function AmazonRequest({ kind, lang }: { kind: AmazonKind; lang: Lang }) 
     busy.current = true;
     setStage("sending");
     try {
-      const result = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, topic, message }),
-      });
-      if (!result.ok || !(await result.json()).ok) throw new Error("Delivery failed");
+      const serviceId = selected && selected[0] !== "Amazon" ? "amazon-" + selected[0] : "amazon";
+      await enquiry.send({ name, email, topic, message }, serviceId, invoice ? "invoice" : "enquiry");
       setStage("sent");
     } catch {
       setStage("error");
@@ -195,6 +195,7 @@ export function AmazonRequest({ kind, lang }: { kind: AmazonKind; lang: Lang }) 
     </div> : <form className={s.form} method="post" onSubmit={submit} noValidate aria-busy={sending}
       aria-label={t("Amazon enquiry", "Amazon-Anfrage")}
       onInput={event => {
+        enquiry.start();
         const key = (event.target as HTMLInputElement).name as Field;
         if (errors[key]) setErrors(prev => ({ ...prev, [key]: undefined }));
         if (stage === "error") setStage("ready");
