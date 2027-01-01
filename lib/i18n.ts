@@ -40,6 +40,6 @@ export function localize(href: string, lang: Lang): string {
   const matched = translations.get(path);
   if (matched) return matched[lang] + suffix;
   const original = path.replace(/^\/de(?=\/|$)/, "") || "/";
-  if (original !== "/" && !/^\/(?:services(?:\/(?:shopify\/)?[^/.]+)?|contact|case-studies)$/.test(original)) return href;
+  if (original !== "/" && !/^\/(?:services(?:\/(?:(?:shopify|amazon)\/)?[^/.]+)?|contact|case-studies)$/.test(original)) return href;
   return (lang === "en" ? original : original === "/" ? "/de" : "/de" + original) + suffix;
 }

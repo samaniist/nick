@@ -254,15 +254,21 @@ export default function PrivacyPage() {
 
       <LegalSection id="stripe" index="12" title="Payments via Stripe">
         <p>
-          When you open a payment link for a Shopify audit, you go to a checkout page
+          Payment links for Shopify audits and Amazon services open a checkout page
           hosted by Stripe. Stripe may process your IP address and device information
           to prevent fraud. To process your payment, Stripe collects details such as
           your name, email address, billing address and payment method. We also ask
-          for your business name, business location and public store URL at checkout.
+          for your business name and location. To identify the store or product, we ask
+          for your public Shopify URL or the Amazon product identifier (ASIN) or a
+          public Amazon URL.
         </p>
         <p>
-          We use the contact details, amount and payment status we receive from Stripe
-          to match the payment to your order and carry out the audit. For details of
+          Once Stripe confirms payment, we record the service, business details,
+          email address, product or store reference, payment amount, date and status
+          in a private order record in our customer management system (CRM). We also
+          send an internal email notification with those details. We use them to
+          match the payment to your order and provide the service. We do not store
+          your card number in the CRM or the notification. For details of
           how Stripe handles your data, including international transfers, see{" "}
           <a
             className={legalLinkClass}

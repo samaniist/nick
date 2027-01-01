@@ -35,10 +35,14 @@ for (const item of parser.parse(await load("/sitemap.xml")).querySelectorAll("ur
 }
 
 const required = {};
+const amazonTargets = {};
 for (const lang of ["en", "de"]) {
   const paths = [...pages.keys()].filter(path => pages.get(path).lang === lang);
   const prefix = lang === "en" ? "" : "/de";
   const shop = prefix + "/services/shopify";
+  const amazon = prefix + "/services/amazon";
+  const children = ["listing-optimization", "product-images", "aplus-content", "brand-store", "catalog-management", "ppc", "account-management"];
+  amazonTargets[lang] = [amazon, ...children.map(slug => amazon + "/" + slug), amazon + "#pricing", amazon + "#audits"];
   const services = paths.filter(path => path.startsWith(prefix + "/services/"));
   const tools = paths.filter(path => /^\/(en\/)?tools\/[^/]+$/.test(path));
   const guides = paths.filter(path => path.includes("/guides/") || path.includes("/ratgeber/"));
@@ -63,11 +67,20 @@ async function check(path, page) {
   assert.ok(menu.querySelector('button[aria-controls="nx-navigation"][aria-expanded="false"]'), path + " mobile toggle");
   assert.ok(menu.querySelector("#nx-navigation"), path + " mobile menu");
   assert.ok(menu.querySelector(`[lang="${lang}"][aria-current="true"]`), path + " active language");
-  for (const section of ["services", "shopify", "tools"]) {
+  for (const section of ["services", "shopify", "amazon", "tools"]) {
     const id = "nx-panel-" + section;
     assert.equal(doc.querySelectorAll("#" + id).length, 1, path + " #" + id);
     assert.ok(menu.querySelector("#" + id + " a[href]"), path + " empty " + id);
     assert.ok(menu.querySelector(`button[aria-controls="${id}"][aria-expanded="false"]`), path + " disclosure " + id);
+  }
+  const panelLinks = menu.querySelectorAll("#nx-panel-amazon a[href]").map(a => a.getAttribute("href"));
+  assert.deepEqual(panelLinks.sort(), [...amazonTargets[lang]].sort(), path + " Amazon panel destinations");
+  const inAmazon = amazonTargets[lang].includes(path);
+  const amazonButton = menu.querySelector('button[aria-controls="nx-panel-amazon"]');
+  assert.equal(amazonButton.getAttribute("data-current"), String(inAmazon), path + " active Amazon menu");
+  if (inAmazon) {
+    const current = menu.querySelectorAll('#nx-panel-amazon a[aria-current="page"]');
+    assert.deepEqual(current.map(a => a.getAttribute("href")), [path], path + " active Amazon link");
   }
   const targets = new Set();
   for (const a of menu.querySelectorAll("a")) {

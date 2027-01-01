@@ -45,7 +45,7 @@ function Panel({ menu, active, drawer, path }: {
             {active && !drawer && <MegaPreview kind={preview.kind} />}
             <span key={preview.href}>{preview.label}</span>
           </div>
-          <a className={s.overview} href={menu.href}>
+          <a className={s.overview} href={menu.href} aria-current={path === menu.href ? "page" : undefined}>
             {menu.overview}<ArrowUpRight strokeWidth={1.6} />
           </a>
         </div>
@@ -73,6 +73,7 @@ function Navigation({ path, lang }: { path: string; lang: Lang }) {
   const expanded = drawer || Boolean(section);
   const href = (url: string) => localize(url, lang);
   const current = path.startsWith(href("/services/shopify")) ? "shopify"
+    : path.startsWith(href("/services/amazon")) ? "amazon"
     : path.startsWith(href("/services")) ? "services" : path.includes("/tools/") ? "tools" : null;
 
   const close = useCallback(() => {

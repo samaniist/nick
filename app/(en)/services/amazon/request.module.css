@@ -1,0 +1,164 @@
+.root {
+  --heat: #ffae58;
+  --paper: #fff8f1;
+  --dim: #b7b3ae;
+  position: relative;
+  min-width: 0;
+  width: 100%;
+  color: var(--paper);
+  color-scheme: dark;
+  text-align: left;
+}
+
+.anchor {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+  scroll-margin-top: calc(var(--nx-header-height, 84px) + 32px);
+}
+
+.form fieldset {
+  display: grid;
+  min-inline-size: 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, max(188px, 42%)), 1fr));
+  gap: 25px 26px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.form fieldset > div { min-width: 0; }
+.full { grid-column: 1 / -1; }
+
+.form label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -.015em;
+  line-height: 1.4;
+}
+
+.form label span { color: var(--dim); font-weight: 400; }
+
+.form :is(input, select, textarea) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 10px 0 11px;
+  border: 0;
+  border-bottom: 1px solid #6f6b66;
+  border-radius: 0;
+  background: transparent;
+  color: var(--paper);
+  font: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: -.016em;
+  scroll-margin-top: calc(var(--nx-header-height, 84px) + 48px);
+  transition: border-color .2s ease;
+}
+
+.form :is(input, textarea)::placeholder { color: #a7a4a0; opacity: 1; }
+.form textarea { resize: vertical; }
+.select { position: relative; }
+
+.select::after {
+  content: "";
+  position: absolute;
+  right: 6px;
+  top: 42%;
+  width: 9px;
+  height: 9px;
+  border: solid var(--heat);
+  border-width: 0 1.5px 1.5px 0;
+  pointer-events: none;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.select select {
+  appearance: none;
+  padding-right: 28px;
+  font-size: clamp(18px, 1.5vw, 22px);
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.select option { background: #101113; font-size: 16px; }
+.form :is(input, select, textarea):focus {
+  outline: 0;
+  border-color: var(--heat);
+  box-shadow: 0 1px 0 var(--heat);
+}
+
+.form :is(input, textarea)[aria-invalid="true"] { border-color: #ffaba2; }
+.form small, .form .error, .form .hint {
+  display: block;
+  color: #ffb8af;
+  margin: 9px 0 0;
+  line-height: 1.5;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.form .hint {color: var(--dim);}
+
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px 24px;
+  margin-top: 28px;
+}
+.actions button {
+  min-height: 50px;
+  padding: 13px 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  border-radius: 999px;
+  color: #170f08;
+  background: var(--heat);
+  font-size: 15px;
+  font-weight: 550;
+  line-height: 1.35;
+  letter-spacing: -.024em;
+  cursor: pointer;
+  transition: background .2s;
+}
+
+.actions button:hover { background: #ffca8f; }
+.actions button:disabled { opacity: .7; cursor: wait; }
+.actions svg { width: 18px; height: 18px; }
+.actions p { flex: 1 1 155px; color: var(--dim); font-size: 13px; line-height: 1.55; }
+.form a, .success button {
+  color: var(--paper);
+  text-decoration: underline;
+  text-underline-offset: .22em;
+  cursor: pointer;
+}
+
+.form a:hover, .success button:hover { color: var(--heat); }
+.form :is(a, button):focus-visible, .success button:focus-visible { outline: 2px solid var(--heat); outline-offset: 4px; }
+
+.success {
+  padding: 32px 0;
+  border-block: 1px solid #49433e;
+}
+
+.success svg { width: 34px; height: 34px; color: var(--heat); }
+.success strong { display: block; margin: 20px 0 12px; font-size: 29px; font-weight: 500; line-height: 1.16; letter-spacing: -.042em; }
+.success p { font-size: 16px; color: var(--dim); }
+.success button { margin-top: 22px; min-height: 44px; font-size: 15px; }
+
+@media (max-width: 520px) {
+  .form fieldset { gap: 20px; }
+  .actions button { width: 100%; }
+}
+
+@media (forced-colors: active) {
+  .form :is(input, select, textarea):focus { outline: 2px solid Highlight; }
+  .actions button { border: 1px solid ButtonText; }
+}

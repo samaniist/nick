@@ -2,11 +2,12 @@ import { localize, type Lang } from "@/lib/i18n";
 import type { ComponentProps } from "react";
 import type MegaPreview from "./mega-preview";
 
-export type Section = "services" | "shopify" | "tools";
+export type Section = "services" | "shopify" | "amazon" | "tools";
 type Kind = ComponentProps<typeof MegaPreview>["kind"];
 
 export const glyphs = {
   window: "M3 5h18v14H3zM3 9h18M6 7h.2M9 7h.2M10 9v10",
+  image: "M3 4h18v16H3zM3 17l5-5 5 5 4-4 4 4M17 9a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z",
   pen: "m3 3 6 16 7-3 3-7L3 3Zm0 0 8 8m-1 1a2 2 0 1 0 4 0 2 2 0 1 0-4 0m4 8 6-6",
   code: "M7 6 1.5 12 7 18m10-12 5.5 6-5.5 6M14 4l-4 16",
   nodes: "M3 3h6v6H3zM15 15h6v6h-6zM9 6h6q3 0 3 3v2m-3 7H9q-3 0-3-3v-2m10-4 2 2 2-2M4 15l2-2 2 2",
@@ -39,6 +40,7 @@ export function menuCatalog(lang: Lang): Menu[] {
   const item = (href: string, icon: Item["icon"], kind: Kind, label: string, detail?: string): Item =>
     ({ href: localize(href, lang), icon, kind, label, detail });
   const shop = "/services/shopify";
+  const amazon = "/services/amazon";
   const price = "/tools/preisvergleich";
   const guide = (slug: string, en: string, de: string) =>
     item(price + "/ratgeber/" + slug, "guide", "guide", t(en, de));
@@ -60,7 +62,7 @@ export function menuCatalog(lang: Lang): Menu[] {
         { title: t("Commerce & partners", "Handel & Partner"), items: [
           item("/services/e-commerce", "shop", "commerce", "E-Commerce", t("Shops & marketplaces", "Shops & Marktplätze")),
           item(shop, "bag", "shop", "Shopify", t("Store builds & support", "Shopaufbau & Betreuung")),
-          item("/services/amazon", "box", "commerce", "Amazon", t("Listings & advertising", "Listings & Werbung")),
+          item(amazon, "box", "commerce", "Amazon", t("Listings & advertising", "Listings & Werbung")),
           item("/services/white-label", "layers", "code", "White Label", t("For partner agencies", "Für Partneragenturen")),
         ]},
       ] },
@@ -80,6 +82,24 @@ export function menuCatalog(lang: Lang): Menu[] {
           item(shop + "#build-pricing", "layers", "design", t("Pricing & packages", "Preise & Pakete"), t("Compare three store builds", "Drei Shop-Pakete vergleichen")),
           item(shop + "#audits", "audit", "search", t("Book an audit", "Audit buchen"), t("Speed, conversion or SEO", "Ladezeit, Conversion oder SEO")),
           item(shop + "/maintenance", "care", "code", t("Maintenance", "Wartung"), t("Updates, fixes & ongoing help", "Updates, Fehlerbehebung & Hilfe")),
+        ]},
+      ] },
+    { id: "amazon", title: "Amazon", href: localize(amazon, lang),
+      overview: t("Amazon overview", "Amazon im Überblick"), groups: [
+        { title: t("Product pages", "Produktseiten"), items: [
+          item(amazon + "/listing-optimization", "search", "search", t("Listing optimisation", "Listing-Optimierung"), t("Amazon SEO & copywriting", "Amazon SEO & Produkttexte")),
+          item(amazon + "/product-images", "image", "design", t("Product images", "Produktbilder"), t("Gallery & infographics", "Galerie & Infografiken")),
+          item(amazon + "/aplus-content", "layers", "guide", "A+ Content", t("Module design & comparisons", "Module & Modellvergleiche")),
+        ]},
+        { title: t("Store & sales", "Store & Verkauf"), items: [
+          item(amazon + "/brand-store", "shop", "shop", "Brand Store", t("Storefront & category pages", "Markenshop & Kategorieseiten")),
+          item(amazon + "/catalog-management", "box", "commerce", t("Catalogue & variations", "Katalog & Varianten"), t("SKU mapping & fixes", "SKU-Zuordnung & Korrekturen")),
+          item(amazon + "/ppc", "target", "growth", "Amazon PPC", t("Campaigns, bids & budgets", "Kampagnen, Gebote & Budgets")),
+        ]},
+        { title: t("Pricing & support", "Preise & Betreuung"), items: [
+          item(amazon + "#pricing", "tag", "design", t("Pricing & packages", "Preise & Pakete"), t("Compare listing packages", "Listing-Pakete vergleichen")),
+          item(amazon + "#audits", "audit", "search", t("Book an audit", "Audit buchen"), t("Listing or PPC review", "Listing oder PPC prüfen lassen")),
+          item(amazon + "/account-management", "controls", "tools", t("Account management", "Kontobetreuung"), t("Monthly Seller Central support", "Seller Central im Monatsplan")),
         ]},
       ] },
     { id: "tools", title: t("Free Tools", "Kostenlose Tools"), href: localize(price + "#ratgeber", lang),

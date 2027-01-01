@@ -9,6 +9,7 @@ test("English first, preserving original URLs, query strings and section IDs", (
     ["/contact?brief=1#form", "/de/contact?brief=1#form"],
     ["/services/e-commerce#amazon", "/de/services/e-commerce#amazon"],
     ["/services/shopify/product-import?from=tools#contact", "/de/services/shopify/product-import?from=tools#contact"],
+    ["/services/amazon/ppc?asin=1#audits", "/de/services/amazon/ppc?asin=1#audits"],
     ["/en/privacy#kontakt", "/datenschutz#kontakt"],
     ["/en/legal-notice", "/impressum"],
     ["/en/tools/price-comparison", "/tools/preisvergleich"],

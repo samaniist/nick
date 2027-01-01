@@ -259,18 +259,23 @@ export default function DatenschutzPage() {
 
       <LegalSection id="stripe" index="12" title="Zahlungen über Stripe">
         <p>
-          Wenn Sie einen Zahlungslink für ein Shopify-Audit öffnen, gelangen Sie auf
-          eine von Stripe bereitgestellte Zahlungsseite. Zur Betrugsprävention kann
+          Zahlungslinks für Shopify-Audits und Amazon-Leistungen führen zu
+          einer von Stripe bereitgestellten Zahlungsseite. Zur Betrugsprävention kann
           Stripe Ihre IP-Adresse und Geräteinformationen verarbeiten. Zur Abwicklung
           der Zahlung erhebt Stripe Angaben wie Ihren Namen, Ihre E-Mail-Adresse,
           Ihre Rechnungsanschrift und Angaben zur Zahlungsart. Zudem fragen wir auf
-          der Zahlungsseite den Firmennamen, den Firmensitz und die öffentliche
-          Shop-URL ab.
+          der Zahlungsseite nach dem Firmennamen und dem Firmensitz. Zur Zuordnung
+          des Shops oder Produkts benötigen wir die öffentliche Shopify-Adresse
+          oder die Amazon-Produktnummer (ASIN) bzw. einen öffentlichen Amazon-Link.
         </p>
         <p>
-          Wir nutzen die von Stripe übermittelten Kontaktdaten, den Betrag und den
-          Zahlungsstatus, um die Zahlung Ihrem Auftrag zuzuordnen und das Audit
-          durchzuführen. Wie Stripe Ihre Daten verarbeitet und in andere Länder
+          Sobald Stripe die Zahlung bestätigt, speichern wir die gebuchte Leistung,
+          die Unternehmensdaten, die E-Mail-Adresse, die Produkt- oder Shopangabe
+          sowie Betrag, Datum und Zahlungsstatus in einem privaten Auftrag in
+          unserem Kundenverwaltungssystem (CRM). Diese Angaben erhalten wir
+          auch als interne E-Mail-Benachrichtigung. Wir nutzen sie, um die Zahlung
+          zuzuordnen und Ihren Auftrag auszuführen. Ihre Kartennummer speichern
+          wir weder im CRM noch in der Benachrichtigung. Wie Stripe Ihre Daten verarbeitet und in andere Länder
           übermittelt, erfahren Sie in der{" "}
           <a
             className={legalLinkClass}

@@ -205,7 +205,10 @@
 
 @media (max-width: 1180px) and (min-width: 1060px) {
   .header { --rail: 28px; }
-  .list { gap: 18px; }
+  .bar { gap: 14px; }
+  .list { gap: clamp(14px, 5vw - 39px, 20px); }
+  .trigger { gap: 5px; }
+  .talk { gap: 10px; padding-inline: 14px; }
   .grid { column-gap: 22px; }
 }
 @media (max-width: 1059px) {

@@ -1,3 +1,4 @@
+import { slugs as amazonSlugs } from "./(en)/services/amazon/content";
 import type { MetadataRoute } from "next";
 import { localize } from "@/lib/i18n";
 import { siteUrl, languageUrls } from "@/lib/site";
@@ -14,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...categories.map(({ slug }) => `/services/${slug}`),
     "/services/web-design", "/services/seo", "/services/amazon", "/services/shopify", "/services/performance-marketing",
     ...slugs.map(specialtyPath),
+    ...amazonSlugs.map(slug => "/services/amazon/" + slug),
     ...keys.map(key => tools[key].path), "/impressum", "/datenschutz",
   ].flatMap(path => [localize(path, "en"), localize(path, "de")])
     .map(path => ({ url: siteUrl(path), alternates: { languages: languageUrls(path) } }));

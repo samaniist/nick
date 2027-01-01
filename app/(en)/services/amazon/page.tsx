@@ -1,8 +1,7 @@
-import SpecialistService, { specialtyMetadata } from "@/app/(en)/services/_specialists/service";
+import { AmazonPage, amazonMetadata } from "@/app/(en)/services/amazon/service";
 
-const service = {kind: "amazon", lang: "en"} as const;
-export const metadata = specialtyMetadata(service);
+export const metadata = amazonMetadata("agency", "en");
 
 export default function Page() {
-  return <SpecialistService {...service} />;
+  return <AmazonPage kind="agency" lang="en" />;
 }
