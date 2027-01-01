@@ -1,3 +1,4 @@
+import {Preview,samples} from "@/components/commerce/journey";
 import { ArrowDown, ArrowUpRight, Check } from "@/components/icons";
 import type { Lang } from "@/lib/i18n";
 import type { AmazonKind } from "./content";
@@ -76,10 +77,11 @@ export function Pricing({ kind, lang }: Props) {
       {directOrder(kind) && <div id="audits" className={s.plans}>
         <h3>{t("Book online","Online buchen")}</h3>
         <p className={s.note}>{t("German businesses can pay once via Stripe. Have a public ASIN or Amazon link ready. Based elsewhere? Request an invoice so we can confirm the applicable tax first.", "Unternehmen mit Sitz in Deutschland zahlen einmalig über Stripe. Halten Sie eine ASIN oder einen öffentlichen Amazon-Link bereit. Bei Sitz im Ausland klären wir die Steuer vorab per Rechnungsanfrage.")}</p>
+        <p className={s.clock}>{t("Estimates start once we receive all required details and reports. We confirm your delivery date by email.", "Die Zeitangaben gelten ab Eingang aller nötigen Angaben und Berichte. Den Liefertermin bestätigen wir per E-Mail.")}</p>
         <div className={s.checkout}>
           {purchases.filter(p => agency || (kind === "ppc") === (p.id === "ppc-audit")).map(p =>
-            <article key={p.id} className={s.order}>
-              <div><h4>{p.id === "listing-optimization" ? t("Amazon Listing Optimization","Amazon Listing-Optimierung") : p.title}</h4><p>{p[lang]}</p></div>
+            <article key={p.id} className={s.order} data-days={samples[p.id][0]}>
+              <div><h4>{p.id === "listing-optimization" ? t("Amazon Listing Optimization","Amazon Listing-Optimierung") : p.title}</h4><p>{p[lang]}</p><Preview lang={lang} id={p.id}/></div>
               <div><strong>{euros(lang,p.price)} <small>{t("net","netto")}</small></strong><p>{euros(lang, p.price * 119 / 100, true)} {t("incl. 19% VAT","inkl. 19 % USt.")}</p></div>
               <div><a className={s.cta} href={p.url} aria-label={p.title + " · " + t("Pay via Stripe","Mit Stripe bezahlen")}>{t("Pay via Stripe","Mit Stripe bezahlen")} <ArrowUpRight/></a>
                 <a className={s.invoice} href={"#contact-"+p.id}>{t("Request an invoice","Rechnung anfragen")}</a></div>

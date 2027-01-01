@@ -170,3 +170,16 @@
 @media(max-width:780px){
   .priceNav {grid-template-columns:1fr 1fr;column-gap:5vw}
 }
+.hero {min-height:0;padding-block:clamp(40px,4vw,74px);gap:1%;grid-template-columns:52% 47%}
+.hero h1 {font-size:min(6.39vw,105px)}
+.hero .visual {margin:0 auto}
+.hero .stage {margin:0;aspect-ratio:1.18}
+.hero .sceneOptions {margin-top:-2%}
+.root :where([id]) {scroll-margin-top:calc(var(--nx-header-height) + 10px)}
+.root .priceNav {padding-top:56px}
+@media(max-width:800px){
+ .hero {grid-template-columns:100%;gap:0;padding:28px var(--rail) 32px}
+ .hero h1 {font-size:clamp(35px,11.55vw,78px)}
+ .hero .lead>p {font-size:16px}
+ .hero .visual {width:100%}
+}

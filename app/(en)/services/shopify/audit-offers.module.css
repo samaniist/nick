@@ -54,3 +54,9 @@
   .price {grid-area:1/2;border-top:0;padding:0 0 17px;}
   .card a {grid-column:2;}
 }
+.included p {margin-bottom:0}
+.card {align-self:start;height:100%}
+@media(min-width:641px) and (max-width:980px){
+  .included {grid-area:2/1/5/2}
+  .included p {margin-top:12px}
+}

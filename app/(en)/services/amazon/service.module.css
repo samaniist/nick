@@ -217,3 +217,15 @@
 @media(prefers-reduced-motion:reduce) {
   .root a,.root a svg {transition:none}
 }
+.clock {font-size:15px;line-height:1.55;color:#dbd4cb;margin-top:12px;max-width:76ch}
+.order {align-items:start;padding-top:38px}
+.order>div:first-child>div:last-child {margin-bottom:0}
+.heroGrid {padding-block:clamp(38px,3.8vw,72px) clamp(36px,4vw,82px);gap:1%;grid-template-columns:52% 47%}
+.lead p {max-width:43ch}
+.stage {width:100%;margin:0 auto}
+.object {width:100%;margin:0}
+.hint {bottom:0}
+.hero .rail {padding-block:12px}
+.root .plans .order h4 {text-wrap:initial}
+@media(max-width:900px){.heroGrid{grid-template-columns:55% 44%}}
+@media(max-width:760px){.heroGrid {padding:26px 0 34px}.stage .object{aspect-ratio:1.1}.hint {bottom:-5%}.lead h1 {font-size:clamp(35px,11.4vw,70px)}.lead p{margin-top:16px}.crumb{margin-bottom:16px}}

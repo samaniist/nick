@@ -1,3 +1,4 @@
+import {Preview,samples} from "@/components/commerce/journey";
 import Link from "next/link";
 import { ArrowUpRight } from "@/components/icons";
 import { localize, type Lang } from "@/lib/i18n";
@@ -70,8 +71,8 @@ export default function AuditOffers({ lang, slug }: { lang: Lang; slug?: Special
       <p className={s.label}>{c("Shopify / One-off audits", "Shopify / Einmalige Audits")}</p>
       <h2 id="audit-title">{c("What to fix first.", "Was hat Priorität?")}</h2>
       <p>{c(
-        "Choose a report for one public store. We’ll confirm the delivery date by email and send a prioritised action plan. Implementation is quoted separately.",
-        "Sie erhalten einen Bericht für einen öffentlich zugänglichen Shop mit Maßnahmen nach Priorität. Den Liefertermin bestätigen wir per E-Mail. Die Umsetzung bieten wir separat an."
+        "Choose a report for one public store. Delivery estimates start when we have your full brief. We confirm the date by email. Implementation is quoted separately.",
+        "Sie erhalten einen Bericht für einen öffentlich zugänglichen Shop mit Maßnahmen nach Priorität. Die voraussichtliche Bearbeitungszeit beginnt mit vollständigen Angaben. Den Termin bestätigen wir per E-Mail. Die Umsetzung bieten wir separat an."
       )}</p>
       <p>{c(
         "Business customers only. Pay via Stripe if your company is based in Germany. Elsewhere, request an invoice so we can check the applicable VAT first.",
@@ -82,9 +83,9 @@ export default function AuditOffers({ lang, slug }: { lang: Lang; slug?: Special
       {list.map(a => {
         const name = a.name + c(" Audit", "-Audit");
         const total = money(a.net * 119 / 100, 2);
-        return <article key={a.slug} className={s.card} id={a.topic + "-offer"}>
+        return <article data-days={samples[a.topic][0]} key={a.slug} className={s.card} id={a.topic + "-offer"}>
           <div className={s.head}><AuditIcon name={a.name}/><h3>{name}</h3></div>
-          <p>{a[lang]}</p>
+          <div className={s.included}><p>{a[lang]}</p><Preview id={a.topic} lang={lang}/></div>
           <div className={s.price}>
             <strong>{money(a.net,0)}</strong> {c("net", "netto")}
             <span>{total} {c("incl. 19% German VAT", "inkl. 19 % MwSt.")}</span>

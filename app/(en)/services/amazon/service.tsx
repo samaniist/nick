@@ -1,9 +1,13 @@
+import {Founder,IntroActions} from "@/components/commerce/journey";
+import {Exhibit} from "@/components/commerce/exhibit";
+import {DecisionBar} from "@/components/commerce/decision-bar";
+import {AmazonDemo} from "@/components/commerce/amazon-demo";
+import {AmazonWork} from "@/components/commerce/amazon-work";
 import type { Metadata } from "next";
-import Image from "next/image";
 import { ServiceData } from "@/app/structured-data";
 import { pageMetadata, siteUrl } from "@/lib/site";
 import { localize, type Lang } from "@/lib/i18n";
-import { ArrowDown, ArrowUpRight, ArrowUp, ArrowRight } from "@/components/icons";
+import { ArrowDown, ArrowUpRight, ArrowUp } from "@/components/icons";
 import AmazonScene from "@/components/amazon-scene";
 import AmazonAdExample from "@/components/amazon-ad-example";
 import { copy, slugs, type AmazonKind } from "./content";
@@ -50,7 +54,7 @@ export function AmazonPage({kind,lang}:{kind:AmazonKind;lang:Lang}) {
       parent={agency ? undefined : {name:"Amazon",path:hub}}/>
     <div data-nx-spacer="" aria-hidden="true"/>
     <main>
-      <section className={s.hero}>
+      <section className={s.hero} data-commerce-intro="">
         <div className={s.wrap}>
           <div className={s.heroGrid}>
             <div className={s.lead}>
@@ -60,11 +64,9 @@ export function AmazonPage({kind,lang}:{kind:AmazonKind;lang:Lang}) {
               </nav>
               <h1>{data.headline[0]} <em>{data.headline[1]}</em></h1>
               <p>{data.intro}</p>
-              <div className={s.actions}>
-                <a href="#pricing" className={s.cta}>{t("View pricing","Preise ansehen")}<ArrowDown/></a>
-                <a href="#contact" className={s.textLink}>{t("Talk to us","Projekt anfragen")}<ArrowUpRight/></a>
-              </div>
+              <IntroActions brand="amazon" lang={lang} slug={kind}/>
             </div>
+            <Exhibit brand="amazon" lang={lang} slug={kind}>
             <div className={s.stage}>
               <div className={s.object}><AmazonScene kind={kind} lang={lang}/></div>
               <span className={s.hint} aria-hidden="true">
@@ -73,9 +75,11 @@ export function AmazonPage({kind,lang}:{kind:AmazonKind;lang:Lang}) {
                 <span>{t("Tap to close","Zum Schließen tippen")}</span>
               </span>
             </div>
+            </Exhibit>
           </div>
           <div className={s.rail}>
             <span>AMZ &nbsp; / &nbsp; {number(all.indexOf(kind)+1)} — 08</span>
+            <a href="#studio">{t("Interactive demo","Demo testen")}</a>
             <a href="#scope">{t("Scope","Umfang")}</a>
             {calculator && <a href="#example">{t("ACoS calculator","ACoS-Rechner")}</a>}
             {directOrder(kind) && <a href="#audits">{t("Book online","Online buchen")}</a>}
@@ -84,7 +88,9 @@ export function AmazonPage({kind,lang}:{kind:AmazonKind;lang:Lang}) {
           </div>
         </div>
       </section>
+      <AmazonWork kind={kind} lang={lang}/>
       {agency && directory}
+      <AmazonDemo kind={kind} lang={lang}/>
       <section className={s.paper} id="scope">
         <div className={s.wrap}>
           <div className={s.kicker}>{t("Scope of work","Leistungsumfang")}</div>
@@ -93,12 +99,6 @@ export function AmazonPage({kind,lang}:{kind:AmazonKind;lang:Lang}) {
             {data.scope.map(([name,desc],i)=><article key={name}>
               <div className={s.ordinal}>/ {number(i+1)}</div><h3>{name}</h3><p>{desc}</p>
             </article>)}
-          </div>
-          <div className={s.case} id={calculator ? "practice" : "example"}>
-            <div><div className={s.kicker}>{t("In practice","Aus der Praxis")}</div>
-              <h3>{data.exampleTitle}</h3><p>{data.exampleIntro}</p></div>
-            <div className={s.disclosures}>{data.example.map(([q,a],i)=>
-              <details key={q} open={i===0}><summary>{q}</summary><p>{a}</p></details>)}</div>
           </div>
         </div>
       </section>
@@ -113,16 +113,6 @@ export function AmazonPage({kind,lang}:{kind:AmazonKind;lang:Lang}) {
         </div></div>
       </section>}
       <Pricing lang={lang} kind={kind}/>
-      <section className={s.proof}>
-        <div className={s.wrap}><div className={s.duo}>
-          <Image unoptimized src="/clients/fiberglasdiscount.svg" alt="Fiberglas Discount" width={286} height={86}/>
-          <div><div className={s.kicker}>{t("Selected work","Referenz")}</div>
-            <h2>Fiberglas Discount</h2>
-            <p>{t("For Fiberglas Discount we combined Amazon advertising with work on the product pages to help visitors decide what to buy.", "Für Fiberglas Discount haben wir Amazon-Werbung mit der Optimierung der Produktseiten verbunden, um die Kaufentscheidung zu erleichtern.")}</p>
-            <a href={href("/case-studies#selected-work")} className={s.textLink}>{t("View the project","Projekt ansehen")}<ArrowUpRight/></a>
-          </div>
-        </div></div>
-      </section>
       {!agency && directory}
       <section id="faq" className={s.section}>
         <div className={s.wrap}><div className={s.duo}>
@@ -138,11 +128,12 @@ export function AmazonPage({kind,lang}:{kind:AmazonKind;lang:Lang}) {
             <div className={s.kicker}>{t("Project enquiry","Projektanfrage")}</div>
             <h2>{t("Start with one product.","Beginnen Sie mit einem Produkt.")}</h2>
             <p>{t("Send a public product link, the marketplace and the issue you want to solve. We’ll confirm scope and price before starting.", "Nennen Sie uns einen öffentlichen Produktlink, den Marktplatz und Ihr Anliegen. Vor dem Start bestätigen wir Umfang und Preis.")}</p>
-            <a className={s.textLink} href="mailto:hello@nexlytic.de">hello@nexlytic.de <ArrowRight/></a>
+            <Founder lang={lang} brand="amazon"/>
           </div>
           <AmazonRequest kind={kind} lang={lang}/>
         </div></div>
       </section>
+      <DecisionBar brand="amazon" lang={lang} slug={kind}/>
     </main>
     <footer className={s.footer}><div className={s.wrap}>
       <a href={href("/")}>Nexlytic</a>

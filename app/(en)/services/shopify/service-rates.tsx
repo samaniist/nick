@@ -114,7 +114,7 @@ export default function ServiceRates({lang, slug}: {lang: Lang; slug?: Specialty
     : "For businesses only. All prices exclude VAT where applicable.";
   return <>
     <section id="projects" aria-labelledby="project-rates-title" className={s.rates} data-detail={!!slug}>
-      <p className={s.label}>{!slug && "05 / "}{de ? "Einzelprojekte" : "One-off projects"}</p>
+      <p className={s.label}>{de ? "Einzelprojekte" : "One-off projects"}</p>
       <h2 id="project-rates-title">{de ? "Projektpreise." : "Project pricing."}</h2>
       <p className={s.intro}>{de
         ? "Sie erhalten vor dem Start ein Angebot mit Umfang, Preis und Termin."
@@ -139,7 +139,7 @@ export default function ServiceRates({lang, slug}: {lang: Lang; slug?: Specialty
       <p className={s.note}>{taxNote}</p>
     </section>
     {support && <section id="support" aria-labelledby="monthly-rates-title" className={s.support}>
-      <p className={s.label}>{!slug && "06 / "}{de ? "Monatliche Betreuung" : "Monthly support"}</p>
+      <p className={s.label}>{de ? "Monatliche Betreuung" : "Monthly support"}</p>
       <h2 id="monthly-rates-title">{de ? "Nach dem Start." : "After launch."}</h2>
       <p className={s.intro}>{de
         ? "Wir vereinbaren den Umfang gemeinsam. Das monatliche Stundenkontingent gilt für alle Leistungen des Pakets zusammen."

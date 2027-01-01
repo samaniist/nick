@@ -1,4 +1,7 @@
-import Image from "next/image";
+import {Founder,IntroActions} from "@/components/commerce/journey";
+import {Exhibit} from "@/components/commerce/exhibit";
+import {DecisionBar} from "@/components/commerce/decision-bar";
+import {ShopifyWork} from "@/components/commerce/shopify-work";
 import Link from "next/link";
 import {ArrowUpRight, ArrowDown, ArrowUp} from "@/components/icons";
 import {ServiceData} from "@/app/structured-data";
@@ -34,10 +37,6 @@ const services=[
   ["ads","Google & Meta Ads","Google und Meta Ads","We match the ad, landing page and featured offer, then review spend against product margin and recorded orders.","Wir stimmen Anzeigen, Landingpages und Angebote ab. Die Kosten vergleichen wir mit Produktmargen und erfassten Bestellungen."],
   ["tracking","Conversion tracking","Conversion-Tracking","We follow a test order into your analytics and compare its ID, currency and value to the Shopify order record.","Wir verfolgen eine Testbestellung in der Analyse und vergleichen Bestellnummer, Währung und Wert mit den Daten von Shopify."],
 ];
-const work=[
-  ["hpr-retinoid-0-3-serum","HPR Retinoid 0.3%","retinoid.jpg","Freshly activated night skincare","Target fine lines with a Megadose® of Retinoid.","Shop HPR Retinoid","A cost per dose beside the first purchase link gives visitors a way to compare pack sizes before choosing one.","Der Preis pro Anwendung steht beim ersten Kauflink. So lassen sich Packungsgrößen vor der Auswahl vergleichen."],
-  ["alpha-arbutin-2-serum","Alpha Arbutin 2%","arbutin.png","Freshly activated skincare","Target dark spots with a Megadose® of Alpha Arbutin.","Shop Alpha Arbutin","A product comparison and a short demonstration show how a dry tablet becomes a serum. The first button jumps straight to pack selection.","Ein Produktvergleich und eine kurze Anleitung zeigen, wie aus einer Tablette ein Serum wird. Der erste Button führt direkt zur Packungsauswahl."],
-];
 const tools=[
   ["/tools/preisvergleich","Compare supplier prices","Lieferantenpreise vergleichen","Match two price lists before updating your catalogue.","Zwei Preislisten vor der Übernahme abgleichen."],
   ["/tools/margenrechner","Check your margin","Marge prüfen","Check what remains after the purchase cost.","Berechnen, was nach dem Wareneinsatz bleibt."],
@@ -52,68 +51,22 @@ export default function Shop({lang}:{lang:Lang}){
   return <div id="top" className={s.root} lang={lang}>
     <div data-nx-spacer="" aria-hidden="true" />
     <main>
-      <section className={s.hero}>
+      <section data-commerce-intro="" className={s.hero}>
         <div className={s.lead}>
           <div className={s.eyebrow}><span className={s.dot}/>{c("Shopify agency  /  Munich","Shopify-Agentur  /  München")}</div>
-          <h1>{de?<>Shopify-Shops,<br/><em>die mitwachsen.</em></>:<>Shopify stores<br/><em>built to grow.</em></>}</h1>
-          <p>{c("We design Shopify stores, build custom themes and test the path from the first product view to a tracked order.","Wir gestalten Shopify-Shops, entwickeln eigene Themes und testen den Kaufweg von der Produktseite bis zum Bestelltracking.")}</p>
-          <div className={s.actions}>
-            <a href="#contact-review" className={s.cta}>{c("Get a free store review","Kostenloser Shop-Check")}<ArrowUpRight/></a>
-            <a href="#pricing" className={s.lineLink}>{c("View pricing","Preise ansehen")}<ArrowDown/></a>
-          </div>
+          <h1>{de?<>Shopify-Shops,<br/><em>die verkaufen.</em></>:<>Shopify stores<br/><em>built for buyers.</em></>}</h1>
+          <p>{c("From the first product photo to the last tap at checkout, we design and build Shopify stores around how your customers choose.","Vom ersten Produktbild bis zum letzten Klick im Checkout gestalten und entwickeln wir Ihren Shopify-Shop rund um die Kaufentscheidung Ihrer Kunden.")}</p>
+          <IntroActions brand="shopify" lang={lang} slug="agency"/>
         </div>
-        <ObjectViewer lang={lang}/>
+        <Exhibit brand="shopify" lang={lang} slug="agency"><ObjectViewer lang={lang}/></Exhibit>
       </section>
 
+      <ShopifyWork lang={lang} slug="hub"/>
       <Directory lang={lang}/>
       <section className={s.match} id="services">
-        <p className={s.eyebrow}>01 / {c("Your project","Ihr Projekt")}</p>
+        <p className={s.eyebrow}>{c("Your project","Ihr Projekt")}</p>
         <h2>{c("What does your store need?","Was braucht Ihr Shop?")}</h2>
         <ProjectPicker lang={lang}/>
-      </section>
-
-      <section className={s.split} id="expertise">
-        <div><p className={s.eyebrow}>02 / {c("Shopify services","Shopify-Leistungen")}</p>
-          <h2>{c("Inside the store.","Im Shop.")}</h2>
-          <p className={s.body}>{c("A new storefront needs a working catalogue behind it. Choose a service to see what we check and what we build.","Hinter der Oberfläche muss der Produktkatalog funktionieren. Wählen Sie eine Leistung, um die einzelnen Schritte zu sehen.")}</p>
-          <a href="#work" className={s.lineLink}>{c("Our Shopify work","Shopify-Referenzen")} <ArrowDown/></a>
-        </div>
-        <div className={s.details}>{services.map(([slug,en,ger,body,bodyDE],i)=><details key={en} open={i===0}>
-          <summary>{c(en,ger)}<i aria-hidden="true"/></summary>
-          <p className={s.body}>{c(body,bodyDE)}</p>
-          <a className={s.lineLink} href={"#contact-"+slug}>{c("Discuss the scope","Umfang besprechen")} <ArrowUpRight/></a>
-        </details>)}</div>
-      </section>
-
-      <section className={s.work} id="work">
-        <p className={s.eyebrow}>03 / {c("Selected Shopify work","Shopify-Referenzen")}</p>
-        <h2>Onélogy<span>.</span></h2>
-        <p className={s.body}>{c("Two Shopify landing pages for a skincare brand. Explore how the product explanation and the pack selector fit together on the live pages.","Zwei Shopify-Landingpages für eine Hautpflegemarke. Sehen Sie direkt im Shop, wie Produkterklärung und Packungsauswahl zusammenspielen.")}</p>
-        <div className={s.cases}>{work.map(([slug,name,src,label,title,button,en,ger],i)=>
-          <article key={slug}>
-            <a href={"https://onelogy.com/pages/"+slug} target="_blank" rel="noopener noreferrer" aria-label={c("Open Onélogy landing page for ","Onélogy-Landingpage öffnen für ")+name}>
-              <div className={s.browser} lang="en" aria-hidden="true">
-                <div className={s.bar}><i/><i/><i/><span>onelogy.com / {name}</span></div>
-                <div className={s.preview}>
-                  <div><small>{label}</small><strong>{title}</strong><span>{button} <ArrowUpRight/></span></div>
-                  <div className={s.photo}><Image src={"/services/shopify/"+src} alt="" fill sizes="(max-width:780px) 44vw, 22vw" style={{objectPosition:i?"50% 50%":"50% 48%"}}/></div>
-                </div>
-              </div>
-              <h3>{name}<ArrowUpRight/></h3>
-            </a>
-            <p className={s.body}>{c(en,ger)}</p>
-          </article>)}</div>
-      </section>
-
-      <section id="tools" className={s.split}>
-        <div><p className={s.eyebrow}>04 / {c("Free tools","Kostenlose Tools")}</p>
-          <h2>{c("Check before you import.","Erst prüfen, dann importieren.")}</h2>
-          <p className={s.body}>{c("Run these checks in your browser. The files stay on your device. Nothing is written to Shopify.","Prüfen Sie die Daten im Browser. Ihre Dateien bleiben auf Ihrem Gerät. Ihr Shopify-Shop bleibt unverändert.")}</p>
-          <Link className={s.lineLink} href={l("/tools/preisvergleich/ratgeber/shopify-preise-automatisch-aktualisieren")}>{c("Guide to updating Shopify prices","Shopify-Preise aktualisieren")} <ArrowUpRight/></Link>
-        </div>
-        <div className={s.toolList}>{tools.map(item=><Link key={item[0]} href={l(item[0])}>
-          <h3>{item[e]} <ArrowUpRight/></h3><p className={s.body}>{item[e+2]}</p>
-        </Link>)}</div>
       </section>
 
       <div id="pricing">
@@ -128,15 +81,40 @@ export default function Shop({lang}:{lang:Lang}){
         <ServiceRates lang={lang}/>
       </div>
 
+      <section className={s.split} id="expertise">
+        <div><p className={s.eyebrow}>{c("Shopify services","Shopify-Leistungen")}</p>
+          <h2>{c("Inside the store.","Im Shop.")}</h2>
+          <p className={s.body}>{c("A new storefront needs a working catalogue behind it. Choose a service to see what we check and what we build.","Hinter der Oberfläche muss der Produktkatalog funktionieren. Wählen Sie eine Leistung, um die einzelnen Schritte zu sehen.")}</p>
+          <a href="#work" className={s.lineLink}>{c("Our Shopify work","Shopify-Referenzen")} <ArrowDown/></a>
+        </div>
+        <div className={s.details}>{services.map(([slug,en,ger,body,bodyDE],i)=><details key={en} open={i===0}>
+          <summary>{c(en,ger)}<i aria-hidden="true"/></summary>
+          <p className={s.body}>{c(body,bodyDE)}</p>
+          <a className={s.lineLink} href={"#contact-"+slug}>{c("Discuss the scope","Umfang besprechen")} <ArrowUpRight/></a>
+        </details>)}</div>
+      </section>
+
+      <section id="tools" className={s.split}>
+        <div><p className={s.eyebrow}>{c("Free tools","Kostenlose Tools")}</p>
+          <h2>{c("Check before you import.","Erst prüfen, dann importieren.")}</h2>
+          <p className={s.body}>{c("Run these checks in your browser. The files stay on your device. Nothing is written to Shopify.","Prüfen Sie die Daten im Browser. Ihre Dateien bleiben auf Ihrem Gerät. Ihr Shopify-Shop bleibt unverändert.")}</p>
+          <Link className={s.lineLink} href={l("/tools/preisvergleich/ratgeber/shopify-preise-automatisch-aktualisieren")}>{c("Guide to updating Shopify prices","Shopify-Preise aktualisieren")} <ArrowUpRight/></Link>
+        </div>
+        <div className={s.toolList}>{tools.map(item=><Link key={item[0]} href={l(item[0])}>
+          <h3>{item[e]} <ArrowUpRight/></h3><p className={s.body}>{item[e+2]}</p>
+        </Link>)}</div>
+      </section>
+
       <section className={s.split+" "+s.contact} id="contact">
         {topics.map(([key])=><span className={s.anchor} id={"contact-"+key} key={key} aria-hidden="true"/>)}
-        <div><p className={s.eyebrow}>07 / {c("Contact","Kontakt")}</p>
+        <div><p className={s.eyebrow}>{c("Contact","Kontakt")}</p>
           <h2>{c("Tell us about your store.","Was planen Sie für Ihren Shop?")}</h2>
           <p className={s.body}>{c("Ask about an audit or request a project quote. For a free review, send a public store URL and one concern. We’ll email three observations about the mobile buying experience.","Fragen Sie uns zu einem Audit oder fordern Sie ein Projektangebot an. Für den kostenlosen Check reichen die öffentliche Shop-URL und eine Frage. Sie erhalten per E-Mail drei Hinweise zum mobilen Einkauf.")}</p>
-          <a href="mailto:hello@nexlytic.de" className={s.lineLink}>hello@nexlytic.de <ArrowUpRight/></a>
+          <Founder lang={lang} brand="shopify"/>
         </div>
         <ReviewForm lang={lang}/>
       </section>
+      <DecisionBar brand="shopify" lang={lang} slug="agency"/>
     </main>
     <footer className={s.footer}>
       <Link href={l("/")}>© Nexlytic</Link>

@@ -1,3 +1,7 @@
+import {Founder,IntroActions} from "@/components/commerce/journey";
+import {Exhibit} from "@/components/commerce/exhibit";
+import {DecisionBar} from "@/components/commerce/decision-bar";
+import {ShopifyWork} from "@/components/commerce/shopify-work";
 import Link from "next/link";
 import {notFound} from "next/navigation";
 import {ArrowDown, ArrowLeft, ArrowUpRight, ArrowUp} from "@/components/icons";
@@ -46,7 +50,7 @@ export function Detail({slug,lang}:{slug:string;lang:Lang}) {
   return <div id="top" className={s.root} lang={lang}>
     <div data-nx-spacer="" aria-hidden="true" />
     <main>
-      <section className={s.hero+" "+d.hero}>
+      <section data-commerce-intro="" className={s.hero+" "+d.hero}>
         <div className={s.lead}>
           <div className={s.eyebrow+" "+d.parent}>
             <Link href={fromHub}><ArrowLeft/>{c("Shopify services","Shopify-Leistungen")}</Link>
@@ -54,17 +58,15 @@ export function Detail({slug,lang}:{slug:string;lang:Lang}) {
           </div>
           <h1>{heading[0]}{" "}<em>{heading[1]}</em></h1>
           <p>{copy.intro}</p>
-          <div className={s.actions}>
-            <a className={s.cta} href="#contact">{c("Request a quote","Angebot anfragen")} <ArrowUpRight/></a>
-            <a href="#pricing" className={s.lineLink}>{c("View pricing","Preise ansehen")} <ArrowDown/></a>
-          </div>
+          <IntroActions brand="shopify" lang={lang} slug={slug}/>
         </div>
-        <ObjectViewer key={slug} specialty={slug} lang={lang}/>
+        <Exhibit brand="shopify" lang={lang} slug={slug}><ObjectViewer key={slug} specialty={slug} lang={lang}/></Exhibit>
       </section>
 
+      <ShopifyWork lang={lang} slug={slug}/>
       <section className={s.split+" "+s.match+" "+d.scope} id="scope">
         <div>
-          <p className={s.eyebrow}>01 / {c("Scope","Leistungsumfang")}</p>
+          <p className={s.eyebrow}>{c("Scope","Leistungsumfang")}</p>
           <h2>{copy.scopeTitle}</h2>
           <a className={s.lineLink} href="#example">{c("Try the example","Demo testen")} <ArrowDown/></a>
         </div>
@@ -77,7 +79,7 @@ export function Detail({slug,lang}:{slug:string;lang:Lang}) {
 
       <section className={s.split+" "+d.example} id="example">
         <div>
-          <p className={s.eyebrow}>02 / {c("Interactive example","Interaktives Beispiel")}</p>
+          <p className={s.eyebrow}>{c("Interactive example","Interaktives Beispiel")}</p>
           <h2>{copy.exampleTitle}</h2>
           <p className={s.body}>{copy.example}</p>
           <Link className={s.lineLink} href={l(url)} {...(url.startsWith("https:")?{target:"_blank",rel:"noopener noreferrer"}:{})}>{c(enText,deText)} <ArrowUpRight/></Link>
@@ -98,7 +100,7 @@ export function Detail({slug,lang}:{slug:string;lang:Lang}) {
       </div>
 
       <section className={s.plans+" "+d.process} id="process">
-        <p className={s.eyebrow}>03 / {c("Process","Ablauf")}</p>
+        <p className={s.eyebrow}>{c("Process","Ablauf")}</p>
         <h2>{c("How we work.","So gehen wir vor.")}</h2>
         <div>{copy.steps.map(([name,text],i)=>
           <article key={name}>
@@ -109,7 +111,7 @@ export function Detail({slug,lang}:{slug:string;lang:Lang}) {
 
       <section className={s.split} id="faq">
         <div>
-          <p className={s.eyebrow}>04 / FAQ</p>
+          <p className={s.eyebrow}>FAQ</p>
           <h2>{c("Before we start.","Vor dem Start.")}</h2>
           <a href="#contact" className={s.lineLink}>{c("Ask your question","Eigene Frage stellen")} <ArrowUpRight/></a>
         </div>
@@ -121,13 +123,14 @@ export function Detail({slug,lang}:{slug:string;lang:Lang}) {
       <section className={s.split+" "+d.contact} id="contact">
         {topics.map(([key])=><span className={s.anchor} id={"contact-"+key} key={key} aria-hidden="true"/>)}
         <div>
-          <p className={s.eyebrow}>05 / {c("Your project","Ihr Projekt")}</p>
+          <p className={s.eyebrow}>{c("Your project","Ihr Projekt")}</p>
           <h2>{c("Questions or a quote?","Frage oder Angebot?")}</h2>
           <p className={s.body}>{copy.brief}</p>
-          <a className={s.lineLink} href="mailto:hello@nexlytic.de">hello@nexlytic.de <ArrowUpRight/></a>
+          <Founder lang={lang} brand="shopify"/>
         </div>
         <ReviewForm key={slug} initialTopic={spec.topic} lang={lang}/>
       </section>
+      <DecisionBar brand="shopify" lang={lang} slug={slug}/>
     </main>
     <footer className={s.footer}>
       <Link href={l("/")}>© Nexlytic</Link>
