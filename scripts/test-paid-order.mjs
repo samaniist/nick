@@ -49,6 +49,9 @@ test("only signed, fixed-price order notices reach the fixed merchant address", 
     [request({ company: "Unsafe\r\nCC: other@example.com" }), 400],
     [request({ reference: "other" }), 400], [request({ currency: "usd" }), 400],
     [request({ service: "Other" }), 400], [request({ grossCents: 82110 }), 400],
+    [request({ asin: "B123456789" }), 400],
+    [request({ service: "Amazon Listing Audit", grossCents: 34510, asin: "B123456789" }), 400],
+    [request({ service: "Amazon Listing Audit", grossCents: 17731, asin: "unsafe\nvalue" }), 400],
   ]) assert.equal((await POST(req)).status, status);
   assert.equal(transport.mock.callCount(), 0);
 
@@ -66,6 +69,24 @@ test("only signed, fixed-price order notices reach the fixed merchant address", 
     assert.equal(mail.html, undefined);
     assert.ok(mail.subject.includes(service));
     for (const text of [order.company, order.email, order.storeUrl, order.review, "#Transactions/Stripe"])
+      assert.ok(mail.text.includes(text));
+  }
+  for (const [service, grossCents, asin, storeUrl] of [
+    ["Amazon Listing Audit", 17731, "B123456789", ""],
+    ["Amazon Listing Optimization", 41531, "B123456789", "https://www.amazon.de/dp/B123456789"],
+    ["Amazon PPC Audit", 46410, "", "https://www.amazon.de/stores/Example"],
+  ]) {
+    const response = await POST(request({ service, grossCents, asin, storeUrl }));
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), { ok: true, reference: order.reference });
+    const { mail } = sent.at(-1);
+    assert.equal(mail.messageId, "<amazon-order-" + order.reference + "@nexlytic.de>");
+    assert.equal(mail.to, "hello@nexlytic.de");
+    assert.equal(mail.subject, `Paid · ${service} · €${(grossCents / 100).toFixed(2)}`);
+    assert.equal(mail.html, undefined);
+    assert.match(mail.text, /Amazon reference/);
+    assert.doesNotMatch(mail.text, /Shopify|shop URL/);
+    for (const text of [asin, storeUrl, order.company, order.email, "#Transactions/Stripe"])
       assert.ok(mail.text.includes(text));
   }
   accepted = [];

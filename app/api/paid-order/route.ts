@@ -12,6 +12,9 @@ const amounts = new Map([
   ["Shopify Speed Audit", 34510],
   ["Shopify Conversion Audit", 58310],
   ["Shopify SEO Audit", 82110],
+  ["Amazon Listing Audit", 17731],
+  ["Amazon Listing Optimization", 41531],
+  ["Amazon PPC Audit", 46410],
 ]);
 
 type Notice = {
@@ -23,6 +26,7 @@ type Notice = {
   company: string;
   email: string;
   storeUrl: string;
+  asin?: string;
   location: string;
   review?: string;
 };
@@ -33,6 +37,9 @@ function valid(value: unknown): value is Notice {
   return typeof o.reference === "string" && /^[a-f0-9]{32}$/.test(o.reference)
     && typeof o.service === "string" && typeof o.grossCents === "number"
     && amounts.get(o.service) === o.grossCents && o.currency === "eur"
+    && (o.service.startsWith("Amazon ")
+      ? typeof o.asin === "string" && (o.asin === "" || /^[A-Z0-9]{10}$/.test(o.asin))
+      : o.asin === undefined)
     && typeof o.paidAt === "string" && Number.isFinite(Date.parse(o.paidAt))
     && ["company", "email", "storeUrl", "location", ...(o.review === undefined ? [] : ["review"])]
       .every(key => typeof o[key] === "string" && !/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/u.test(o[key]));
@@ -87,10 +94,11 @@ export async function POST(req: Request) {
       timeZone: "Europe/Berlin", dateStyle: "medium", timeStyle: "short",
     });
     const amount = "€" + (notice.grossCents / 100).toFixed(2);
+    const amazon = notice.service.startsWith("Amazon ");
     const result = await mail.sendMail({
       from: SMTP_FROM || `Nexlytic Website <${SMTP_USER}>`,
       to: recipient,
-      messageId: `<shopify-audit-${notice.reference}@nexlytic.de>`,
+      messageId: `<${amazon ? "amazon-order" : "shopify-audit"}-${notice.reference}@nexlytic.de>`,
       subject: `Paid · ${notice.service} · ${amount}`,
       text: [
         `${notice.service} · Paid ${amount} gross`,
@@ -98,11 +106,18 @@ export async function POST(req: Request) {
         "",
         `Company · ${notice.company || "Missing"}`,
         `Customer email · ${notice.email || "Missing"}`,
-        `Store · ${notice.storeUrl || "Missing"}`,
+        ...(amazon ? [
+          `Amazon reference · ${notice.asin || notice.storeUrl || "Missing"}`,
+          ...(notice.asin && notice.storeUrl ? [`Product · ${notice.storeUrl}`] : []),
+        ] : [`Store · ${notice.storeUrl || "Missing"}`]),
         `Location · ${notice.location || "Missing"}`,
         ...(notice.review ? [`Review · ${notice.review}`] : []),
         "",
-        "Verify the shop URL and billing details, then confirm delivery by email.",
+        amazon
+          ? "Verify the marketplace, product and billing details. Confirm delivery by email."
+          : "Verify the shop URL and billing details, then confirm delivery by email.",
+        ...(notice.service === "Amazon PPC Audit"
+          ? ["Request the agreed campaign reports through a secure channel."] : []),
         "https://crm.nexlytic.de/dashboard#Transactions/Stripe",
         `Reference · ${notice.reference}`,
       ].join("\n"),
